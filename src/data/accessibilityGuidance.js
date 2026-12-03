@@ -1,5 +1,38 @@
 export const ADOBE_ACCESSIBILITY_HELP_URL = 'https://helpx.adobe.com/acrobat/using/create-verify-pdf-accessibility.html'
 
+export const WCAG_21_MANUAL_CHECKS = [
+  {
+    criterion: '1.4.4',
+    title: '200% text resize',
+    review: 'Increase text or page zoom to 200% in a PDF reader and inspect every page, form field, label, note, and control.',
+    verification: 'Pass when all text and controls remain readable and usable without clipping, overlap, hidden content, or lost functionality.',
+  },
+  {
+    criterion: '1.4.10',
+    title: '400% reflow',
+    review: 'Use a 1280-pixel-wide viewport, enable the PDF reader’s reflow view, and zoom to 400%. Review the document from beginning to end.',
+    verification: 'Pass when content remains available without two-dimensional scrolling, except for content such as maps and data tables that requires a two-dimensional layout for meaning.',
+  },
+  {
+    criterion: '1.3.4',
+    title: 'Display orientation',
+    review: 'View and operate the PDF in both portrait and landscape orientation, including any forms, media, scripts, or other interactive content.',
+    verification: 'Pass when the document does not restrict use to one orientation unless that orientation is essential to the content or activity.',
+  },
+  {
+    criterion: '1.4.11',
+    title: 'Non-text contrast',
+    review: 'Measure the contrast of form-field boundaries, controls, focus indicators, icons, and meaningful parts of charts or graphics against adjacent colors.',
+    verification: 'Pass when required visual information has at least 3:1 contrast, apart from WCAG’s inactive-component, user-controlled, logo, and essential-appearance exceptions.',
+  },
+  {
+    criterion: '1.4.12',
+    title: 'Text spacing',
+    review: 'Where the PDF reader or assistive tool supports spacing overrides, apply line height of 1.5 times the font size, paragraph spacing of 2 times, letter spacing of 0.12 times, and word spacing of 0.16 times.',
+    verification: 'Pass when no text or functionality is lost, clipped, obscured, or overlapped. If the PDF prevents the required adjustment, correct and re-export the source document.',
+  },
+]
+
 const openTagsPanel = 'Open the Accessibility tags panel from Menu/File > View > Show/Hide > Side panels > Accessibility tags.'
 const showFailedItem = 'In Acrobat Pro, run Check for accessibility, open this failed rule, and use Show in Tags Panel to locate each affected item.'
 

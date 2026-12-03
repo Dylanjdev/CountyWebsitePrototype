@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import countyLogo from './assets/lee-logo.avif'
 import heroImage from './assets/lee-county-hero.webp'
-import { ADOBE_ACCESSIBILITY_HELP_URL, getAccessibilityGuidance } from './data/accessibilityGuidance'
+import { ADOBE_ACCESSIBILITY_HELP_URL, WCAG_21_MANUAL_CHECKS, getAccessibilityGuidance } from './data/accessibilityGuidance'
 import { historicalMeetingDocuments } from './data/historicalMeetings'
 import { DOCUMENT_BUCKET, initialAuthRedirect, isSupabaseConfigured, supabase } from './lib/supabase'
 import './App.css'
@@ -110,10 +110,10 @@ function AccessibilityRepairResults({ report, onRestore, restoring }) {
   const currentState = !hasCheckSummary
     ? { className: 'unknown', title: 'The current check could not be completed', text: 'Review the repaired PDF or restore the original, then run the check again.' }
     : failedCount > 0
-      ? { className: 'failed', title: `${failedCount} check${failedCount === 1 ? '' : 's'} still failing`, text: 'The repair finished, but this PDF still needs the failed items below corrected.' }
+      ? { className: 'failed', title: `${failedCount} check${failedCount === 1 ? '' : 's'} still failing`, text: 'Correct the Adobe failures, then complete every Adobe and WCAG 2.1 manual review below.' }
       : manualCount > 0
-        ? { className: 'manual', title: 'Automated checks passed; manual review remains', text: `${manualCount} item${manualCount === 1 ? '' : 's'} must still be verified by a person.` }
-        : { className: 'passed', title: 'All reported checks currently pass', text: 'Complete the final keyboard, zoom/reflow, and screen-reader review before publishing.' }
+        ? { className: 'manual', title: 'Automated checks passed; manual review remains', text: `${manualCount} Adobe item${manualCount === 1 ? '' : 's'} and the ${WCAG_21_MANUAL_CHECKS.length} WCAG 2.1 checks below must be verified by a person.` }
+        : { className: 'passed', title: 'All Adobe-reported checks currently pass', text: `Complete the ${WCAG_21_MANUAL_CHECKS.length} required WCAG 2.1 checks below, plus keyboard and screen-reader review, before publishing.` }
   const autoFixChecks = automaticallyRepairedChecks.map((check) => {
     const rule = findAccessibilityRule(report.sections, check.names)
     return { ...check, rule, statusClass: rule ? accessibilityRuleStatusClass(rule.status) : 'unknown' }
@@ -133,7 +133,7 @@ function AccessibilityRepairResults({ report, onRestore, restoring }) {
         {hasCheckSummary && <div className="admin-accessibility-summary" aria-label="Accessibility check summary">
           <div className="passed"><strong>{report.summary.passed || 0}</strong><span>Passed</span></div>
           <div className="failed"><strong>{report.summary.failed || 0}</strong><span>Failed</span></div>
-          <div className="manual"><strong>{report.summary.needsManualCheck || 0}</strong><span>Manual review</span></div>
+          <div className="manual"><strong>{report.summary.needsManualCheck || 0}</strong><span>Adobe manual</span></div>
         </div>}
 
         <section className="auto-repair-review" aria-labelledby="auto-repair-review-title">
@@ -153,14 +153,30 @@ function AccessibilityRepairResults({ report, onRestore, restoring }) {
           {repair.originalPath && repair.outputPath && <div className="auto-repair-restore"><p>The repaired PDF is currently active. If the comparison reveals damage or worse accessibility, restore the private backup.</p><button type="button" onClick={onRestore} disabled={restoring}>{restoring ? 'Restoring…' : 'Restore original PDF'}</button></div>}
         </section>
 
+        <section className="wcag-manual-checks" aria-labelledby="wcag-manual-checks-title">
+          <div className="wcag-manual-checks-heading">
+            <div><p className="eyebrow">Required human verification</p><h4 id="wcag-manual-checks-title">Complete these WCAG 2.1 checks</h4></div>
+            <span>{WCAG_21_MANUAL_CHECKS.length} manual checks</span>
+          </div>
+          <p>Adobe’s report does not establish these results. A trained reviewer must test each item and record Pass, Fail, or Not applicable in the county’s accessibility record before publication.</p>
+          <ul>{WCAG_21_MANUAL_CHECKS.map((check) => <li key={check.criterion}>
+            <span className="wcag-manual-status">Manual review</span>
+            <div>
+              <h5>{check.title} <span>WCAG 2.1 AA · {check.criterion}</span></h5>
+              <p><strong>Check:</strong> {check.review}</p>
+              <p><strong>Pass when:</strong> {check.verification}</p>
+            </div>
+          </li>)}</ul>
+        </section>
+
         <section className="accessibility-remediation-workflow" aria-labelledby="accessibility-remediation-title">
           <div><p className="eyebrow">Remediation workflow</p><h4 id="accessibility-remediation-title">Work toward an accessible final PDF</h4></div>
           <ol>
             <li><strong>Compare the repaired PDF with its original backup.</strong> Keep the repair only after checking that content and layout remain correct.</li>
             <li><strong>Correct every failed rule below.</strong> Expand a result for its explanation, Acrobat steps, and verification test.</li>
-            <li><strong>Complete every manual review.</strong> Check reading order, alternative-text meaning, color contrast, tables, forms, keyboard access, and links with a person.</li>
+            <li><strong>Complete every manual review.</strong> Check reading order, alternative-text meaning, color contrast, tables, forms, keyboard access, links, and every WCAG 2.1 item listed above with a person.</li>
             <li><strong>Run Acrobat’s accessibility check again.</strong> Continue until there are no failures or unresolved manual checks.</li>
-            <li><strong>Test with people and assistive technology.</strong> At minimum, test keyboard navigation, 200% zoom/reflow, text selection/search, and a screen reader before publishing.</li>
+            <li><strong>Test with people and assistive technology.</strong> At minimum, test keyboard navigation, 200% text resize, 400% reflow, text selection/search, and a screen reader before publishing.</li>
           </ol>
           <p><strong>Important:</strong> Passing the automated checker is not a certification of WCAG or PDF/UA conformance. After hand-fixing tags in Acrobat, replace the website PDF with that corrected file; do not auto-tag the corrected file again because auto-tagging can rebuild its tag structure.</p>
         </section>
@@ -180,11 +196,37 @@ const quickLinks = [
 
 const services = [
   { icon: 'building', title: 'County Administration', text: 'County government operations, administration, and services.', href: '/county-administration' },
-  { icon: 'inspection', title: 'Building & Inspections', text: 'Permits, inspections, building requirements, and development.' },
+  { icon: 'inspection', title: 'Building & Inspections', text: 'Permits, inspections, building requirements, and development.', href: '/building-inspections' },
   { icon: 'zoning', title: 'Zoning', text: 'Zoning information, applications, regulations, and resources.' },
   { icon: 'map', title: 'Mapping & GIS', text: 'Property information, geographic data, maps, and GIS resources.' },
   { icon: 'recycle', title: 'Litter Control & Recycling', text: 'Waste reduction, recycling, and community cleanup resources.' },
   { icon: 'departments', title: 'County Departments', text: 'Contact information and services for county offices and departments.' },
+]
+
+const countyServiceCategories = [
+  { value: 'county', label: 'County departments' },
+  { value: 'safety', label: 'Public safety' },
+  { value: 'community', label: 'Community services' },
+  { value: 'revenue', label: 'Revenue & finance' },
+  { value: 'courts', label: 'Courts & legal' },
+]
+
+const countyServiceDirectory = [
+  { icon: 'building', title: 'County Administration', phone: '276-346-7714', category: 'county', href: '/county-administration' },
+  { icon: 'inspection', title: 'Building & Inspections', phone: '276-346-7715', category: 'county', href: '/building-inspections' },
+  { icon: 'zoning', title: 'Zoning Department', phone: '276-346-7766', category: 'county', href: 'https://www.leecova.com/zoning-department' },
+  { icon: 'recycle', title: 'Litter Control & Recycling', phone: '276-346-7702', category: 'county', href: 'https://www.leecova.com/litter-control-recycling' },
+  { icon: 'shield', title: 'E-911', phone: '276-346-6653', category: 'safety', href: 'https://www.leecounty911.com/' },
+  { icon: 'shield', title: 'Sheriff’s Office', phone: '276-346-7753', category: 'safety', href: 'https://www.leecountysheriff.net/' },
+  { icon: 'people', title: 'Lee County DSS', phone: '276-346-1010', category: 'community', href: 'https://www.leecountydss.com/' },
+  { icon: 'payment', title: 'Treasurer', phone: '276-346-7716', category: 'revenue', href: 'https://www.leecountytreasurer.com/' },
+  { icon: 'budget', title: 'Commissioner of the Revenue', phone: '276-346-7722', category: 'revenue', href: 'https://www.leecor.org/' },
+  { icon: 'form', title: 'Circuit Court Clerk', phone: '276-346-7763', category: 'courts', href: 'https://www.leeccc.com/' },
+  { icon: 'scales', title: 'Commonwealth’s Attorney', phone: '276-346-1921', category: 'courts', href: 'https://www.leecwa.com/' },
+  { icon: 'columns', title: 'General District Court Clerk', phone: '276-346-7729', category: 'courts' },
+  { icon: 'columns', title: 'Juvenile & Domestic Relations Court Clerk', phone: '276-346-7735', category: 'courts' },
+  { icon: 'people', title: 'Victim/Witness Advocate', phone: '276-346-2689', category: 'courts', href: 'https://www.leecova.com/victim-witness-program' },
+  { icon: 'scales', title: 'Court Service Unit', phone: '276-346-7724', category: 'courts', href: 'https://www.leecova.com/victim-witness-program' },
 ]
 
 const governmentLinks = [
@@ -210,6 +252,124 @@ const countyAdministrationResources = [
   { icon: 'map', title: 'Mapping & GIS', text: 'Open Lee County mapping and geographic information resources.', href: 'https://www.leecova.com/mapping-gis', external: true },
   { icon: 'code', title: 'Lee County Code', text: 'Review county ordinances in the online code library.', href: 'https://codelibrary.amlegal.com/codes/leecountyva/latest/overview', external: true },
   { icon: 'employment', title: 'Employment', text: 'Find county departments and employment information.', href: '/departments' },
+]
+
+const BUILDING_PERMIT_PORTAL_URL = 'https://leecountyvapermit.portal.iworq.net/portalhome/leecountyvapermit'
+
+const buildingPermitRequirements = [
+  'Removal or disturbance of asbestos-containing material',
+  'Repair or replacement of a required component in a fire- or smoke-rated assembly',
+  'Electrical wiring',
+  'Fire protection, mechanical, or fuel supply systems',
+  'Installation, removal, or closure of underground or above-ground storage tanks',
+  'Manufactured home installation',
+  'Construction of residential, commercial, or public buildings',
+  'Demolition of a building or structure',
+  'Additions to existing buildings',
+  'Alterations to structural components',
+]
+
+const buildingFeeColumns = [
+  [
+    {
+      title: 'Manufactured homes',
+      items: [
+        { label: 'Single-wide manufactured home', fee: '$75' },
+        { label: 'Double-wide manufactured home', fee: '$150' },
+      ],
+    },
+    {
+      title: 'Residential',
+      items: [
+        { label: 'Building fee', note: 'Includes garages, carports, and decks', fee: '$0.10 per sq. ft. ($35 minimum)' },
+        { label: 'Unfinished basements / storage buildings', fee: '$0.03 per sq. ft. ($35 minimum)' },
+        { label: 'Electrical fee', fee: '$50' },
+        { label: 'Plumbing fee', fee: '$50' },
+        { label: 'Mechanical fee', note: 'Includes HVAC, gas logs, and heaters', fee: '$50' },
+        { label: 'Certificate of occupancy', fee: '$15' },
+        { label: 'Change of occupancy', fee: '$25' },
+        { label: 'Sprinkler fee', fee: '$0.05 per sq. ft.' },
+        { label: 'Generators', fee: '$60' },
+        { label: 'Moved building', fee: '$30' },
+        { label: 'Reinspection fee', fee: '$50' },
+      ],
+    },
+    {
+      title: 'Site and structure permits',
+      items: [
+        { label: 'Structure fee', note: 'Tanks, towers, utilities, and similar structures', fee: '$5 per $1,000 ($50 minimum)' },
+        { label: 'Land-disturbing permit', fee: '$30 plus a $1,000-per-acre bond' },
+        { label: 'Floodplain development permit', fee: '$2 per acre ($50 minimum, $100 maximum)' },
+      ],
+    },
+  ],
+  [
+    {
+      title: 'Commercial buildings',
+      items: [
+        { label: 'Building fee', fee: '$0.15 per sq. ft. ($50 minimum)' },
+        { label: 'Plumbing fee', fee: '$50' },
+        { label: 'Mechanical fee', fee: '$0.008 per sq. ft. ($45 minimum)' },
+        { label: 'Commercial kitchen hoods', fee: '$80' },
+        { label: 'Certificate of occupancy', fee: '$35' },
+        { label: 'Change of occupancy', fee: '$35' },
+        { label: 'Sprinkler fee', fee: '$0.05 per sq. ft.' },
+        { label: 'Generators / solar PV systems', fee: '$70' },
+      ],
+    },
+    {
+      title: 'Electrical service',
+      items: [
+        { label: '100 amp, single-phase', fee: '$25' },
+        { label: '100 amp, three-phase', fee: '$30' },
+        { label: '200 amp, single-phase', fee: '$50' },
+        { label: '200 amp, three-phase', fee: '$75' },
+        { label: '400–600 amp, any phase', fee: '$125' },
+        { label: 'Above 600 amp', fee: '$200' },
+      ],
+    },
+    {
+      title: 'Swimming pools',
+      items: [
+        { label: 'Private pool', fee: '$50' },
+        { label: 'Public pool', fee: '$100' },
+      ],
+    },
+    {
+      title: 'Demolition permits',
+      items: [
+        { label: 'Residential', fee: '$50' },
+        { label: 'Commercial', fee: '$100' },
+      ],
+    },
+    {
+      title: 'Signs',
+      items: [
+        { label: 'Up to 100 sq. ft.', fee: '$25' },
+        { label: '100–200 sq. ft.', fee: '$50' },
+        { label: 'Above 200 sq. ft.', fee: '$100' },
+      ],
+    },
+  ],
+]
+
+const solarPermitChecklist = [
+  {
+    title: 'Confirm the permit type',
+    text: 'Residential, grid-tied photovoltaic systems using roof-, ground-, or pole-mounted arrays are covered by an electrical permit. Solar thermal and commercial photovoltaic systems require a separate permit.',
+  },
+  {
+    title: 'Complete utility approvals',
+    text: 'The owner or owner’s agent must complete all required applications and contracts and obtain required approval from the local electric utility before applying for an electrical permit.',
+  },
+  {
+    title: 'Verify an existing roof',
+    text: 'For a system installed on an existing roof, a structural engineer or architect must confirm that the roof can support the added weight. A certification letter is required before a permit can be issued.',
+  },
+  {
+    title: 'Submit system documentation',
+    text: 'The photovoltaic system must be a complete packaged system with matching components or an engineered system. Submit an electrical drawing and component literature for approval.',
+  },
 ]
 
 const businessLinks = [
@@ -707,6 +867,13 @@ const interiorPages = {
     eyebrow: 'Lee County Government',
     title: 'County Administration',
     intro: 'Learn about the office responsible for county operations, Board policy implementation, staff leadership, and coordination of public services.',
+  },
+  '/building-inspections': {
+    kind: 'building-inspections',
+    navTitle: 'Building & Inspections',
+    eyebrow: 'Department of Building Safety / Inspection',
+    title: 'Building & Inspections',
+    intro: 'Find permit requirements, apply online, review inspection fees, and contact the Lee County building safety team.',
   },
   '/media': {
     navTitle: 'Media',
@@ -2584,8 +2751,90 @@ function CountyAdministrationPage({ page }) {
   )
 }
 
+function BuildingInspectionsPage({ page }) {
+  return (
+    <main id="main-content" className="interior-page building-inspections-page">
+      <PageHero page={page} />
+
+      <nav className="building-page-nav" aria-label="Building and inspections page sections">
+        <div className="container">
+          <a href="#permit-requirements">Permit requirements</a>
+          <a href="#fee-schedule">Fee schedule</a>
+          <a href="#solar-permits">Solar checklist</a>
+          <a className="building-page-nav-primary" href={BUILDING_PERMIT_PORTAL_URL} target="_blank" rel="noreferrer">Apply online <Icon name="external" size={16} /></a>
+        </div>
+      </nav>
+
+      <section className="section building-overview" aria-labelledby="building-overview-title">
+        <div className="container building-overview-grid">
+          <div className="building-overview-copy">
+            <p className="eyebrow">Permits and inspections</p>
+            <h2 id="building-overview-title">Start your project with the right permit</h2>
+            <p>The Department of Building Safety / Inspection helps property owners, contractors, and businesses understand code requirements and obtain the permits needed for safe construction in Lee County.</p>
+            <p>Before construction, demolition, system installation, or a major renovation begins, review the requirements below or contact the office. Staff can help you determine which permits apply to your project.</p>
+            <div className="building-overview-actions">
+              <a className="building-primary-action" href={BUILDING_PERMIT_PORTAL_URL} target="_blank" rel="noreferrer">Open the permit portal <Icon name="external" size={18} /></a>
+              <a className="building-secondary-action" href="tel:2763467715">Call (276) 346-7715 <Icon name="phone" size={17} /></a>
+            </div>
+            <p className="building-action-note">Applications open in the county’s secure permitting portal in a new tab.</p>
+          </div>
+
+          <aside className="building-contact-card" aria-label="Department of Building Safety and Inspection contact information">
+            <p className="eyebrow light">Visit or contact the office</p>
+            <h2>Building Safety / Inspection</h2>
+            <div className="building-staff-list">
+              <article><span>JC</span><div><p>Building Code Official</p><h3>Joshua Cox</h3><a href="mailto:jcox@leecova.org">jcox@leecova.org</a></div></article>
+              <article><span>CW</span><div><p>Secretary</p><h3>Cathy Wilder</h3><a href="mailto:cpwilder@leecova.org">cpwilder@leecova.org</a></div></article>
+            </div>
+            <div className="building-contact-row"><span><Icon name="pin" size={20} /></span><address>Lee County Courthouse<br />2nd Floor, Room 206<br />P.O. Box 367<br />Jonesville, VA 24263</address></div>
+            <div className="building-contact-row"><span><Icon name="clock" size={20} /></span><p><strong>Office hours</strong><br />8:00 AM–4:30 PM<br />Monday–Friday</p></div>
+            <a className="building-contact-phone" href="tel:2763467715"><Icon name="phone" size={19} /><span>Call the department<strong>(276) 346-7715</strong></span></a>
+          </aside>
+        </div>
+      </section>
+
+      <section className="section building-permits" id="permit-requirements" aria-labelledby="permit-requirements-title">
+        <div className="container">
+          <div className="building-section-heading"><div><p className="eyebrow">Before work begins</p><h2 id="permit-requirements-title">When do you need a building permit?</h2></div><p>A permit is required for new construction, additions, and major renovations in Lee County, including the work listed below.</p></div>
+          <ol className="building-requirements-list">{buildingPermitRequirements.map((requirement, index) => <li key={requirement}><span>{String(index + 1).padStart(2, '0')}</span><p>{requirement}</p></li>)}</ol>
+          <div className="building-permit-help"><span><Icon name="inspection" size={27} /></span><div><h3>Still unsure whether you need a permit?</h3><p>Contact the department before starting work. Staff can help identify the permits and inspections required for your project.</p></div><a href="tel:2763467715">Call the office <Icon name="arrow" size={17} /></a></div>
+        </div>
+      </section>
+
+      <section className="section building-fees" id="fee-schedule" aria-labelledby="fee-schedule-title">
+        <div className="container">
+          <div className="building-section-heading"><div><p className="eyebrow">Permit costs</p><h2 id="fee-schedule-title">Building and inspection fee schedule</h2></div><p>Use this schedule to estimate common permit fees. Contact the department to confirm the total for your specific project.</p></div>
+          <div className="building-fee-columns">
+            {buildingFeeColumns.map((column, columnIndex) => <div className="building-fee-column" key={`fee-column-${columnIndex}`}>{column.map((group) => <article className="building-fee-group" key={group.title}>
+              <h3>{group.title}</h3>
+              <table><tbody>{group.items.map((item) => <tr key={item.label}><th scope="row">{item.label}{item.note && <small>{item.note}</small>}</th><td>{item.fee}</td></tr>)}</tbody></table>
+            </article>)}</div>)}
+          </div>
+          <div className="building-fee-notes">
+            <div><Icon name="briefcase" size={22} /><p><strong>Contractor’s License Tax</strong><span>Applies when the value of work is $150,000 or more. The listed rate is 0.0016 per $100 of value. The tax must be paid before permits are issued.</span></p></div>
+            <div><Icon name="form" size={22} /><p><strong>State surcharge</strong><span>All building permits require an additional 2% state surcharge.</span></p></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section building-solar" id="solar-permits" aria-labelledby="solar-permits-title">
+        <div className="container building-solar-layout">
+          <div className="building-solar-intro">
+            <p className="eyebrow">Small solar PV systems</p>
+            <h2 id="solar-permits-title">Rooftop solar permit checklist</h2>
+            <p>Prepare these approvals and documents before applying for a residential solar photovoltaic permit.</p>
+            <div className="building-solar-note"><Icon name="inspection" size={25} /><p><strong>Separate permit required</strong><span>Standby generators require a separate permit.</span></p></div>
+          </div>
+          <ol className="building-solar-checklist">{solarPermitChecklist.map((item, index) => <li key={item.title}><span>{index + 1}</span><div><h3>{item.title}</h3><p>{item.text}</p></div></li>)}</ol>
+        </div>
+      </section>
+    </main>
+  )
+}
+
 function InteriorPage({ page }) {
   if (page?.kind === 'county-administration') return <CountyAdministrationPage page={page} />
+  if (page?.kind === 'building-inspections') return <BuildingInspectionsPage page={page} />
   if (page?.category === 'Public Notices') return <PublicNoticesPage page={page} />
   if (page?.kind === 'meetings') return <MeetingArchivePage page={page} />
   if (page?.kind === 'documents') return <PublicDocumentLibrary page={page} />
@@ -2645,6 +2894,61 @@ function InteriorPage({ page }) {
         </div>
       </section>
     </main>
+  )
+}
+
+function CountyServicesDirectory() {
+  const [category, setCategory] = useState('all')
+  const [search, setSearch] = useState('')
+  const normalizedSearch = search.trim().toLowerCase()
+  const compactSearch = normalizedSearch.replace(/[^a-z0-9]/g, '')
+  const categoryLabel = (value) => countyServiceCategories.find((item) => item.value === value)?.label || value
+  const filteredServices = countyServiceDirectory.filter((service) => {
+    if (category !== 'all' && service.category !== category) return false
+    if (!normalizedSearch) return true
+    const searchable = `${service.title} ${service.phone} ${categoryLabel(service.category)}`.toLowerCase()
+    return searchable.includes(normalizedSearch) || searchable.replace(/[^a-z0-9]/g, '').includes(compactSearch)
+  })
+  const hasActiveFilters = category !== 'all' || Boolean(normalizedSearch)
+
+  function clearServiceFilters() {
+    setCategory('all')
+    setSearch('')
+  }
+
+  function displayPhone(value) {
+    const digits = value.replace(/\D/g, '')
+    return digits.length === 10 ? `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}` : value
+  }
+
+  return (
+    <section className="section services-section county-services-section" id="services" aria-labelledby="services-heading">
+      <div className="container">
+        <div className="county-services-heading"><div><p className="eyebrow">County Services</p><h2 id="services-heading">Find the right office</h2></div><p>Search Lee County departments, public safety agencies, community services, revenue offices, and courts. Call directly or continue to an office website.</p></div>
+
+        <div className="county-service-tools" aria-label="County service filters">
+          <label className="county-service-search"><span>Search county services</span><div><Icon name="search" size={19} /><input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search by office, service, or phone" /></div></label>
+          <div className="county-service-filter">
+            <div className="county-service-filter-heading"><span>Filter by service type</span>{hasActiveFilters && <button type="button" onClick={clearServiceFilters}>Clear filters</button>}</div>
+            <div className="county-service-filter-options" role="group" aria-label="Filter county services by type">
+              <button type="button" aria-pressed={category === 'all'} onClick={() => setCategory('all')}>All services <span>{countyServiceDirectory.length}</span></button>
+              {countyServiceCategories.map((item) => <button type="button" aria-pressed={category === item.value} onClick={() => setCategory(item.value)} key={item.value}>{item.label} <span>{countyServiceDirectory.filter((service) => service.category === item.value).length}</span></button>)}
+            </div>
+          </div>
+          <p className="county-service-results" aria-live="polite">Showing <strong>{filteredServices.length}</strong> of {countyServiceDirectory.length} county services</p>
+        </div>
+
+        {filteredServices.length > 0 ? <div className="county-service-grid">{filteredServices.map((service) => {
+          const isExternal = service.href?.startsWith('http')
+          return <article className="county-service-card" key={service.title}>
+            <div className="county-service-card-top"><span className="service-icon"><Icon name={service.icon} size={25} /></span><span>{categoryLabel(service.category)}</span></div>
+            <h3>{service.title}</h3>
+            <a className="county-service-phone" href={`tel:${service.phone.replace(/\D/g, '')}`}><Icon name="phone" size={18} /><span><small>Phone</small><strong>{displayPhone(service.phone)}</strong></span></a>
+            <div className="county-service-card-action">{service.href ? <a href={isExternal ? service.href : sitePath(service.href)} target={isExternal ? '_blank' : undefined} rel={isExternal ? 'noreferrer' : undefined}>{isExternal ? 'Visit website' : 'Department page'} <Icon name={isExternal ? 'external' : 'arrow'} size={17} /></a> : <span>Call this office for assistance</span>}</div>
+          </article>
+        })}</div> : <div className="county-service-empty" role="status"><Icon name="search" size={27} /><h3>No matching offices</h3><p>Try another office name, service type, or phone number.</p><button type="button" onClick={clearServiceFilters}>Show all services</button></div>}
+      </div>
+    </section>
   )
 }
 
@@ -2735,15 +3039,7 @@ function App() {
           </div>
         </section>
 
-        <section className="section services-section" id="services" aria-labelledby="services-heading">
-          <div className="container">
-            <div className="section-heading centered"><p className="eyebrow">County Services</p><h2 id="services-heading">County help, all in one place</h2><p>Access departments, offices, programs, and services provided by Lee County.</p></div>
-            <div className="service-grid">
-              {services.map((service) => <a className="service-card" href={sitePath(service.href || '#footer')} key={service.title}><span className="service-icon"><Icon name={service.icon} size={27} /></span><h3>{service.title}</h3><p>{service.text}</p><span className="learn-more">Learn more <Icon name="arrow" size={17} /></span></a>)}
-            </div>
-            <div className="center-link"><ArrowLink href="#footer">View all county services</ArrowLink></div>
-          </div>
-        </section>
+        <CountyServicesDirectory />
 
         <section className="government-section" id="government" aria-labelledby="government-heading">
           <div className="government-intro"><div className="government-pattern" aria-hidden="true" /><div className="government-intro-content"><p className="eyebrow light">Lee County Government</p><h2 id="government-heading">Serving our communities. Building our future.</h2><p>Lee County government provides effective public services, supports our communities, and promotes responsible growth throughout the county.</p><ArrowLink href="#footer">Explore county government</ArrowLink></div></div>

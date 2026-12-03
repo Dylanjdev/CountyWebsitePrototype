@@ -76,6 +76,47 @@
 .learn-more { margin-top: auto; padding-top: 20px; display: flex; align-items: center; gap: 8px; color: var(--forest-700); font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; }
 .learn-more svg, .resource-card > svg:last-child { transition: transform 180ms ease; }
 .service-card:hover .learn-more svg, .resource-card:hover > svg:last-child { transform: translateX(4px); }
+.county-services-heading { margin-bottom: 38px; display: flex; align-items: end; justify-content: space-between; gap: 70px; }
+.county-services-heading > div { min-width: 0; }
+.county-services-heading h2 { margin: 0; color: var(--forest-950); font-family: 'Newsreader', Georgia, serif; font-size: clamp(2.5rem,4vw,3.65rem); font-weight: 500; line-height: 1.03; letter-spacing: -.035em; }
+.county-services-heading > p { max-width: 490px; margin: 0 0 4px; color: var(--muted); font-size: .82rem; line-height: 1.75; }
+.county-service-tools { margin-bottom: 25px; padding: 24px; display: grid; grid-template-columns: minmax(260px,.8fr) minmax(0,1.7fr); gap: 18px 24px; align-items: end; background: var(--cream); border: 1px solid #ddd9cf; }
+.county-service-search,
+.county-service-filter { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.county-service-search > span,
+.county-service-filter-heading { color: var(--ink); font-size: .64rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.county-service-search > div { min-height: 45px; padding: 0 12px; display: flex; align-items: center; gap: 9px; color: var(--forest-700); background: white; border: 1px solid #c6d1cc; }
+.county-service-search input { min-width: 0; flex: 1; border: 0; outline: 0; font: inherit; font-size: .7rem; }
+.county-service-filter-heading { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+.county-service-filter-heading > button { padding: 0 0 3px; color: var(--forest-700); background: transparent; border: 0; border-bottom: 1px solid currentColor; font-size: .62rem; font-weight: 700; text-transform: none; cursor: pointer; }
+.county-service-filter-options { display: flex; flex-wrap: wrap; gap: 7px; }
+.county-service-filter-options button { min-height: 45px; padding: 8px 11px; display: inline-flex; align-items: center; gap: 8px; color: var(--forest-900); background: white; border: 1px solid #c6d1cc; font-size: .65rem; font-weight: 700; cursor: pointer; }
+.county-service-filter-options button:hover { border-color: var(--forest-700); }
+.county-service-filter-options button[aria-pressed='true'] { color: white; background: var(--forest-800); border-color: var(--forest-800); }
+.county-service-filter-options button span { min-width: 22px; height: 22px; padding: 0 6px; display: grid; place-items: center; color: var(--forest-800); background: var(--forest-100); border-radius: 11px; font-size: .57rem; }
+.county-service-filter-options button[aria-pressed='true'] span { color: var(--forest-950); background: var(--gold-light); }
+.county-service-results { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: .67rem; }
+.county-service-results strong { color: var(--forest-800); }
+.county-service-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 15px; }
+.county-service-card { min-width: 0; min-height: 240px; padding: 25px; display: flex; flex-direction: column; background: white; border: 1px solid var(--line); transition: border-color 160ms ease,box-shadow 160ms ease,transform 160ms ease; }
+.county-service-card:hover { border-color: #b8c9c1; box-shadow: 0 16px 35px rgba(13,59,49,.08); transform: translateY(-3px); }
+.county-service-card-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.county-service-card-top > span:last-child { color: var(--gold); font-size: .58rem; font-weight: 700; letter-spacing: .08em; text-align: right; text-transform: uppercase; }
+.county-service-card h3 { margin: 20px 0 17px; color: var(--forest-950); font-family: 'Newsreader', Georgia, serif; font-size: 1.35rem; font-weight: 600; line-height: 1.2; }
+.county-service-phone { width: fit-content; display: inline-flex; align-items: center; gap: 9px; color: var(--forest-700); text-decoration: none; }
+.county-service-phone > svg { flex: 0 0 auto; }
+.county-service-phone > span { display: flex; flex-direction: column; gap: 2px; }
+.county-service-phone small { color: var(--muted); font-size: .55rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.county-service-phone strong { font-size: .73rem; }
+.county-service-phone:hover strong { text-decoration: underline; }
+.county-service-card-action { margin-top: auto; padding-top: 22px; }
+.county-service-card-action > a { padding-bottom: 4px; display: inline-flex; align-items: center; gap: 8px; color: var(--forest-700); border-bottom: 1px solid currentColor; font-size: .67rem; font-weight: 700; text-decoration: none; }
+.county-service-card-action > span { color: #7b8782; font-size: .63rem; }
+.county-service-empty { min-height: 250px; padding: 35px; display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; background: var(--cream); border: 1px solid var(--line); }
+.county-service-empty > svg { color: var(--forest-700); }
+.county-service-empty h3 { margin: 16px 0 5px; color: var(--forest-950); font-family: 'Newsreader', Georgia, serif; font-size: 1.45rem; }
+.county-service-empty p { margin: 0; color: var(--muted); font-size: .72rem; }
+.county-service-empty button { margin-top: 18px; padding: 11px 15px; color: white; background: var(--forest-800); border: 0; font-size: .68rem; font-weight: 700; cursor: pointer; }
 .center-link { margin-top: 38px; display: flex; justify-content: center; }
 .arrow-link { width: fit-content; padding-bottom: 5px; display: inline-flex; align-items: center; gap: 11px; color: var(--forest-800); border-bottom: 1px solid currentColor; font-size: .79rem; font-weight: 700; letter-spacing: .035em; text-decoration: none; }
 .arrow-link svg { transition: transform 180ms ease; }
@@ -297,6 +338,97 @@
 .county-office-resource-grid > a > svg { color: #85948e; transition: transform 180ms ease; }
 .county-office-resource-grid > a:hover > svg { transform: translateX(3px); }
 
+.building-page-nav { position: sticky; z-index: 20; top: 0; background: white; border-bottom: 1px solid var(--line); box-shadow: 0 8px 24px rgba(10,50,41,.05); }
+.building-page-nav .container { min-height: 64px; display: flex; align-items: center; gap: 30px; }
+.building-page-nav a { color: var(--forest-800); font-size: .7rem; font-weight: 700; text-decoration: none; }
+.building-page-nav a:not(.building-page-nav-primary):hover { text-decoration: underline; }
+.building-page-nav .building-page-nav-primary { min-height: 64px; margin-left: auto; padding: 0 20px; display: inline-flex; align-items: center; gap: 9px; color: white; background: var(--forest-800); }
+.building-page-nav-primary:hover { background: var(--forest-950); }
+#permit-requirements,
+#fee-schedule,
+#solar-permits { scroll-margin-top: 64px; }
+
+.building-overview { background: var(--cream); }
+.building-overview-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(350px,420px); gap: 80px; align-items: start; }
+.building-overview-copy h2,
+.building-section-heading h2,
+.building-solar-intro h2 { margin: 0; color: var(--forest-950); font-family: 'Newsreader', Georgia, serif; font-size: clamp(2.5rem,4vw,3.65rem); font-weight: 500; line-height: 1.03; letter-spacing: -.035em; }
+.building-overview-copy > p:not(.eyebrow) { max-width: 670px; margin: 22px 0 0; color: var(--muted); font-size: .84rem; line-height: 1.8; }
+.building-overview-actions { margin-top: 31px; display: flex; flex-wrap: wrap; gap: 10px; }
+.building-overview-actions a { min-height: 50px; padding: 0 18px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-size: .72rem; font-weight: 700; text-decoration: none; }
+.building-primary-action { color: white; background: var(--forest-800); border: 1px solid var(--forest-800); }
+.building-primary-action:hover { background: var(--forest-950); border-color: var(--forest-950); }
+.building-secondary-action { color: var(--forest-800); background: white; border: 1px solid #b8c6c0; }
+.building-overview-copy .building-action-note { margin-top: 11px; color: #7c8883; font-size: .64rem; }
+
+.building-contact-card { padding: 34px; color: white; background: var(--forest-900); box-shadow: 0 22px 55px rgba(10,50,41,.14); }
+.building-contact-card .eyebrow { color: var(--gold-light); }
+.building-contact-card > h2 { margin: 0 0 26px; color: white; font-family: 'Newsreader', Georgia, serif; font-size: 2rem; font-weight: 500; line-height: 1.05; }
+.building-staff-list { border-top: 1px solid rgba(255,255,255,.16); }
+.building-staff-list article { padding: 17px 0; display: grid; grid-template-columns: 45px minmax(0,1fr); gap: 13px; border-bottom: 1px solid rgba(255,255,255,.16); }
+.building-staff-list article > span { width: 45px; height: 45px; display: grid; place-items: center; color: var(--forest-950); background: var(--gold-light); border-radius: 50%; font-family: 'Newsreader', Georgia, serif; font-size: .9rem; font-weight: 600; }
+.building-staff-list article p { margin: 0 0 3px; color: #b9cbc4; font-size: .57rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.building-staff-list article h3 { margin: 0; color: white; font-family: 'Newsreader', Georgia, serif; font-size: 1.15rem; font-weight: 600; }
+.building-staff-list article a { margin-top: 4px; display: block; overflow-wrap: anywhere; color: #d2dfda; font-size: .67rem; text-decoration: none; }
+.building-staff-list article a:hover { color: white; text-decoration: underline; }
+.building-contact-row { padding: 17px 0; display: grid; grid-template-columns: 40px minmax(0,1fr); gap: 13px; border-bottom: 1px solid rgba(255,255,255,.16); }
+.building-contact-row > span { width: 40px; height: 40px; display: grid; place-items: center; color: var(--gold-light); background: rgba(255,255,255,.07); border-radius: 50%; }
+.building-contact-row address,
+.building-contact-row p { margin: 0; color: #d1ded9; font-size: .72rem; font-style: normal; line-height: 1.7; }
+.building-contact-row strong { color: white; }
+.building-contact-phone { min-height: 62px; margin-top: 17px; padding: 12px 15px; display: flex; align-items: center; gap: 13px; color: white; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); text-decoration: none; }
+.building-contact-phone > svg { flex: 0 0 auto; color: var(--gold-light); }
+.building-contact-phone > span { display: flex; flex-direction: column; color: #c3d1cc; font-size: .6rem; }
+.building-contact-phone strong { margin-top: 3px; color: white; font-size: .75rem; }
+.building-contact-phone:hover { background: rgba(255,255,255,.14); }
+
+.building-permits { background: white; }
+.building-section-heading { margin-bottom: 43px; display: flex; align-items: end; justify-content: space-between; gap: 70px; }
+.building-section-heading > div { min-width: 0; }
+.building-section-heading > p { max-width: 440px; margin: 0 0 3px; color: var(--muted); font-size: .8rem; line-height: 1.75; }
+.building-requirements-list { margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; list-style: none; }
+.building-requirements-list li { min-height: 91px; padding: 20px 22px; display: grid; grid-template-columns: 43px minmax(0,1fr); align-items: center; gap: 15px; background: var(--cream); border: 1px solid var(--line); }
+.building-requirements-list li > span { color: var(--gold); font-family: 'Newsreader', Georgia, serif; font-size: .82rem; }
+.building-requirements-list li > p { margin: 0; color: var(--forest-950); font-family: 'Newsreader', Georgia, serif; font-size: 1.08rem; font-weight: 600; line-height: 1.3; }
+.building-permit-help { margin-top: 26px; padding: 24px 26px; display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 18px; color: var(--forest-900); background: var(--forest-100); border-left: 4px solid var(--forest-700); }
+.building-permit-help > span { width: 50px; height: 50px; display: grid; place-items: center; background: white; border-radius: 50%; }
+.building-permit-help h3 { margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 1.22rem; font-weight: 600; }
+.building-permit-help p { margin: 5px 0 0; color: var(--muted); font-size: .7rem; line-height: 1.55; }
+.building-permit-help > a { padding-bottom: 4px; display: inline-flex; align-items: center; gap: 8px; color: var(--forest-700); border-bottom: 1px solid currentColor; font-size: .7rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+
+.building-fees { background: var(--cream); }
+.building-fee-columns { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; align-items: start; }
+.building-fee-column { min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.building-fee-group { min-width: 0; background: white; border: 1px solid var(--line); }
+.building-fee-group h3 { margin: 0; padding: 20px 22px; color: white; background: var(--forest-800); font-family: 'Newsreader', Georgia, serif; font-size: 1.32rem; font-weight: 600; text-transform: capitalize; }
+.building-fee-group table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.building-fee-group th,
+.building-fee-group td { padding: 15px 20px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.building-fee-group tr:last-child th,
+.building-fee-group tr:last-child td { border-bottom: 0; }
+.building-fee-group th { width: 58%; color: var(--ink); font-size: .7rem; font-weight: 700; line-height: 1.45; text-align: left; }
+.building-fee-group th small { margin-top: 4px; display: block; color: var(--muted); font-size: .6rem; font-weight: 400; line-height: 1.45; }
+.building-fee-group td { color: var(--forest-800); font-size: .7rem; font-weight: 700; line-height: 1.45; text-align: right; overflow-wrap: anywhere; }
+.building-fee-notes { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.building-fee-notes > div { padding: 20px 22px; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 13px; color: #725323; background: #f3eadb; border-left: 3px solid #b18b4e; }
+.building-fee-notes svg { margin-top: 1px; }
+.building-fee-notes p { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.building-fee-notes strong { color: #5d431b; font-family: 'Newsreader', Georgia, serif; font-size: 1.03rem; }
+.building-fee-notes span { font-size: .67rem; line-height: 1.55; }
+
+.building-solar { background: white; }
+.building-solar-layout { display: grid; grid-template-columns: minmax(260px,360px) minmax(0,1fr); gap: 75px; align-items: start; }
+.building-solar-intro > p:not(.eyebrow) { margin: 22px 0 0; color: var(--muted); font-size: .82rem; line-height: 1.75; }
+.building-solar-note { margin-top: 27px; padding: 18px; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 12px; color: var(--forest-900); background: var(--forest-100); border-left: 3px solid var(--forest-700); }
+.building-solar-note p { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.building-solar-note strong { font-family: 'Newsreader', Georgia, serif; font-size: 1rem; }
+.building-solar-note span { color: var(--muted); font-size: .66rem; line-height: 1.5; }
+.building-solar-checklist { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.building-solar-checklist li { padding: 25px 4px; display: grid; grid-template-columns: 48px minmax(0,1fr); gap: 18px; border-bottom: 1px solid var(--line); }
+.building-solar-checklist li > span { width: 42px; height: 42px; display: grid; place-items: center; color: white; background: var(--forest-800); border-radius: 50%; font-family: 'Newsreader', Georgia, serif; font-size: 1.05rem; }
+.building-solar-checklist h3 { margin: 0; color: var(--forest-950); font-family: 'Newsreader', Georgia, serif; font-size: 1.25rem; font-weight: 600; }
+.building-solar-checklist p { margin: 7px 0 0; color: var(--muted); font-size: .74rem; line-height: 1.7; }
+
 .document-library-section,
 .county-calendar-section,
 .admin-section { background: var(--cream); }
@@ -445,10 +577,12 @@
 .meeting-archive-note p { margin: 0; font-size: .72rem; line-height: 1.5; }
 
 .calendar-page-heading { margin-bottom: 35px; display: flex; align-items: end; justify-content: space-between; gap: 30px; }
+.calendar-page-heading > div { min-width: 0; }
 .calendar-page-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px 22px; }
 .calendar-page-actions a { padding-bottom: 4px; display: inline-flex; align-items: center; gap: 8px; color: var(--forest-700); border-bottom: 1px solid currentColor; font-size: .75rem; font-weight: 700; text-decoration: none; }
 .calendar-filters { margin-bottom: 28px; padding: 24px; background: #f3f5f1; border: 1px solid #d5ddd8; }
 .calendar-filter-heading { display: flex; align-items: start; justify-content: space-between; gap: 24px; }
+.calendar-filter-heading > div { min-width: 0; }
 .calendar-filter-heading h3 { margin: 0; color: var(--forest-950); font-family: 'Newsreader', Georgia, serif; font-size: 1.45rem; font-weight: 600; }
 .calendar-filter-heading p { margin: 6px 0 0; color: var(--muted); font-size: .72rem; line-height: 1.5; }
 .calendar-filter-heading > button { padding: 7px 0 4px; color: var(--forest-700); background: transparent; border: 0; border-bottom: 1px solid currentColor; font-size: .69rem; font-weight: 700; cursor: pointer; }
@@ -458,8 +592,8 @@
 .calendar-category-options button[aria-pressed='true'] { color: white; background: var(--forest-800); border-color: var(--forest-800); }
 .calendar-category-options button span { min-width: 22px; height: 22px; padding: 0 6px; display: grid; place-items: center; color: var(--forest-800); background: var(--forest-100); border-radius: 11px; font-size: .6rem; }
 .calendar-category-options button[aria-pressed='true'] span { color: var(--forest-950); background: var(--gold-light); }
-.calendar-filter-controls { margin-top: 17px; display: grid; grid-template-columns: minmax(260px,1fr) minmax(190px,260px); gap: 12px; }
-.calendar-filter-controls label { display: flex; flex-direction: column; gap: 7px; color: var(--ink); font-size: .66rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.calendar-filter-controls { margin-top: 17px; display: grid; grid-template-columns: minmax(0,1fr) minmax(190px,260px); gap: 12px; }
+.calendar-filter-controls label { min-width: 0; display: flex; flex-direction: column; gap: 7px; color: var(--ink); font-size: .66rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
 .calendar-filter-controls select,
 .calendar-search > div { min-height: 45px; color: var(--ink); background: white; border: 1px solid #c6d1cc; font: inherit; }
 .calendar-filter-controls select { width: 100%; padding: 0 12px; text-transform: none; }
@@ -469,8 +603,9 @@
 .calendar-results-summary { margin: 17px 0 0; color: var(--muted); font-size: .69rem; }
 .calendar-results-summary strong { color: var(--forest-800); }
 .calendar-clear-button { margin-top: 14px; padding: 10px 15px; color: white; background: var(--forest-800); border: 0; font-size: .7rem; font-weight: 700; cursor: pointer; }
-.calendar-event-list { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
-.calendar-event { min-height: 210px; padding: 29px; display: grid; grid-template-columns: 68px 1fr; gap: 23px; color: var(--ink); background: white; border: 1px solid var(--line); }
+.calendar-event-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 17px; }
+.calendar-event { min-width: 0; min-height: 210px; padding: 29px; display: grid; grid-template-columns: 68px minmax(0,1fr); gap: 23px; color: var(--ink); background: white; border: 1px solid var(--line); }
+.calendar-event > div:last-child { min-width: 0; }
 .event-date { width: 68px; height: 76px; padding: 9px 5px; display: flex; align-items: center; justify-content: center; flex-direction: column; color: white; background: var(--forest-800); }
 .event-date strong { font-family: 'Newsreader', Georgia, serif; font-size: 1.9rem; line-height: 1; }
 .event-date span { margin-top: 4px; font-size: .67rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
@@ -478,6 +613,9 @@
 .calendar-event h3 { margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 1.35rem; font-weight: 600; line-height: 1.2; }
 .calendar-event div:nth-child(2) > span { margin-top: 9px; display: block; color: var(--forest-700); font-size: .72rem; font-weight: 600; }
 .calendar-event small { margin-top: 12px; display: -webkit-box; overflow: hidden; color: var(--muted); font-size: .72rem; line-height: 1.55; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.calendar-event h3,
+.calendar-event div:nth-child(2) > span,
+.calendar-event small { overflow-wrap: anywhere; }
 
 .calendar-submit-section { scroll-margin-top: 20px; background: white; border-top: 1px solid var(--line); }
 .calendar-submit-layout { display: grid; grid-template-columns: minmax(260px,350px) minmax(0,1fr); gap: 75px; align-items: start; }
@@ -488,15 +626,15 @@
 .calendar-submit-note p { margin: 0; display: flex; flex-direction: column; gap: 5px; }
 .calendar-submit-note strong { font-family: 'Newsreader', Georgia, serif; font-size: 1.05rem; }
 .calendar-submit-note span { color: var(--muted); font-size: .68rem; line-height: 1.5; }
-.event-submission-form { position: relative; padding: 30px; background: var(--cream); border: 1px solid #ddd9cf; }
+.event-submission-form { position: relative; min-width: 0; padding: 30px; background: var(--cream); border: 1px solid #ddd9cf; }
 .event-submission-modes { margin-bottom: 26px; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #bdc9c3; }
-.event-submission-modes button { min-height: 47px; color: var(--forest-800); background: white; border: 0; font-size: .73rem; font-weight: 700; cursor: pointer; }
+.event-submission-modes button { min-width: 0; min-height: 47px; padding: 8px 12px; color: var(--forest-800); background: white; border: 0; font-size: .73rem; font-weight: 700; cursor: pointer; }
 .event-submission-modes button + button { border-left: 1px solid #bdc9c3; }
 .event-submission-modes button[aria-pressed='true'] { color: white; background: var(--forest-800); }
 .event-submission-fields { display: flex; flex-direction: column; gap: 17px; }
-.event-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.event-date-fields { grid-template-columns: repeat(auto-fit,minmax(130px,1fr)); }
-.event-submission-form label { display: flex; flex-direction: column; gap: 7px; color: var(--ink); font-size: .7rem; font-weight: 700; }
+.event-field-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.event-date-fields { grid-template-columns: repeat(auto-fit,minmax(min(130px,100%),1fr)); }
+.event-submission-form label { min-width: 0; display: flex; flex-direction: column; gap: 7px; color: var(--ink); font-size: .7rem; font-weight: 700; }
 .event-submission-form label > span { color: #7f8985; font-size: .6rem; font-weight: 500; }
 .event-submission-form input,
 .event-submission-form select,
@@ -520,6 +658,7 @@
 .event-submission-privacy { margin: 15px 0 0; color: var(--muted); font-size: .63rem; line-height: 1.55; }
 .event-csv-upload { padding: 22px; background: white; border: 1px solid #d5ddd8; }
 .event-csv-heading { display: flex; align-items: start; justify-content: space-between; gap: 25px; }
+.event-csv-heading > div { min-width: 0; }
 .event-csv-heading h3 { margin: 0; color: var(--forest-950); font-family: 'Newsreader', Georgia, serif; font-size: 1.35rem; font-weight: 600; }
 .event-csv-heading p { max-width: 530px; margin: 7px 0 0; color: var(--muted); font-size: .68rem; line-height: 1.55; }
 .event-csv-heading a { flex: 0 0 auto; padding: 10px 12px; color: var(--forest-800); border: 1px solid #aebdb6; font-size: .66rem; font-weight: 700; text-decoration: none; }
@@ -644,6 +783,18 @@
 .auto-repair-restore p { margin: 0; color: #37594f; font-size: .64rem; line-height: 1.5; }
 .auto-repair-restore button { flex: 0 0 auto; color: #7f2424; background: white; border-color: #c99891; }
 .auto-repair-restore button:disabled { opacity: .65; cursor: wait; }
+.wcag-manual-checks { margin: 0 0 20px; padding: 20px; color: var(--ink); background: #faf4e8; border: 1px solid #dbc69f; border-left: 4px solid #b78a42; }
+.wcag-manual-checks-heading { display: flex; justify-content: space-between; align-items: start; gap: 18px; }
+.wcag-manual-checks-heading h4 { margin: 2px 0 0; color: var(--forest-950); font-family: 'Newsreader', Georgia, serif; font-size: 1.35rem; font-weight: 600; }
+.wcag-manual-checks-heading > span { padding: 5px 8px; flex: 0 0 auto; color: #725323; background: #f0e7d7; border-radius: 2px; font-size: .58rem; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; }
+.wcag-manual-checks > p { margin: 13px 0 0; color: #654d27; font-size: .69rem; line-height: 1.55; }
+.wcag-manual-checks > ul { margin: 16px 0 0; padding: 0; display: grid; gap: 9px; list-style: none; }
+.wcag-manual-checks > ul > li { padding: 14px; display: grid; grid-template-columns: 108px minmax(0,1fr); gap: 14px; align-items: start; background: white; border: 1px solid #ded4bf; }
+.wcag-manual-status { width: fit-content; padding: 5px 7px; color: #725323; background: #f0e7d7; border-radius: 2px; font-size: .56rem; font-weight: 800; letter-spacing: .04em; text-align: center; text-transform: uppercase; }
+.wcag-manual-checks h5 { margin: 0; color: var(--ink); font-size: .72rem; }
+.wcag-manual-checks h5 > span { margin-left: 7px; color: #725323; font-size: .59rem; font-weight: 800; white-space: nowrap; }
+.wcag-manual-checks li p { margin: 6px 0 0; color: var(--muted); font-size: .65rem; line-height: 1.5; }
+.wcag-manual-checks li p strong { color: var(--ink); }
 .accessibility-remediation-workflow { margin: 0 0 20px; padding: 20px; color: var(--ink); background: #f7f8f5; border: 1px solid var(--line); border-left: 4px solid var(--gold); }
 .accessibility-remediation-workflow > div { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; }
 .accessibility-remediation-workflow h4 { margin: 0; color: var(--forest-950); font-family: 'Newsreader', Georgia, serif; font-size: 1.25rem; font-weight: 600; }
@@ -801,6 +952,11 @@
   .hero-content { padding-top: 50px; padding-bottom: 75px; }
   .hero-section h1 { font-size: clamp(3.8rem,13vw,6rem); }
   .service-grid { grid-template-columns: 1fr 1fr; }
+  .county-services-heading { align-items: flex-start; flex-direction: column; gap: 18px; }
+  .county-services-heading > p { max-width: 650px; }
+  .county-service-tools { grid-template-columns: 1fr; }
+  .county-service-results { grid-column: auto; }
+  .county-service-grid { grid-template-columns: 1fr 1fr; }
   .government-section { grid-template-columns: 1fr; }
   .government-intro { min-height: 540px; padding: 75px max(9vw,36px); }
   .government-links { padding: 38px max(9vw,36px); }
@@ -812,6 +968,14 @@
   .county-office-section-heading { align-items: flex-start; flex-direction: column; gap: 18px; }
   .county-office-section-heading > p { max-width: 650px; }
   .county-office-responsibility-grid { grid-template-columns: 1fr 1fr; }
+  .building-page-nav .container { gap: 22px; }
+  .building-overview-grid { grid-template-columns: 1fr; gap: 42px; }
+  .building-contact-card { width: min(100%,620px); }
+  .building-section-heading { align-items: flex-start; flex-direction: column; gap: 18px; }
+  .building-section-heading > p { max-width: 650px; }
+  .building-fee-columns { grid-template-columns: 1fr; }
+  .building-solar-layout { grid-template-columns: 1fr; gap: 42px; }
+  .building-solar-intro { max-width: 650px; }
   .document-library-layout { grid-template-columns: 1fr; gap: 45px; }
   .document-sidebar { position: static; }
   .document-sidebar nav { display: grid; grid-template-columns: 1fr 1fr; }
@@ -829,7 +993,12 @@
   .meeting-search { grid-column: 1 / -1; }
   .meeting-record { grid-template-columns: 72px 1fr; }
   .meeting-document-actions { grid-column: 2; }
+  .calendar-page-heading { align-items: flex-start; flex-direction: column; gap: 24px; }
+  .calendar-page-actions { justify-content: flex-start; }
+  .calendar-category-options { display: grid; grid-template-columns: repeat(auto-fit,minmax(145px,1fr)); }
+  .calendar-category-options button { min-width: 0; justify-content: space-between; text-align: left; }
   .calendar-filter-controls { grid-template-columns: 1fr 220px; }
+  .calendar-event-list { grid-template-columns: 1fr; }
   .calendar-submit-layout { grid-template-columns: 1fr; gap: 42px; }
   .calendar-submit-intro { max-width: 650px; }
   .admin-layout { grid-template-columns: 1fr; }
@@ -871,6 +1040,11 @@
   .section-heading h2, .community-copy h2, .business-copy h2 { font-size: 2.55rem; }
   .service-grid { grid-template-columns: 1fr; }
   .service-card { min-height: 245px; }
+  .county-service-tools { padding: 19px 16px; }
+  .county-service-filter-options { display: grid; grid-template-columns: 1fr 1fr; }
+  .county-service-filter-options button { min-width: 0; justify-content: space-between; text-align: left; }
+  .county-service-grid { grid-template-columns: 1fr; }
+  .county-service-card { min-height: 220px; padding: 22px 20px; }
   .government-intro { min-height: 520px; padding: 67px 26px; }
   .government-intro h2 { font-size: 3rem; }
   .government-links { padding: 28px 22px; }
@@ -903,6 +1077,26 @@
   .county-office-responsibility-grid article { min-height: 235px; }
   .county-office-resource-grid { grid-template-columns: 1fr; }
   .county-office-resource-grid > a { padding: 20px 17px; gap: 14px; }
+  .building-page-nav { position: static; }
+  .building-page-nav .container { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .building-page-nav a { min-height: 48px; padding: 0 15px; display: flex; align-items: center; justify-content: center; text-align: center; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .building-page-nav .building-page-nav-primary { min-height: 48px; margin-left: 0; padding: 0 15px; }
+  #permit-requirements,
+  #fee-schedule,
+  #solar-permits { scroll-margin-top: 0; }
+  .building-overview-actions { align-items: stretch; flex-direction: column; }
+  .building-overview-actions a { width: 100%; }
+  .building-contact-card { padding: 29px 22px; }
+  .building-requirements-list { grid-template-columns: 1fr; }
+  .building-requirements-list li { min-height: 82px; padding: 18px; }
+  .building-permit-help { padding: 22px 19px; grid-template-columns: auto minmax(0,1fr); }
+  .building-permit-help > a { width: fit-content; grid-column: 2; }
+  .building-fee-group h3 { padding: 18px; }
+  .building-fee-group th,
+  .building-fee-group td { padding: 14px 15px; }
+  .building-fee-notes { grid-template-columns: 1fr; }
+  .building-solar-checklist li { grid-template-columns: 42px minmax(0,1fr); gap: 14px; }
+  .building-solar-checklist li > span { width: 38px; height: 38px; }
   .page-contact-inner { align-items: flex-start; flex-direction: column; gap: 31px; }
   .document-sidebar nav { grid-template-columns: 1fr; }
   .document-sidebar nav a:nth-child(odd) { border-right: 0; }
@@ -928,13 +1122,9 @@
   .meeting-document-actions { grid-column: 1 / -1; }
   .meeting-document-actions > a { min-width: 0; flex: 1; }
   .document-results-heading,
-  .calendar-page-heading,
   .admin-toolbar { align-items: flex-start; flex-direction: column; }
   .calendar-filters { padding: 19px 16px; }
-  .calendar-page-actions { justify-content: flex-start; }
   .calendar-filter-heading { flex-direction: column; gap: 8px; }
-  .calendar-category-options { display: grid; grid-template-columns: 1fr 1fr; }
-  .calendar-category-options button { justify-content: space-between; }
   .calendar-filter-controls { grid-template-columns: 1fr; }
   .event-submission-form { padding: 21px 16px; }
   .event-field-row { grid-template-columns: 1fr; }
@@ -944,8 +1134,7 @@
   .document-row { grid-template-columns: auto 1fr; padding: 22px 18px; }
   .document-row > a,
   .document-row > .download-unavailable { width: fit-content; grid-column: 2; }
-  .calendar-event-list { grid-template-columns: 1fr; }
-  .calendar-event { padding: 22px 18px; grid-template-columns: 58px 1fr; }
+  .calendar-event { min-height: 0; padding: 22px 18px; grid-template-columns: 58px minmax(0,1fr); gap: 17px; }
   .event-date { width: 58px; }
   .admin-auth-card { padding: 28px 23px; }
   .account-setup-overlay { padding: 15px; }
@@ -973,6 +1162,10 @@
   .auto-repair-restore button { width: 100%; text-align: center; }
   .accessibility-remediation-workflow { padding: 17px 15px; }
   .accessibility-remediation-workflow > div { align-items: flex-start; flex-direction: column; gap: 5px; }
+  .wcag-manual-checks { padding: 17px 15px; }
+  .wcag-manual-checks-heading { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .wcag-manual-checks > ul > li { grid-template-columns: 1fr; gap: 9px; }
+  .wcag-manual-checks h5 > span { margin: 4px 0 0; display: block; white-space: normal; }
   .admin-accessibility-sections li { grid-template-columns: 1fr; gap: 8px; }
   .accessibility-rule-status { width: fit-content; }
   .event-list-heading { align-items: flex-start; }
@@ -980,6 +1173,17 @@
   .admin-event-filters { grid-template-columns: 1fr; }
   .notice-preview-overlay { padding: 15px; }
   .notice-preview-dialog { max-height: calc(100vh - 30px); padding: 18px; }
+}
+
+@media (max-width: 350px) {
+  .county-service-filter-options { grid-template-columns: 1fr; }
+  .calendar-page-actions { align-items: flex-start; flex-direction: column; }
+  .calendar-category-options { grid-template-columns: 1fr; }
+  .calendar-event { padding: 18px 14px; grid-template-columns: 52px minmax(0,1fr); gap: 14px; }
+  .event-date { width: 52px; height: 70px; }
+  .event-date strong { font-size: 1.7rem; }
+  .event-submission-modes { grid-template-columns: 1fr; }
+  .event-submission-modes button + button { border-top: 1px solid #bdc9c3; border-left: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
