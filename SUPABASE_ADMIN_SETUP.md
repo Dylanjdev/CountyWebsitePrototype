@@ -52,7 +52,21 @@ npm run generate:meetings
 
 Audio files were not part of the PDF migration. They remain local or use the official legacy URLs already recorded in the static index.
 
-If an older installation applied the storage migrations in a different order, run [`supabase/storage_public_read_policy.sql`](supabase/storage_public_read_policy.sql) once. It restores public read access for published documents, current notices, and meeting PDFs while keeping drafts private.
+## Add editable Zoning Department PDFs
+
+After the document, public-notice, and meeting migrations are installed, run all of [`supabase/zoning_documents.sql`](supabase/zoning_documents.sql). This additive migration:
+
+- creates six stable PDF slots for the zoning ordinance, comprehensive plan, zoning permit, variance, rezoning, and special use applications;
+- preserves the current official county PDF links as the initial public versions;
+- lets approved administrators rename, describe, hide, or replace each PDF from the **Zoning PDFs** tab;
+- allows zoning PDFs up to 50 MB while retaining the 25 MB limit for notices, meetings, and general library uploads;
+- imports the seeded official county PDFs into protected storage on the first Auto-repair click, then runs the same Adobe accessibility repair, checker report, comparison, and original-file restore workflow used for meeting and library PDFs;
+- extends the private storage bucket policy so only published zoning replacements can be opened by public visitors.
+
+The script can be rerun safely and does not overwrite changes already made by staff.
+Rerun it after deploying this version if the zoning table already exists; it raises both the existing zoning record constraint and the shared bucket ceiling to 50 MB. The Supabase project's global Storage limit must also be at least 50 MB.
+
+If an older installation applied the storage migrations in a different order, run [`supabase/storage_public_read_policy.sql`](supabase/storage_public_read_policy.sql) once after all four content migrations. It restores public read access for published documents, current notices, meeting PDFs, and zoning PDFs while keeping drafts private.
 
 ## Local configuration
 
@@ -81,7 +95,7 @@ If invitations are sent with the Auth Admin API instead of the Supabase Dashboar
 
 An Auth invitation and administrator authorization are separate. Before the new user signs in, add the invited user's ID to `calendar_admins` through the existing administrator procedure. Do not weaken the table's Row Level Security policies or treat every authenticated account as an administrator.
 
-From the **Public notices** tab, staff can create a draft, preview it, publish it, edit its content, replace its PDF, or archive it. The **Meetings** tab manages Board of Supervisors agendas and minutes. The **Document library** tab manages bids, budgets, forms, reports, and other standalone files.
+From the **Public notices** tab, staff can create a draft, preview it, publish it, edit its content, replace its PDF, or archive it. The **Meetings** tab manages Board of Supervisors agendas and minutes. The **Zoning PDFs** tab manages every PDF shown on the Zoning Department page. The **Document library** tab manages bids, budgets, forms, reports, and other standalone files.
 
 Create and revoke administrators through the Lee County Supabase project's existing administrator procedure. Public sign-up should remain disabled.
 

@@ -5,6 +5,10 @@ private `county-documents` bucket to Adobe PDF Accessibility Auto-Tag, then
 saves the tagged PDF and optional XLSX accessibility report back to the same
 bucket. Only users listed in `calendar_admins` can invoke it.
 
+The function keeps the standard 25 MB storage ceiling for notices, meetings,
+and general library documents, while zoning PDFs and their repair backups may
+use up to 50 MB.
+
 ## Secrets
 
 Set these values from Adobe's `pdfservices-api-credentials.json`:
@@ -70,3 +74,11 @@ PDF, saves its JSON report beside the PDF in private Storage, and returns the
 counts for passed, failed, and manual-review rules. A successful machine check
 does not replace the manual review Adobe identifies for reading order, color
 contrast, or the meaning of alternate text.
+
+If Adobe rejects asset creation, the function retries temporary rate-limit and
+service failures and returns Adobe's error code to the administrator. A 401 or
+403 response usually means the client ID and secret do not belong to the same
+PDF Services credential or that PDF Services is not enabled for that Adobe
+project. `INVALID_PLAN_CODE` means the credential is not enrolled in a plan
+that permits the requested service. Confirm current quota and usage in Adobe
+Developer Console before retrying quota-related errors.

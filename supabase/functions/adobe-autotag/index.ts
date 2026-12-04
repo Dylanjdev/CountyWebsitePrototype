@@ -3,7 +3,8 @@ import { PDFDocument, PDFName } from 'pdf-lib'
 
 const ADOBE_API_ORIGIN = 'https://pdf-services.adobe.io'
 const DOCUMENT_BUCKET = 'county-documents'
-const MAX_STORAGE_FILE_SIZE = 25 * 1024 * 1024
+const STANDARD_MAX_STORAGE_FILE_SIZE = 25 * 1024 * 1024
+const ZONING_MAX_STORAGE_FILE_SIZE = 50 * 1024 * 1024
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -52,7 +53,12 @@ type RestoreBackupRequest = {
   outputPath: string
 }
 
-type FunctionRequest = StartRequest | StatusRequest | CheckerStartRequest | CheckerStatusRequest | RestoreBackupRequest
+type ImportExternalZoningRequest = {
+  action: 'import-external-zoning'
+  documentKey: string
+}
+
+type FunctionRequest = StartRequest | StatusRequest | CheckerStartRequest | CheckerStatusRequest | RestoreBackupRequest | ImportExternalZoningRequest
 
 type AdobeAsset = {
   assetID?: string
@@ -153,6 +159,92 @@ function defaultBackupPath(sourcePath: string) {
   return sourcePath.replace(/\.pdf$/i, '-pre-auto-repair.pdf')
 }
 
+function storageFileSizeLimit(path: string) {
+  return path.startsWith('zoning/') ? ZONING_MAX_STORAGE_FILE_SIZE : STANDARD_MAX_STORAGE_FILE_SIZE
+}
+
+function storageFileSizeLimitMB(path: string) {
+  return storageFileSizeLimit(path) / (1024 * 1024)
+}
+
+const zoningDocumentKeys = new Set([
+  'zoning-ordinance',
+  'comprehensive-plan',
+  'zoning-permit-application',
+  'variance-application',
+  'rezoning-application',
+  'special-use-application',
+])
+
+function validateLegacyZoningPdfUrl(value: unknown) {
+  if (typeof value !== 'string') throw new HttpError(400, 'This zoning record does not have an external PDF link.')
+  let url: URL
+  try {
+    url = new URL(value)
+  } catch {
+    throw new HttpError(400, 'The zoning PDF link is invalid.')
+  }
+  if (url.protocol !== 'https:' || !['leecova.com', 'www.leecova.com'].includes(url.hostname) || !url.pathname.startsWith('/_files/ugd/') || !url.pathname.toLowerCase().endsWith('.pdf')) {
+    throw new HttpError(400, 'Only official Lee County legacy PDF links can be imported automatically. Upload this PDF from the editor instead.')
+  }
+  return url
+}
+
+async function importExternalZoningPdf(body: ImportExternalZoningRequest, supabase: SupabaseClient, userId: string) {
+  const documentKey = typeof body.documentKey === 'string' ? body.documentKey.trim() : ''
+  if (!zoningDocumentKeys.has(documentKey)) throw new HttpError(400, 'The zoning document key is invalid.')
+
+  const { data: document, error: documentError } = await supabase
+    .from('zoning_documents')
+    .select('document_key,title,external_url,storage_path')
+    .eq('document_key', documentKey)
+    .maybeSingle()
+  if (documentError || !document) throw new HttpError(404, 'The zoning PDF record could not be found.', documentError?.message)
+  if (document.storage_path) return { status: 'done', storagePath: document.storage_path, imported: false }
+
+  const sourceUrl = validateLegacyZoningPdfUrl(document.external_url)
+  const response = await fetch(sourceUrl, {
+    redirect: 'follow',
+    headers: { Accept: 'application/pdf' },
+  })
+  if (!response.ok) throw new HttpError(502, `The official zoning PDF could not be downloaded (${response.status}).`)
+  const finalUrl = new URL(response.url)
+  if (finalUrl.protocol !== 'https:' || !(['leecova.com', 'www.leecova.com'].includes(finalUrl.hostname) || finalUrl.hostname.endsWith('.filesusr.com'))) {
+    throw new HttpError(502, 'The official zoning PDF redirected to an unexpected website.')
+  }
+  const contentLength = Number(response.headers.get('content-length')) || 0
+  if (contentLength > ZONING_MAX_STORAGE_FILE_SIZE) throw new HttpError(413, 'The zoning PDF exceeds the 50 MB storage limit.')
+
+  const sourceBytes = new Uint8Array(await response.arrayBuffer())
+  if (!sourceBytes.length || sourceBytes.length > ZONING_MAX_STORAGE_FILE_SIZE) throw new HttpError(413, 'The zoning PDF is empty or exceeds the 50 MB storage limit.')
+  const signature = String.fromCharCode(...sourceBytes.slice(0, 5))
+  if (signature !== '%PDF-') throw new HttpError(422, 'The official zoning link did not return a valid PDF.')
+
+  const fileName = `${documentKey}.pdf`
+  const storagePath = `zoning/${documentKey}/${crypto.randomUUID()}-${fileName}`
+  const pdfBuffer = new ArrayBuffer(sourceBytes.byteLength)
+  new Uint8Array(pdfBuffer).set(sourceBytes)
+  const pdf = new Blob([pdfBuffer], { type: 'application/pdf' })
+  const { error: uploadError } = await supabase.storage
+    .from(DOCUMENT_BUCKET)
+    .upload(storagePath, pdf, { contentType: 'application/pdf', upsert: false })
+  if (uploadError) throw new HttpError(502, 'The zoning PDF could not be saved to county storage.', uploadError.message)
+
+  const { error: updateError } = await supabase.from('zoning_documents').update({
+    storage_path: storagePath,
+    file_name: fileName,
+    mime_type: 'application/pdf',
+    file_size: pdf.size,
+    updated_by: userId,
+  }).eq('document_key', documentKey)
+  if (updateError) {
+    await supabase.storage.from(DOCUMENT_BUCKET).remove([storagePath])
+    throw new HttpError(502, 'The imported zoning PDF record could not be updated.', updateError.message)
+  }
+
+  return { status: 'done', storagePath, fileName, fileSize: pdf.size, imported: true }
+}
+
 function normalizeDocumentTitle(value: unknown) {
   if (typeof value !== 'string') return undefined
   const title = value.trim().replace(/\s+/g, ' ')
@@ -194,10 +286,27 @@ async function readResponseBody(response: Response) {
   }
 }
 
+function remoteErrorSummary(details: unknown) {
+  if (typeof details === 'string') return details.replace(/\s+/g, ' ').trim().slice(0, 500)
+  if (!details || typeof details !== 'object') return ''
+  const record = details as Record<string, unknown>
+  const nestedError = record.error && typeof record.error === 'object' ? record.error as Record<string, unknown> : null
+  const code = nestedError?.code || record.code || record.error_code || record.type
+  const message = nestedError?.message || record.message || record.error_description || (typeof record.error === 'string' ? record.error : '')
+  return [code, message]
+    .filter((value) => typeof value === 'string' && value.trim())
+    .map((value) => String(value).replace(/\s+/g, ' ').trim())
+    .filter((value, index, values) => values.indexOf(value) === index)
+    .join(': ')
+    .slice(0, 500)
+}
+
 async function assertResponse(response: Response, message: string) {
   if (response.ok) return response
   const details = await readResponseBody(response)
-  throw new HttpError(response.status >= 500 ? 502 : response.status, message, details)
+  const remoteMessage = remoteErrorSummary(details)
+  const statusMessage = remoteMessage ? ` Adobe returned ${remoteMessage}.` : ` Adobe returned HTTP ${response.status}.`
+  throw new HttpError(response.status >= 500 ? 502 : response.status, `${message}${statusMessage}`, details)
 }
 
 async function getAdobeAccessToken() {
@@ -225,11 +334,18 @@ function adobeHeaders(accessToken: string) {
 
 async function uploadPDFToAdobe(sourcePDF: Blob, accessToken: string) {
   const headers = adobeHeaders(accessToken)
-  const assetResponse = await fetch(`${ADOBE_API_ORIGIN}/assets`, {
-    method: 'POST',
-    headers: { ...headers, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ mediaType: 'application/pdf' }),
-  })
+  let assetResponse: Response | undefined
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    assetResponse = await fetch(`${ADOBE_API_ORIGIN}/assets`, {
+      method: 'POST',
+      headers: { ...headers, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mediaType: 'application/pdf' }),
+    })
+    if (assetResponse.ok || ![429, 500, 502, 503, 504].includes(assetResponse.status) || attempt === 2) break
+    const retryAfter = Math.max(1, Math.min(Number(assetResponse.headers.get('retry-after')) || 2 ** attempt, 10))
+    await new Promise((resolve) => setTimeout(resolve, retryAfter * 1000))
+  }
+  if (!assetResponse) throw new HttpError(502, 'Adobe could not create an upload location. No response was received.')
   await assertResponse(assetResponse, 'Adobe could not create an upload location.')
   const asset = await assetResponse.json() as { assetID?: string, uploadUri?: string }
   if (!asset.assetID || !asset.uploadUri) throw new HttpError(502, 'Adobe returned an incomplete upload location.')
@@ -312,6 +428,7 @@ async function updateDocumentMetadata(supabase: SupabaseClient, userId: string, 
     supabase.from('county_documents').update({ file_size: fileSize, mime_type: 'application/pdf' }).eq('storage_path', outputPath),
     supabase.from('public_notices').update({ attachment_size: fileSize, attachment_mime_type: 'application/pdf', updated_by: userId }).eq('attachment_path', outputPath),
     supabase.from('meeting_documents').update({ file_size: fileSize, mime_type: 'application/pdf', uploaded_by: userId }).eq('storage_path', outputPath),
+    supabase.from('zoning_documents').update({ file_size: fileSize, mime_type: 'application/pdf', updated_by: userId }).eq('storage_path', outputPath),
   ])
   return updates.flatMap((result) => result.error ? [result.error.message] : [])
 }
@@ -382,8 +499,9 @@ async function checkJob(body: StatusRequest, supabase: SupabaseClient, userId: s
 
   const taggedPDF = await downloadAdobeAsset(job['tagged-pdf'], 'tagged PDF')
   const repaired = await applySafeAccessibilityRepairs(taggedPDF, documentTitle, language)
-  if (!repaired.pdf.size || repaired.pdf.size > MAX_STORAGE_FILE_SIZE) {
-    throw new HttpError(413, 'The repaired PDF exceeds the 25 MB Supabase Storage limit.')
+  const outputFileSizeLimit = storageFileSizeLimit(outputPath)
+  if (!repaired.pdf.size || repaired.pdf.size > outputFileSizeLimit) {
+    throw new HttpError(413, `The repaired PDF exceeds the ${storageFileSizeLimitMB(outputPath)} MB storage limit.`)
   }
 
   const { error: outputError } = await supabase.storage
@@ -440,7 +558,9 @@ async function restoreBackup(body: RestoreBackupRequest, supabase: SupabaseClien
     .from(DOCUMENT_BUCKET)
     .download(backupPath)
   if (downloadError || !backupPDF) throw new HttpError(404, 'The original PDF backup could not be read.', downloadError?.message)
-  if (!backupPDF.size || backupPDF.size > MAX_STORAGE_FILE_SIZE) throw new HttpError(413, 'The original PDF backup is invalid or too large.')
+  if (!backupPDF.size || backupPDF.size > storageFileSizeLimit(outputPath)) {
+    throw new HttpError(413, `The original PDF backup is invalid or exceeds the ${storageFileSizeLimitMB(outputPath)} MB storage limit.`)
+  }
 
   const { error: restoreError } = await supabase.storage
     .from(DOCUMENT_BUCKET)
@@ -538,7 +658,7 @@ async function checkCheckerJob(body: CheckerStatusRequest, supabase: SupabaseCli
   }
 
   const reportBlob = await downloadAdobeAsset(job.report, 'accessibility checker report')
-  if (!reportBlob.size || reportBlob.size > MAX_STORAGE_FILE_SIZE) {
+  if (!reportBlob.size || reportBlob.size > storageFileSizeLimit(reportPath)) {
     throw new HttpError(413, 'The accessibility checker report exceeds the Supabase Storage limit.')
   }
 
@@ -585,6 +705,7 @@ async function handler(request: Request) {
     if (body.action === 'checker-start') return jsonResponse(await startCheckerJob(body, supabase))
     if (body.action === 'checker-status') return jsonResponse(await checkCheckerJob(body, supabase))
     if (body.action === 'restore-backup') return jsonResponse(await restoreBackup(body, supabase, userId))
+    if (body.action === 'import-external-zoning') return jsonResponse(await importExternalZoningPdf(body, supabase, userId))
     throw new HttpError(400, 'Unsupported Adobe accessibility action.')
   } catch (error) {
     const status = error instanceof HttpError ? error.status : 500

@@ -346,7 +346,11 @@
 .building-page-nav-primary:hover { background: var(--forest-950); }
 #permit-requirements,
 #fee-schedule,
-#solar-permits { scroll-margin-top: 64px; }
+#solar-permits,
+#zoning-documents,
+#zoning-permits,
+#manufactured-homes,
+#applications-fees { scroll-margin-top: 64px; }
 
 .building-overview { background: var(--cream); }
 .building-overview-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(350px,420px); gap: 80px; align-items: start; }
@@ -428,6 +432,68 @@
 .building-solar-checklist li > span { width: 42px; height: 42px; display: grid; place-items: center; color: white; background: var(--forest-800); border-radius: 50%; font-family: 'Newsreader', Georgia, serif; font-size: 1.05rem; }
 .building-solar-checklist h3 { margin: 0; color: var(--forest-950); font-family: 'Newsreader', Georgia, serif; font-size: 1.25rem; font-weight: 600; }
 .building-solar-checklist p { margin: 7px 0 0; color: var(--muted); font-size: .74rem; line-height: 1.7; }
+
+.zoning-page-nav .container { gap: 24px; }
+.zoning-planning-notice { margin-top: 34px; padding: 23px 24px; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 17px; color: #654c27; background: #f3eadb; border-left: 4px solid #ad8345; }
+.zoning-planning-notice > span { width: 47px; height: 47px; display: grid; place-items: center; background: rgba(255,255,255,.65); border-radius: 50%; }
+.zoning-planning-notice .eyebrow { margin-bottom: 6px; color: #8a6732; font-size: .58rem; }
+.zoning-planning-notice h3 { margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 1.2rem; font-weight: 600; }
+.zoning-planning-notice div > p:last-child { margin: 7px 0 0; color: #6f604a; font-size: .69rem; line-height: 1.65; }
+
+.zoning-documents { background: white; }
+.zoning-document-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.zoning-document-grid article { min-height: 285px; padding: 27px 25px; display: flex; flex-direction: column; background: var(--cream); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.zoning-document-icon { width: 48px; height: 48px; display: grid; place-items: center; color: var(--forest-700); background: white; border-radius: 50%; }
+.zoning-document-grid article > p { margin: 21px 0 7px; color: var(--gold); font-size: .59rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.zoning-document-grid h3 { margin: 0; color: var(--forest-950); font-family: 'Newsreader', Georgia, serif; font-size: 1.32rem; font-weight: 600; line-height: 1.2; }
+.zoning-document-grid article > div { margin: 11px 0 22px; color: var(--muted); font-size: .7rem; line-height: 1.62; }
+.zoning-document-grid article > a { width: fit-content; margin-top: auto; padding-bottom: 4px; display: inline-flex; align-items: center; gap: 8px; color: var(--forest-700); border-bottom: 1px solid currentColor; font-size: .68rem; font-weight: 700; text-decoration: none; }
+.zoning-document-grid article > a:hover svg { transform: translateX(2px); }
+.zoning-document-grid .download-unavailable { margin-top: auto; color: var(--muted); font-size: .66rem; }
+.zoning-document-note { margin-top: 22px; padding: 21px 23px; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 14px; color: var(--forest-900); background: var(--forest-100); border-left: 3px solid var(--forest-700); }
+.zoning-document-note p { margin: 0; display: flex; flex-direction: column; gap: 5px; }
+.zoning-document-note strong { font-family: 'Newsreader', Georgia, serif; font-size: 1.08rem; }
+.zoning-document-note span { color: var(--muted); font-size: .69rem; line-height: 1.55; }
+
+.zoning-permits { background: var(--cream); }
+.zoning-permits .building-requirements-list li { background: white; }
+.zoning-manufactured { color: white; background: var(--forest-900); }
+.zoning-manufactured-layout { display: grid; grid-template-columns: minmax(260px,370px) minmax(0,1fr); gap: 75px; align-items: start; }
+.zoning-manufactured-intro { position: sticky; top: 95px; }
+.zoning-manufactured-intro .eyebrow { color: var(--gold-light); }
+.zoning-manufactured-intro h2 { margin: 0; color: white; font-family: 'Newsreader', Georgia, serif; font-size: clamp(2.5rem,4vw,3.65rem); font-weight: 500; line-height: 1.03; letter-spacing: -.035em; }
+.zoning-manufactured-intro > p:not(.eyebrow) { margin: 22px 0 0; color: #b9cbc4; font-size: .8rem; line-height: 1.75; }
+.zoning-manufactured-intro > div { margin-top: 27px; padding: 18px; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 12px; color: #5d431b; background: var(--gold-light); }
+.zoning-manufactured-intro > div p { margin: 0; display: flex; flex-direction: column; gap: 5px; }
+.zoning-manufactured-intro > div strong { font-family: 'Newsreader', Georgia, serif; font-size: 1.03rem; }
+.zoning-manufactured-intro > div span { font-size: .66rem; line-height: 1.55; }
+.zoning-manufactured-steps { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(255,255,255,.18); }
+.zoning-manufactured-steps li { padding: 22px 2px; display: grid; grid-template-columns: 45px minmax(0,1fr); align-items: start; gap: 17px; border-bottom: 1px solid rgba(255,255,255,.18); }
+.zoning-manufactured-steps li > span { width: 40px; height: 40px; display: grid; place-items: center; color: var(--forest-950); background: var(--gold-light); border-radius: 50%; font-family: 'Newsreader', Georgia, serif; font-size: 1rem; }
+.zoning-manufactured-steps p { margin: 6px 0 0; color: #d1ded9; font-size: .75rem; line-height: 1.7; }
+
+.zoning-applications { background: white; }
+.zoning-application-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px; }
+.zoning-application-grid article { min-height: 320px; padding: 27px; display: flex; flex-direction: column; background: var(--cream); border: 1px solid var(--line); }
+.zoning-application-heading { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 15px; }
+.zoning-application-heading > span { width: 48px; height: 48px; display: grid; place-items: center; color: var(--forest-700); background: white; border-radius: 50%; }
+.zoning-application-heading p { margin: 0 0 4px; color: var(--gold); font-size: .57rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.zoning-application-heading h3 { margin: 0; color: var(--forest-950); font-family: 'Newsreader', Georgia, serif; font-size: 1.35rem; font-weight: 600; }
+.zoning-application-grid ul { margin: 24px 0; padding: 0; list-style: none; }
+.zoning-application-grid li { position: relative; padding: 8px 0 8px 21px; color: var(--muted); border-bottom: 1px solid #ddd9cf; font-size: .7rem; line-height: 1.5; }
+.zoning-application-grid li::before { position: absolute; top: 13px; left: 2px; width: 7px; height: 7px; content: ''; background: var(--forest-700); border-radius: 50%; }
+.zoning-application-fee { margin-top: auto; padding: 13px 14px; display: flex; align-items: center; justify-content: space-between; gap: 18px; color: var(--forest-900); background: var(--forest-100); }
+.zoning-application-fee span { font-size: .59rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.zoning-application-fee strong { font-size: .7rem; text-align: right; }
+.zoning-application-grid article > a { width: fit-content; margin-top: 17px; padding-bottom: 4px; display: inline-flex; align-items: center; gap: 8px; color: var(--forest-700); border-bottom: 1px solid currentColor; font-size: .67rem; font-weight: 700; text-decoration: none; }
+.zoning-fee-layout { margin-top: 75px; padding-top: 60px; display: grid; grid-template-columns: minmax(240px,.72fr) minmax(0,1.28fr); gap: 70px; align-items: start; border-top: 1px solid var(--line); }
+.zoning-fee-layout > div:first-child h2 { margin: 0; color: var(--forest-950); font-family: 'Newsreader', Georgia, serif; font-size: clamp(2.2rem,3vw,3rem); font-weight: 500; letter-spacing: -.03em; }
+.zoning-fee-layout > div:first-child > p:last-child { margin: 19px 0 0; color: var(--muted); font-size: .76rem; line-height: 1.7; }
+.admin-field-help { color: var(--muted); font-size: .62rem; font-weight: 400; line-height: 1.45; }
+.zoning-admin-layout { grid-template-columns: minmax(410px,470px) 1fr; }
+.zoning-admin-list article small { max-width: 560px; overflow-wrap: anywhere; }
+.zoning-admin-list .admin-list-heading > div { display: flex; flex-direction: column; gap: 4px; }
+.zoning-admin-list .admin-list-heading small { color: var(--muted); font-size: .61rem; font-weight: 400; }
 
 .document-library-section,
 .county-calendar-section,
@@ -976,6 +1042,11 @@
   .building-fee-columns { grid-template-columns: 1fr; }
   .building-solar-layout { grid-template-columns: 1fr; gap: 42px; }
   .building-solar-intro { max-width: 650px; }
+  .zoning-document-grid { grid-template-columns: 1fr 1fr; }
+  .zoning-manufactured-layout { grid-template-columns: 1fr; gap: 45px; }
+  .zoning-manufactured-intro { position: static; max-width: 650px; }
+  .zoning-application-grid { grid-template-columns: 1fr 1fr; }
+  .zoning-fee-layout { grid-template-columns: 1fr; gap: 35px; }
   .document-library-layout { grid-template-columns: 1fr; gap: 45px; }
   .document-sidebar { position: static; }
   .document-sidebar nav { display: grid; grid-template-columns: 1fr 1fr; }
@@ -1005,6 +1076,7 @@
   .event-admin-layout { grid-template-columns: 1fr; }
   .notice-admin-layout { grid-template-columns: 1fr; }
   .meeting-admin-layout { grid-template-columns: 1fr; }
+  .zoning-admin-layout { grid-template-columns: 1fr; }
   .inline-heading { display: block; }
   .inline-heading > p { margin: 18px 0 0; }
   .updates-heading { align-items: start; flex-direction: column; }
@@ -1083,7 +1155,11 @@
   .building-page-nav .building-page-nav-primary { min-height: 48px; margin-left: 0; padding: 0 15px; }
   #permit-requirements,
   #fee-schedule,
-  #solar-permits { scroll-margin-top: 0; }
+  #solar-permits,
+  #zoning-documents,
+  #zoning-permits,
+  #manufactured-homes,
+  #applications-fees { scroll-margin-top: 0; }
   .building-overview-actions { align-items: stretch; flex-direction: column; }
   .building-overview-actions a { width: 100%; }
   .building-contact-card { padding: 29px 22px; }
@@ -1097,6 +1173,15 @@
   .building-fee-notes { grid-template-columns: 1fr; }
   .building-solar-checklist li { grid-template-columns: 42px minmax(0,1fr); gap: 14px; }
   .building-solar-checklist li > span { width: 38px; height: 38px; }
+  .zoning-page-nav .container { grid-template-columns: 1fr 1fr; }
+  .zoning-planning-notice { padding: 20px 18px; grid-template-columns: 1fr; }
+  .zoning-document-grid { grid-template-columns: 1fr; }
+  .zoning-document-grid article { min-height: 255px; padding: 24px 21px; }
+  .zoning-manufactured-steps li { grid-template-columns: 42px minmax(0,1fr); gap: 14px; }
+  .zoning-manufactured-steps li > span { width: 38px; height: 38px; }
+  .zoning-application-grid { grid-template-columns: 1fr; }
+  .zoning-application-grid article { min-height: 0; padding: 24px 20px; }
+  .zoning-fee-layout { margin-top: 55px; padding-top: 45px; }
   .page-contact-inner { align-items: flex-start; flex-direction: column; gap: 31px; }
   .document-sidebar nav { grid-template-columns: 1fr; }
   .document-sidebar nav a:nth-child(odd) { border-right: 0; }

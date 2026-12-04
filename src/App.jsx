@@ -9,6 +9,8 @@ import './App.css'
 const PUBLIC_RECORD_RETENTION_YEARS = 3
 const SITE_BASE_PATH = import.meta.env.BASE_URL.replace(/\/+$/, '')
 const INVITE_SETUP_STORAGE_KEY = 'lee-county-admin-invite-setup'
+const ZONING_PDF_MAX_MB = 50
+const ZONING_PDF_MAX_BYTES = ZONING_PDF_MAX_MB * 1024 * 1024
 
 function sitePath(value) {
   if (!value?.startsWith('/') || value.startsWith('//')) return value
@@ -197,7 +199,7 @@ const quickLinks = [
 const services = [
   { icon: 'building', title: 'County Administration', text: 'County government operations, administration, and services.', href: '/county-administration' },
   { icon: 'inspection', title: 'Building & Inspections', text: 'Permits, inspections, building requirements, and development.', href: '/building-inspections' },
-  { icon: 'zoning', title: 'Zoning', text: 'Zoning information, applications, regulations, and resources.' },
+  { icon: 'zoning', title: 'Zoning', text: 'Zoning information, applications, regulations, and resources.', href: '/zoning-department' },
   { icon: 'map', title: 'Mapping & GIS', text: 'Property information, geographic data, maps, and GIS resources.' },
   { icon: 'recycle', title: 'Litter Control & Recycling', text: 'Waste reduction, recycling, and community cleanup resources.' },
   { icon: 'departments', title: 'County Departments', text: 'Contact information and services for county offices and departments.' },
@@ -214,7 +216,7 @@ const countyServiceCategories = [
 const countyServiceDirectory = [
   { icon: 'building', title: 'County Administration', phone: '276-346-7714', category: 'county', href: '/county-administration' },
   { icon: 'inspection', title: 'Building & Inspections', phone: '276-346-7715', category: 'county', href: '/building-inspections' },
-  { icon: 'zoning', title: 'Zoning Department', phone: '276-346-7766', category: 'county', href: 'https://www.leecova.com/zoning-department' },
+  { icon: 'zoning', title: 'Zoning Department', phone: '276-346-7715', category: 'county', href: '/zoning-department' },
   { icon: 'recycle', title: 'Litter Control & Recycling', phone: '276-346-7702', category: 'county', href: 'https://www.leecova.com/litter-control-recycling' },
   { icon: 'shield', title: 'E-911', phone: '276-346-6653', category: 'safety', href: 'https://www.leecounty911.com/' },
   { icon: 'shield', title: 'Sheriff’s Office', phone: '276-346-7753', category: 'safety', href: 'https://www.leecountysheriff.net/' },
@@ -255,6 +257,120 @@ const countyAdministrationResources = [
 ]
 
 const BUILDING_PERMIT_PORTAL_URL = 'https://leecountyvapermit.portal.iworq.net/portalhome/leecountyvapermit'
+const ZONING_PERMIT_PORTAL_URL = 'https://leecountyvapz.portal.iworq.net/portalhome/leecountyvapz'
+
+const fallbackZoningDocuments = [
+  {
+    document_key: 'zoning-ordinance',
+    title: 'Lee County Zoning Ordinance',
+    description: 'Review the county ordinance governing zoning districts, land uses, and development standards.',
+    external_url: 'https://www.leecova.com/_files/ugd/174d8e_2f7c6228017c4dc08bad880c65e0e986.pdf',
+    display_order: 10,
+    is_published: true,
+  },
+  {
+    document_key: 'comprehensive-plan',
+    title: '2025 Updated Comprehensive Plan',
+    description: 'Read Lee County’s long-range guide for land use, growth, public facilities, and community development.',
+    external_url: 'https://www.leecova.com/_files/ugd/0394e7_de4fe8a4731a4b21958fb9430a6956d2.pdf',
+    display_order: 20,
+    is_published: true,
+  },
+  {
+    document_key: 'zoning-permit-application',
+    title: 'Zoning Permit Application',
+    description: 'Application for a zoning permit for a dwelling, manufactured home, replacement home, or other project.',
+    external_url: 'https://www.leecova.com/_files/ugd/174d8e_5f3a31c8ea3240588d27959927cbf588.pdf',
+    display_order: 30,
+    is_published: true,
+  },
+  {
+    document_key: 'variance-application',
+    title: 'Variance Application',
+    description: 'Application for consideration by the Lee County Board of Zoning Appeals.',
+    external_url: 'https://www.leecova.com/_files/ugd/174d8e_6852920433674bcd8cfbd2b4c94b9a1b.pdf',
+    display_order: 40,
+    is_published: true,
+  },
+  {
+    document_key: 'rezoning-application',
+    title: 'Rezoning Application',
+    description: 'Application to request an amendment to the zoning map or a change to a property’s zoning classification.',
+    external_url: 'https://www.leecova.com/_files/ugd/174d8e_09c5f3482c8943679b18b2ef2fbb07a6.pdf',
+    display_order: 50,
+    is_published: true,
+  },
+  {
+    document_key: 'special-use-application',
+    title: 'Special Use Permit Application',
+    description: 'Application for a use that requires review by the Planning Commission and Board of Supervisors.',
+    external_url: 'https://www.leecova.com/_files/ugd/174d8e_b4891acf3a724f7f8a9c0688f8b98af6.pdf',
+    display_order: 60,
+    is_published: true,
+  },
+]
+
+const zoningPermitRequirements = [
+  'Manufactured homes',
+  'Construction of residential, commercial, or public buildings',
+  'Additions to existing buildings',
+  'Alterations to structural components',
+  'Installation, removal, or closure of underground or above-ground storage tanks',
+]
+
+const manufacturedHomeSteps = [
+  'Obtain septic approval from the Lee County Health Department.',
+  'Determine how the property is currently zoned. Call the Zoning Department if you need help.',
+  'If the property is zoned A-1 or R-2, bring the manufactured home invoice or description and a copy of your deed to the office for a zoning permit. Then continue to Step 6.',
+  'For any other zoning classification, apply for a variance and appear before the Board of Zoning Appeals.',
+  'If the Board of Zoning Appeals approves the variance, bring the manufactured home invoice or description and a copy of your deed to the office for a zoning permit.',
+  'Obtain a building permit from the Building Inspector. You may obtain it at the same time as the zoning permit.',
+  'Arrange the required construction-stage inspections with the Building Inspector.',
+  'After all inspections are complete, obtain a Certificate of Occupancy from the Building Inspector.',
+  'Once the Certificate of Occupancy has been issued, the home may be occupied.',
+]
+
+const zoningApplicationRequirements = [
+  {
+    title: 'Zoning permit',
+    documentKey: 'zoning-permit-application',
+    items: ['Completed application form', 'Copy of the recorded deed'],
+    fee: '$20',
+  },
+  {
+    title: 'Variance request',
+    documentKey: 'variance-application',
+    items: ['Completed application form', 'Copy of the recorded deed', 'List of adjacent property owners'],
+    fee: 'Residential $100 · Commercial $150',
+  },
+  {
+    title: 'Rezoning request',
+    documentKey: 'rezoning-application',
+    items: ['Completed application form', 'Copy of the recorded deed', 'Plat and sketch of the property'],
+    fee: '$150',
+  },
+  {
+    title: 'Special use permit',
+    documentKey: 'special-use-application',
+    items: ['Completed application form', 'Copy of the recorded deed', 'Copy of VDOT commercial entrance approval, when applicable'],
+    fee: 'Residential $100 · Commercial $150',
+  },
+  {
+    title: 'Zoning text amendment',
+    documentKey: 'rezoning-application',
+    items: ['Completed application form', 'Copy of the recorded deed', 'Plat and sketch of the property, when applicable'],
+    fee: '$150',
+  },
+]
+
+const zoningFees = [
+  { label: 'Zoning permit', fee: '$20' },
+  { label: 'Special use permit', fee: 'Residential $100 / Commercial $150' },
+  { label: 'Rezoning request', fee: '$150' },
+  { label: 'Zoning text amendment', fee: '$150' },
+  { label: 'Variance request', fee: 'Residential $100 / Commercial $150' },
+  { label: 'Printed zoning manual', fee: '$25' },
+]
 
 const buildingPermitRequirements = [
   'Removal or disturbance of asbestos-containing material',
@@ -811,6 +927,13 @@ const emptyMeetingForm = () => ({
   is_published: true,
 })
 
+const emptyZoningDocumentForm = () => ({
+  title: '',
+  description: '',
+  external_url: '',
+  is_published: true,
+})
+
 const emptyAdminEventForm = () => ({
   title: '',
   category: 'Community',
@@ -874,6 +997,13 @@ const interiorPages = {
     eyebrow: 'Department of Building Safety / Inspection',
     title: 'Building & Inspections',
     intro: 'Find permit requirements, apply online, review inspection fees, and contact the Lee County building safety team.',
+  },
+  '/zoning-department': {
+    kind: 'zoning-department',
+    navTitle: 'Zoning Department',
+    eyebrow: 'Planning, Zoning & Development',
+    title: 'Zoning Department',
+    intro: 'Find zoning permit requirements, application forms, fees, manufactured home procedures, and help for your property or project.',
   },
   '/media': {
     navTitle: 'Media',
@@ -1864,6 +1994,7 @@ function AdminPage() {
   const [accessChecked, setAccessChecked] = useState(false)
   const [adminView, setAdminView] = useState('events')
   const [documents, setDocuments] = useState([])
+  const [zoningDocuments, setZoningDocuments] = useState([])
   const [notices, setNotices] = useState([])
   const [meetingDocuments, setMeetingDocuments] = useState([])
   const [adminEvents, setAdminEvents] = useState([])
@@ -1884,6 +2015,9 @@ function AdminPage() {
   const [busy, setBusy] = useState(false)
   const [file, setFile] = useState(null)
   const [form, setForm] = useState({ title: '', description: '', category: 'Public Notices', document_date: new Date().toISOString().slice(0, 10), is_published: true })
+  const [zoningForm, setZoningForm] = useState(emptyZoningDocumentForm)
+  const [zoningFile, setZoningFile] = useState(null)
+  const [editingZoningDocument, setEditingZoningDocument] = useState(null)
   const [noticeForm, setNoticeForm] = useState(emptyNoticeForm)
   const [noticeFile, setNoticeFile] = useState(null)
   const [editingNotice, setEditingNotice] = useState(null)
@@ -1943,13 +2077,16 @@ function AdminPage() {
       if (approved) {
         Promise.all([
           supabase.from('county_documents').select('*').order('document_date', { ascending: false }).order('created_at', { ascending: false }),
+          supabase.from('zoning_documents').select('*').order('display_order', { ascending: true }),
           supabase.from('public_notices').select('*').order('updated_at', { ascending: false }),
           supabase.from('meeting_documents').select('*').order('meeting_date', { ascending: false }).order('document_type', { ascending: true }),
           supabase.from('events').select('*,event_submission_contacts(contact_name,contact_email,created_at)').order('created_at', { ascending: false }),
-        ]).then(([documentResult, noticeResult, meetingResult, eventResult]) => {
+        ]).then(([documentResult, zoningResult, noticeResult, meetingResult, eventResult]) => {
           if (!active) return
           if (documentResult.error) setMessage(`Could not load documents: ${documentResult.error.message}`)
           else setDocuments(documentResult.data || [])
+          if (zoningResult.error) setMessage('Zoning PDFs are not configured yet. Run the zoning_documents.sql setup script in Supabase.')
+          else setZoningDocuments(zoningResult.data || [])
           if (noticeResult.error) setMessage('Public notices are not configured yet. Run the public_notices.sql setup script in Supabase.')
           else setNotices(noticeResult.data || [])
           if (meetingResult.error) setMessage('Meeting records are not configured yet. Run the meeting_documents.sql setup script in Supabase.')
@@ -1966,6 +2103,12 @@ function AdminPage() {
     const { data, error } = await supabase.from('county_documents').select('*').order('document_date', { ascending: false }).order('created_at', { ascending: false })
     if (error) setMessage(`Could not load documents: ${error.message}`)
     else setDocuments(data || [])
+  }
+
+  async function loadAdminZoningDocuments() {
+    const { data, error } = await supabase.from('zoning_documents').select('*').order('display_order', { ascending: true })
+    if (error) setMessage(`Could not load zoning PDFs: ${error.message}`)
+    else setZoningDocuments(data || [])
   }
 
   async function loadAdminNotices() {
@@ -2415,7 +2558,12 @@ function AdminPage() {
       let functionMessage = ''
       try {
         const responseBody = await error.context?.clone?.().json()
-        functionMessage = responseBody?.error || ''
+        const details = responseBody?.details
+        const nestedDetails = details?.error && typeof details.error === 'object' ? details.error : null
+        const detailCode = nestedDetails?.code || details?.code || details?.error_code || details?.type || ''
+        const detailText = nestedDetails?.message || details?.message || details?.error_description || (typeof details?.error === 'string' ? details.error : '')
+        const detailMessage = [detailCode, detailText].filter(Boolean).filter((value, index, values) => values.indexOf(value) === index).join(': ')
+        functionMessage = [responseBody?.error, detailMessage].filter(Boolean).filter((value, index, values) => values.indexOf(value) === index).join(' — ')
       } catch {
         // Use the Supabase client error when the function response has no JSON body.
       }
@@ -2425,8 +2573,38 @@ function AdminPage() {
     return data
   }
 
-  async function autoRepairPdf(storagePath, title, reloadDocuments) {
-    if (!window.confirm(`Auto-repair “${title}” with Adobe? A private backup will be saved first, then the repaired PDF will replace the current stored file for review.`)) return
+  async function autoRepairZoningDocument(item) {
+    if (item.storage_path) {
+      await autoRepairPdf(item.storage_path, item.title, loadAdminZoningDocuments)
+      return
+    }
+    if (!item.external_url) {
+      setMessage('Add an external PDF link or upload a PDF before running Auto-repair.')
+      return
+    }
+    if (!window.confirm(`Import “${item.title}” into county storage and auto-repair it with Adobe? A private backup will be saved before the repaired PDF replaces the imported copy for review.`)) return
+
+    const importMarker = `zoning-import:${item.document_key}`
+    setTaggingPath(importMarker)
+    setReportDownloads([])
+    setAccessibilityReport(null)
+    setMessage(`Importing “${item.title}” into county storage…`)
+    try {
+      const imported = await invokeAdobeAutoTag({
+        action: 'import-external-zoning',
+        documentKey: item.document_key,
+      })
+      if (!imported?.storagePath) throw new Error('The imported PDF did not return a storage path.')
+      await loadAdminZoningDocuments()
+      await autoRepairPdf(imported.storagePath, item.title, loadAdminZoningDocuments, true)
+    } catch (error) {
+      setTaggingPath('')
+      setMessage(`Auto-repair failed: ${error instanceof Error ? error.message : 'The zoning PDF could not be imported.'}`)
+    }
+  }
+
+  async function autoRepairPdf(storagePath, title, reloadDocuments, skipConfirmation = false) {
+    if (!skipConfirmation && !window.confirm(`Auto-repair “${title}” with Adobe? A private backup will be saved first, then the repaired PDF will replace the current stored file for review.`)) return
 
     setTaggingPath(storagePath)
     setReportDownloads([])
@@ -2550,7 +2728,7 @@ function AdminPage() {
         backupPath: repair.originalPath,
         outputPath: repair.outputPath,
       })
-      await Promise.all([loadAdminNotices(), loadAdminMeetingDocuments(), loadAdminDocuments()])
+      await Promise.all([loadAdminNotices(), loadAdminMeetingDocuments(), loadAdminDocuments(), loadAdminZoningDocuments()])
       setReportDownloads([])
       setAccessibilityReport(null)
       setMessage(`The original PDF for “${accessibilityReport.title}” has been restored.`)
@@ -2561,6 +2739,88 @@ function AdminPage() {
     } finally {
       setTaggingPath('')
     }
+  }
+
+  function resetZoningDocumentEditor() {
+    setEditingZoningDocument(null)
+    setZoningForm(emptyZoningDocumentForm())
+    setZoningFile(null)
+  }
+
+  function editZoningDocument(item) {
+    setEditingZoningDocument(item)
+    setZoningFile(null)
+    setZoningForm({
+      title: item.title || '',
+      description: item.description || '',
+      external_url: item.external_url || '',
+      is_published: Boolean(item.is_published),
+    })
+    setTimeout(() => document.querySelector('.zoning-document-editor')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 0)
+  }
+
+  async function handleZoningDocumentSubmit(event) {
+    event.preventDefault()
+    if (!editingZoningDocument) return
+    if (zoningFile && (zoningFile.size > ZONING_PDF_MAX_BYTES || getDocumentMimeType(zoningFile) !== 'application/pdf')) {
+      setMessage(`Zoning documents must be PDF files no larger than ${ZONING_PDF_MAX_MB} MB.`)
+      return
+    }
+    if (!zoningFile && !editingZoningDocument.storage_path && !zoningForm.external_url.trim()) {
+      setMessage('Provide an external PDF link or upload a replacement PDF.')
+      return
+    }
+
+    setBusy(true)
+    setMessage('')
+    let newStoragePath = ''
+    let fileFields = {
+      storage_path: editingZoningDocument.storage_path,
+      file_name: editingZoningDocument.file_name,
+      mime_type: editingZoningDocument.mime_type,
+      file_size: editingZoningDocument.file_size,
+    }
+
+    if (zoningFile) {
+      const safeName = zoningFile.name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/^-+|-+$/g, '')
+      newStoragePath = `zoning/${editingZoningDocument.document_key}/${crypto.randomUUID()}-${safeName}`
+      const { error: uploadError } = await supabase.storage.from(DOCUMENT_BUCKET).upload(newStoragePath, zoningFile, { contentType: 'application/pdf', upsert: false })
+      if (uploadError) {
+        setMessage(`PDF upload failed: ${uploadError.message}`)
+        setBusy(false)
+        return
+      }
+      fileFields = {
+        storage_path: newStoragePath,
+        file_name: zoningFile.name,
+        mime_type: 'application/pdf',
+        file_size: zoningFile.size,
+      }
+    }
+
+    const { error } = await supabase.from('zoning_documents').update({
+      title: zoningForm.title.trim(),
+      description: zoningForm.description.trim() || null,
+      external_url: zoningForm.external_url.trim() || null,
+      is_published: zoningForm.is_published,
+      updated_by: session.user.id,
+      ...fileFields,
+    }).eq('document_key', editingZoningDocument.document_key)
+
+    if (error) {
+      if (newStoragePath) await supabase.storage.from(DOCUMENT_BUCKET).remove([newStoragePath])
+      setMessage(`Could not update the zoning PDF: ${error.message}`)
+      setBusy(false)
+      return
+    }
+
+    if (newStoragePath && editingZoningDocument.storage_path) {
+      await supabase.storage.from(DOCUMENT_BUCKET).remove(documentStorageFiles(editingZoningDocument.storage_path))
+    }
+    setMessage('Zoning PDF updated successfully.')
+    resetZoningDocumentEditor()
+    await loadAdminZoningDocuments()
+    setBusy(false)
   }
 
   async function togglePublished(document) {
@@ -2619,7 +2879,7 @@ function AdminPage() {
           {access === 'denied' && <div className="admin-auth-card"><h2>Administrator access required</h2><p>This account is signed in but is not listed as an approved Lee County administrator.</p><button type="button" onClick={() => supabase.auth.signOut()}>Sign out</button></div>}
           {access === 'admin' && <div className="admin-dashboard">
             <div className="admin-toolbar"><div><p className="eyebrow">County Content</p><h2>Manage public content</h2><p>Signed in as {session.user.email}</p></div><button type="button" className="button-quiet" onClick={() => supabase.auth.signOut()}>Sign out</button></div>
-            <div className="admin-tabs" role="tablist" aria-label="Content type"><button type="button" role="tab" aria-selected={adminView === 'events'} onClick={() => setAdminView('events')}>Events <span title="Pending approval">{pendingEventCount}</span></button><button type="button" role="tab" aria-selected={adminView === 'notices'} onClick={() => setAdminView('notices')}>Public notices <span>{notices.length}</span></button><button type="button" role="tab" aria-selected={adminView === 'meetings'} onClick={() => setAdminView('meetings')}>Meetings <span>{meetingDocuments.length}</span></button><button type="button" role="tab" aria-selected={adminView === 'documents'} onClick={() => setAdminView('documents')}>Document library <span>{documents.length}</span></button></div>
+            <div className="admin-tabs" role="tablist" aria-label="Content type"><button type="button" role="tab" aria-selected={adminView === 'events'} onClick={() => setAdminView('events')}>Events <span title="Pending approval">{pendingEventCount}</span></button><button type="button" role="tab" aria-selected={adminView === 'notices'} onClick={() => setAdminView('notices')}>Public notices <span>{notices.length}</span></button><button type="button" role="tab" aria-selected={adminView === 'meetings'} onClick={() => setAdminView('meetings')}>Meetings <span>{meetingDocuments.length}</span></button><button type="button" role="tab" aria-selected={adminView === 'zoning'} onClick={() => setAdminView('zoning')}>Zoning PDFs <span>{zoningDocuments.length}</span></button><button type="button" role="tab" aria-selected={adminView === 'documents'} onClick={() => setAdminView('documents')}>Document library <span>{documents.length}</span></button></div>
             {message && <div className="admin-message" role="status"><p>{message}</p>{reportDownloads.some((report) => report.message === message) && <div className="admin-report-links">{reportDownloads.filter((report) => report.message === message).map((report) => <a href={report.url} target="_blank" rel="noreferrer" download key={report.label}>{report.label}</a>)}</div>}</div>}
             {accessibilityReport?.message === message && <AccessibilityRepairResults report={accessibilityReport} onRestore={restoreAutoRepairOriginal} restoring={taggingPath === accessibilityReport.repair?.outputPath} />}
 
@@ -2673,6 +2933,19 @@ function AdminPage() {
                 <div className="notice-form-actions"><button type="submit" disabled={busy}>{busy ? 'Saving…' : editingMeeting ? 'Save changes' : 'Upload record'}</button>{editingMeeting && <button type="button" className="button-secondary" onClick={resetMeetingEditor}>Cancel edit</button>}</div>
               </form>
               <div className="admin-document-list admin-meeting-list"><div className="admin-list-heading admin-meeting-heading"><div><h3>Meeting records</h3><small>{adminYearMeetingDocuments.length} files</small></div><select aria-label="Filter meeting records by year" value={adminMeetingYear} onChange={(event) => setAdminMeetingYear(event.target.value)}>{meetingYears.map((item) => <option key={item}>{item}</option>)}</select></div>{adminYearMeetingDocuments.length === 0 ? <div className="admin-empty">No meeting records for {adminMeetingYear}.</div> : adminYearMeetingDocuments.map((item) => <article key={item.id}><div><span className={item.is_published ? 'status published' : 'status draft'}>{item.is_published ? 'Published' : 'Draft'}</span><span className="status meeting-document-status">{item.document_type}</span><p>{formatDocumentDate(item.meeting_date)} · {item.meeting_type}</p><h4>{item.title}</h4><small>{item.file_name ? `${item.file_name} · ${formatFileSize(item.file_size)}` : 'Legacy county website link'}</small></div><div className="admin-document-actions"><button type="button" onClick={() => editMeetingDocument(item)}>Edit</button><button type="button" onClick={() => toggleMeetingPublished(item)}>{item.is_published ? 'Unpublish' : 'Publish'}</button>{item.storage_path && <button type="button" disabled={Boolean(taggingPath)} onClick={() => autoRepairPdf(item.storage_path, item.title, loadAdminMeetingDocuments)}>{taggingPath === item.storage_path ? 'Repairing…' : 'Auto-repair'}</button>}<button type="button" className="danger" onClick={() => deleteMeetingDocument(item)}>Delete</button></div></article>)}</div>
+            </div>}
+
+            {adminView === 'zoning' && <div className="admin-layout zoning-admin-layout">
+              {editingZoningDocument ? <form className="document-upload-form zoning-document-editor" onSubmit={handleZoningDocumentSubmit}>
+                <div><p className="eyebrow">Edit Zoning PDF</p><h3>Update public document</h3></div>
+                <label>Display title<input type="text" value={zoningForm.title} onChange={(event) => setZoningForm({ ...zoningForm, title: event.target.value })} maxLength="180" required /></label>
+                <label>Description<textarea value={zoningForm.description} onChange={(event) => setZoningForm({ ...zoningForm, description: event.target.value })} maxLength="1000" rows="4" /></label>
+                <label>External PDF link<input type="url" value={zoningForm.external_url} onChange={(event) => setZoningForm({ ...zoningForm, external_url: event.target.value })} maxLength="1000" placeholder="https://" /><span className="admin-field-help">Used when no county-uploaded replacement PDF is available.</span></label>
+                <label className="file-field">Replace PDF<input key={editingZoningDocument.document_key} type="file" accept="application/pdf,.pdf" onChange={(event) => setZoningFile(event.target.files?.[0] || null)} /><span>{editingZoningDocument.file_name ? `Current upload: ${editingZoningDocument.file_name}. Choose a file only to replace it (PDF only · ${ZONING_PDF_MAX_MB} MB maximum).` : `Optional · PDF only · ${ZONING_PDF_MAX_MB} MB maximum`}</span></label>
+                <label className="publish-check"><input type="checkbox" checked={zoningForm.is_published} onChange={(event) => setZoningForm({ ...zoningForm, is_published: event.target.checked })} /> Show on the public zoning page</label>
+                <div className="notice-form-actions"><button type="submit" disabled={busy}>{busy ? 'Saving…' : 'Save changes'}</button><button type="button" className="button-secondary" onClick={resetZoningDocumentEditor}>Cancel edit</button></div>
+              </form> : <div className="document-upload-form event-editor-empty"><span className="event-editor-icon"><Icon name="zoning" size={28} /></span><p className="eyebrow">Zoning Documents</p><h3>Select a PDF to edit</h3><p>Choose Edit beside a zoning document to change its public title or description, update its link, replace the PDF, or remove it from the public page.</p></div>}
+              <div className="admin-document-list zoning-admin-list"><div className="admin-list-heading"><div><h3>Zoning page PDFs</h3><small>Auto-repair imports legacy county PDFs when needed, then runs the same Adobe workflow used for meeting records.</small></div><span>{zoningDocuments.length}</span></div>{zoningDocuments.length === 0 ? <div className="admin-empty">No zoning PDF slots are configured. Run the zoning document setup script.</div> : zoningDocuments.map((item) => <article key={item.document_key}><div><span className={item.is_published ? 'status published' : 'status draft'}>{item.is_published ? 'Published' : 'Hidden'}</span><p>{item.file_name ? 'County upload · Ready for auto-repair' : 'External PDF · Imports automatically'}</p><h4>{item.title}</h4><small>{item.file_name ? `${item.file_name} · ${formatFileSize(item.file_size)}` : item.external_url}</small></div><div className="admin-document-actions"><button type="button" onClick={() => editZoningDocument(item)}>Edit</button><button type="button" disabled={Boolean(taggingPath)} title={item.storage_path ? 'Run Adobe PDF accessibility auto-repair' : 'Import this official county PDF and run Adobe auto-repair'} onClick={() => autoRepairZoningDocument(item)}>{taggingPath === item.storage_path || taggingPath === `zoning-import:${item.document_key}` ? 'Repairing…' : 'Auto-repair'}</button></div></article>)}</div>
             </div>}
 
             {adminView === 'documents' && <div className="admin-layout">
@@ -2832,9 +3105,153 @@ function BuildingInspectionsPage({ page }) {
   )
 }
 
+function ZoningDepartmentPage({ page }) {
+  const [zoningDocuments, setZoningDocuments] = useState(fallbackZoningDocuments.map((document) => ({ ...document, downloadUrl: document.external_url })))
+  const [documentsLoading, setDocumentsLoading] = useState(Boolean(supabase))
+
+  useEffect(() => {
+    let active = true
+    if (!supabase) return undefined
+
+    async function loadZoningDocuments() {
+      const { data, error } = await supabase
+        .from('zoning_documents')
+        .select('document_key,title,description,external_url,storage_path,file_name,file_size,display_order,is_published')
+        .eq('is_published', true)
+        .order('display_order', { ascending: true })
+
+      if (!active) return
+      if (error) {
+        setDocumentsLoading(false)
+        return
+      }
+
+      const withUrls = await Promise.all((data || []).map(async (document) => {
+        if (!document.storage_path) return { ...document, downloadUrl: document.external_url || '' }
+        const { data: signedData } = await supabase.storage
+          .from(DOCUMENT_BUCKET)
+          .createSignedUrl(document.storage_path, 3600, { download: document.file_name || `${document.document_key}.pdf` })
+        return { ...document, downloadUrl: signedData?.signedUrl || document.external_url || '' }
+      }))
+
+      if (active) {
+        setZoningDocuments(withUrls)
+        setDocumentsLoading(false)
+      }
+    }
+
+    loadZoningDocuments()
+    return () => { active = false }
+  }, [])
+
+  const documentByKey = new Map(zoningDocuments.map((document) => [document.document_key, document]))
+
+  return (
+    <main id="main-content" className="interior-page zoning-department-page">
+      <PageHero page={page} />
+
+      <nav className="building-page-nav zoning-page-nav" aria-label="Zoning Department page sections">
+        <div className="container">
+          <a href="#zoning-documents">Documents & forms</a>
+          <a href="#zoning-permits">Permit requirements</a>
+          <a href="#manufactured-homes">Manufactured homes</a>
+          <a href="#applications-fees">Applications & fees</a>
+          <a className="building-page-nav-primary" href={ZONING_PERMIT_PORTAL_URL} target="_blank" rel="noreferrer">Apply online <Icon name="external" size={16} /></a>
+        </div>
+      </nav>
+
+      <section className="section building-overview zoning-overview" aria-labelledby="zoning-overview-title">
+        <div className="container building-overview-grid">
+          <div className="building-overview-copy">
+            <p className="eyebrow">Planning and zoning assistance</p>
+            <h2 id="zoning-overview-title">Start with the right zoning information</h2>
+            <p>The Zoning Department helps property owners, residents, and businesses understand Lee County’s zoning requirements and prepare applications for new construction, additions, manufactured homes, special uses, variances, and rezoning requests.</p>
+            <p>Before beginning a project, review the permit information below or contact the office. Staff can help confirm the property’s zoning classification and explain the approvals that may be required.</p>
+            <div className="building-overview-actions">
+              <a className="building-primary-action" href={ZONING_PERMIT_PORTAL_URL} target="_blank" rel="noreferrer">Open the zoning portal <Icon name="external" size={18} /></a>
+              <a className="building-secondary-action" href="#zoning-documents">View forms and documents <Icon name="form" size={17} /></a>
+            </div>
+            <div className="zoning-planning-notice">
+              <span><Icon name="map" size={25} /></span>
+              <div><p className="eyebrow">Zoning map review</p><h3>Planning Commission review in progress</h3><p>The Planning Commission is reviewing the Zoning Map for potential revisions as land-use patterns change. The Commission will keep the public informed as the process develops and meets on the third Wednesday of each month. Contact Cathy Wilder with questions about the review.</p></div>
+            </div>
+          </div>
+
+          <aside className="building-contact-card" aria-label="Zoning Department contact information">
+            <p className="eyebrow light">Visit or contact the office</p>
+            <h2>Zoning Department</h2>
+            <div className="building-staff-list">
+              <article><span>CC</span><div><p>Administrator</p><h3>Clint Carter</h3><a href="mailto:bldginsp@leecova.org">bldginsp@leecova.org</a></div></article>
+              <article><span>CW</span><div><p>Secretary</p><h3>Cathy Wilder</h3><a href="mailto:cpwilder@leecova.org">cpwilder@leecova.org</a></div></article>
+            </div>
+            <div className="building-contact-row"><span><Icon name="pin" size={20} /></span><address>Lee County Courthouse<br />Room 206<br />P.O. Box 912<br />Jonesville, VA 24263</address></div>
+            <div className="building-contact-row"><span><Icon name="clock" size={20} /></span><p><strong>Office hours</strong><br />8:00 AM–12:00 PM<br />1:00 PM–4:30 PM<br />Monday–Friday</p></div>
+            <a className="building-contact-phone" href="tel:2763467715"><Icon name="phone" size={19} /><span>Call the department<strong>(276) 346-7715</strong></span></a>
+          </aside>
+        </div>
+      </section>
+
+      <section className="section zoning-documents" id="zoning-documents" aria-labelledby="zoning-documents-title" aria-busy={documentsLoading}>
+        <div className="container">
+          <div className="building-section-heading"><div><p className="eyebrow">Official resources</p><h2 id="zoning-documents-title">Documents and application forms</h2></div><p>Open the current zoning ordinance, comprehensive plan, or application form. Applications may be completed on a computer, but a printed copy must be brought to the office for filing.</p></div>
+          {zoningDocuments.length > 0 ? <div className="zoning-document-grid">{zoningDocuments.map((document) => <article key={document.document_key}>
+            <span className="zoning-document-icon"><Icon name={document.document_key.includes('application') ? 'form' : document.document_key === 'comprehensive-plan' ? 'map' : 'code'} size={25} /></span>
+            <p>{document.document_key.includes('application') ? 'Application form' : 'County document'}</p>
+            <h3>{document.title}</h3>
+            <div>{document.description}</div>
+            {document.downloadUrl ? <a href={document.downloadUrl} download={document.file_name || true}>Download PDF <Icon name="form" size={17} /></a> : <span className="download-unavailable">PDF temporarily unavailable</span>}
+          </article>)}</div> : <div className="document-state"><Icon name="form" size={28} /><h3>No zoning documents are published</h3><p>Contact the Zoning Department for current forms and documents.</p></div>}
+          <div className="zoning-document-note"><Icon name="form" size={23} /><p><strong>Printed copies are available</strong><span>Copies of the Zoning Ordinance, Subdivision Ordinance, and Comprehensive Plan are available from the office for $25 due to the size of the documents.</span></p></div>
+        </div>
+      </section>
+
+      <section className="section building-permits zoning-permits" id="zoning-permits" aria-labelledby="zoning-permits-title">
+        <div className="container">
+          <div className="building-section-heading"><div><p className="eyebrow">Before work begins</p><h2 id="zoning-permits-title">When do you need a zoning permit?</h2></div><p>A zoning permit is required for new construction, additions, and major renovations in Lee County, including the work listed below.</p></div>
+          <ol className="building-requirements-list">{zoningPermitRequirements.map((requirement, index) => <li key={requirement}><span>{String(index + 1).padStart(2, '0')}</span><p>{requirement}</p></li>)}</ol>
+          <div className="building-permit-help"><span><Icon name="zoning" size={27} /></span><div><h3>Still unsure whether you need a zoning permit?</h3><p>Contact the department before starting work. Staff can help identify the zoning approvals and other permits required for your project.</p></div><a href="tel:2763467715">Call the office <Icon name="phone" size={17} /></a></div>
+        </div>
+      </section>
+
+      <section className="section zoning-manufactured" id="manufactured-homes" aria-labelledby="manufactured-homes-title">
+        <div className="container zoning-manufactured-layout">
+          <div className="zoning-manufactured-intro">
+            <p className="eyebrow light">Manufactured home procedures</p>
+            <h2 id="manufactured-homes-title">Moving a home to your property</h2>
+            <p>If you plan to move a new or used manufactured home to a lot that currently has no other dwellings, complete these steps in order.</p>
+            <div><Icon name="notice" size={24} /><p><strong>Zoning matters</strong><span>Properties zoned A-1 or R-2 may proceed directly to a zoning permit. Other zoning classifications require a variance first.</span></p></div>
+          </div>
+          <ol className="zoning-manufactured-steps">{manufacturedHomeSteps.map((step, index) => <li key={step}><span>{index + 1}</span><p>{step}</p></li>)}</ol>
+        </div>
+      </section>
+
+      <section className="section zoning-applications" id="applications-fees" aria-labelledby="applications-fees-title">
+        <div className="container">
+          <div className="building-section-heading"><div><p className="eyebrow">Prepare your filing</p><h2 id="applications-fees-title">Application requirements and fees</h2></div><p>Bring the completed application and supporting documents to the Zoning Department. Contact the office before filing if your project has unusual circumstances.</p></div>
+          <div className="zoning-application-grid">{zoningApplicationRequirements.map((application) => {
+            const applicationDocument = documentByKey.get(application.documentKey)
+            return <article key={application.title}>
+              <div className="zoning-application-heading"><span><Icon name="form" size={22} /></span><div><p>Application type</p><h3>{application.title}</h3></div></div>
+              <ul>{application.items.map((item) => <li key={item}>{item}</li>)}</ul>
+              <div className="zoning-application-fee"><span>Filing fee</span><strong>{application.fee}</strong></div>
+              {applicationDocument?.downloadUrl && <a href={applicationDocument.downloadUrl} download={applicationDocument.file_name || true}>Download application PDF <Icon name="form" size={16} /></a>}
+            </article>
+          })}</div>
+
+          <div className="zoning-fee-layout">
+            <div><p className="eyebrow">Fee summary</p><h2>Current zoning fees</h2><p>Fees are due when the application or request is filed. Contact the office to confirm the amount and accepted payment methods.</p></div>
+            <div className="building-fee-group"><table><tbody>{zoningFees.map((item) => <tr key={item.label}><th scope="row">{item.label}</th><td>{item.fee}</td></tr>)}</tbody></table></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  )
+}
+
 function InteriorPage({ page }) {
   if (page?.kind === 'county-administration') return <CountyAdministrationPage page={page} />
   if (page?.kind === 'building-inspections') return <BuildingInspectionsPage page={page} />
+  if (page?.kind === 'zoning-department') return <ZoningDepartmentPage page={page} />
   if (page?.category === 'Public Notices') return <PublicNoticesPage page={page} />
   if (page?.kind === 'meetings') return <MeetingArchivePage page={page} />
   if (page?.kind === 'documents') return <PublicDocumentLibrary page={page} />

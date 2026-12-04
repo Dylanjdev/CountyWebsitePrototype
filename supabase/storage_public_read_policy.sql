@@ -1,5 +1,6 @@
 -- Repair the shared private bucket's public read policy after applying the
--- county documents, public notices, and meeting documents migrations.
+-- county documents, public notices, meeting documents, and zoning documents
+-- migrations.
 
 begin;
 
@@ -27,6 +28,10 @@ using (
       where storage_path = name
         and is_published = true
         and meeting_date >= (current_date - interval '3 years')::date
+    )
+    or exists (
+      select 1 from public.zoning_documents
+      where storage_path = name and is_published = true
     )
   )
 );

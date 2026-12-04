@@ -95,13 +95,15 @@ to authenticated
 using ((select private.is_calendar_admin()));
 
 -- A private bucket keeps drafts inaccessible. Public access is granted only
--- when a matching metadata row has been published.
+-- when a matching metadata row has been published. The shared bucket allows
+-- 50 MB objects for zoning PDFs; county_documents itself remains capped at
+-- 25 MB by the table constraint above.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values (
   'county-documents',
   'county-documents',
   false,
-  26214400,
+  52428800,
   array[
     'application/pdf',
     'application/msword',
