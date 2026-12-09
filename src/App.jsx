@@ -11,6 +11,9 @@ const SITE_BASE_PATH = import.meta.env.BASE_URL.replace(/\/+$/, '')
 const INVITE_SETUP_STORAGE_KEY = 'lee-county-admin-invite-setup'
 const ZONING_PDF_MAX_MB = 50
 const ZONING_PDF_MAX_BYTES = ZONING_PDF_MAX_MB * 1024 * 1024
+const SUPERVISOR_IMAGE_MAX_MB = 5
+const SUPERVISOR_IMAGE_MAX_BYTES = SUPERVISOR_IMAGE_MAX_MB * 1024 * 1024
+const SUPERVISOR_FALLBACK_IMAGE_URL = 'https://static.wixstatic.com/media/0fdb7d_fb33f416b99b4b5badaca03dabd6aa7a~mv2.png/v1/fill/w_146,h_125,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Lee%20County%202048x1747.png'
 
 function sitePath(value) {
   if (!value?.startsWith('/') || value.startsWith('//')) return value
@@ -197,19 +200,26 @@ const quickLinks = [
 ]
 
 const services = [
-  { icon: 'building', title: 'County Administration', text: 'County government operations, administration, and services.', href: '/county-administration' },
-  { icon: 'inspection', title: 'Building & Inspections', text: 'Permits, inspections, building requirements, and development.', href: '/building-inspections' },
-  { icon: 'zoning', title: 'Zoning', text: 'Zoning information, applications, regulations, and resources.', href: '/zoning-department' },
-  { icon: 'map', title: 'Mapping & GIS', text: 'Property information, geographic data, maps, and GIS resources.' },
-  { icon: 'recycle', title: 'Litter Control & Recycling', text: 'Waste reduction, recycling, and community cleanup resources.' },
-  { icon: 'departments', title: 'County Departments', text: 'Contact information and services for county offices and departments.' },
+  { icon: 'people', title: 'Animal Control', text: 'Animal control services, office information, adoption guidance, and reporting contacts.', href: 'https://www.leecova.com/animal-control' },
+  { icon: 'inspection', title: 'Building Safety / Inspection', text: 'Permits, inspections, building requirements, and development information.', href: '/building-inspections' },
+  { icon: 'budget', title: 'Central Accounting', text: 'County accounting, accounts payable, budget, payroll, personnel, and benefits information.', href: 'https://www.leecova.com/central-accounting' },
+  { icon: 'briefcase', title: 'Central Purchasing', text: 'County purchasing, vendor registration, purchase orders, and procurement forms.', href: 'https://www.leecova.com/central-purchasing' },
+  { icon: 'building', title: 'County Administration', text: 'County government operations, administration, and public services.', href: '/county-administration' },
+  { icon: 'shield', title: 'E-911', text: 'Emergency communications, public safety dispatch, resources, and contact information.', href: 'https://www.leecounty911.com/' },
+  { icon: 'briefcase', title: 'Economic Development Authority', text: 'Business development, workforce, available sites, incentives, and investment resources.', href: 'https://leecountyeda.com/' },
+  { icon: 'form', title: 'Electoral Board / Registrar', text: 'Voter registration, elections, absentee voting, polling places, and election information.', href: 'https://www.leecova.com/electrical-board-registrar' },
+  { icon: 'recycle', title: 'Litter Control / Recycling', text: 'Waste disposal, litter prevention, cleanup programs, and recycling updates.', href: '/litter-control-recycling' },
+  { icon: 'departments', title: 'Public Works', text: 'Solid waste, the transfer station, convenience centers, fees, and operating information.', href: 'https://www.leecova.com/public-works' },
+  { icon: 'map', title: 'Tourism', text: 'Attractions, events, outdoor recreation, lodging, dining, and visitor information.', href: 'https://www.ilovelee.org/' },
+  { icon: 'employment', title: 'Works Program', text: 'Lee County Works Program information, services, and contact details.', href: 'https://www.leecova.com/works-program' },
+  { icon: 'zoning', title: 'Zoning Department', text: 'Zoning information, applications, regulations, and planning resources.', href: '/zoning-department' },
 ]
 
 const countyServiceCategories = [
   { value: 'county', label: 'County departments' },
+  { value: 'constitutional', label: 'Constitutional offices' },
   { value: 'safety', label: 'Public safety' },
   { value: 'community', label: 'Community services' },
-  { value: 'revenue', label: 'Revenue & finance' },
   { value: 'courts', label: 'Courts & legal' },
 ]
 
@@ -217,22 +227,21 @@ const countyServiceDirectory = [
   { icon: 'building', title: 'County Administration', phone: '276-346-7714', category: 'county', href: '/county-administration' },
   { icon: 'inspection', title: 'Building & Inspections', phone: '276-346-7715', category: 'county', href: '/building-inspections' },
   { icon: 'zoning', title: 'Zoning Department', phone: '276-346-7715', category: 'county', href: '/zoning-department' },
-  { icon: 'recycle', title: 'Litter Control & Recycling', phone: '276-346-7702', category: 'county', href: 'https://www.leecova.com/litter-control-recycling' },
+  { icon: 'recycle', title: 'Litter Control & Recycling', phone: '276-346-7710', category: 'county', href: '/litter-control-recycling' },
+  { icon: 'payment', title: 'Treasurer', phone: '276-346-7716', category: 'constitutional', href: 'https://www.leecountytreasurer.com/' },
+  { icon: 'budget', title: 'Commissioner of Revenue', phone: '276-346-7722', category: 'constitutional', href: 'https://www.leecor.org/' },
+  { icon: 'form', title: 'Circuit Court Clerk', phone: '276-346-7763', category: 'constitutional', href: 'https://www.leeccc.com/' },
+  { icon: 'shield', title: 'Sheriff', phone: '276-346-7753', category: 'constitutional', href: 'https://www.leecountysheriff.net/' },
+  { icon: 'scales', title: "Commonwealth's Attorney", phone: '276-346-1921', category: 'constitutional', href: 'https://www.leecwa.com/' },
   { icon: 'shield', title: 'E-911', phone: '276-346-6653', category: 'safety', href: 'https://www.leecounty911.com/' },
-  { icon: 'shield', title: 'Sheriff’s Office', phone: '276-346-7753', category: 'safety', href: 'https://www.leecountysheriff.net/' },
   { icon: 'people', title: 'Lee County DSS', phone: '276-346-1010', category: 'community', href: 'https://www.leecountydss.com/' },
-  { icon: 'payment', title: 'Treasurer', phone: '276-346-7716', category: 'revenue', href: 'https://www.leecountytreasurer.com/' },
-  { icon: 'budget', title: 'Commissioner of the Revenue', phone: '276-346-7722', category: 'revenue', href: 'https://www.leecor.org/' },
-  { icon: 'form', title: 'Circuit Court Clerk', phone: '276-346-7763', category: 'courts', href: 'https://www.leeccc.com/' },
-  { icon: 'scales', title: 'Commonwealth’s Attorney', phone: '276-346-1921', category: 'courts', href: 'https://www.leecwa.com/' },
   { icon: 'columns', title: 'General District Court Clerk', phone: '276-346-7729', category: 'courts' },
   { icon: 'columns', title: 'Juvenile & Domestic Relations Court Clerk', phone: '276-346-7735', category: 'courts' },
-  { icon: 'people', title: 'Victim/Witness Advocate', phone: '276-346-2689', category: 'courts', href: 'https://www.leecova.com/victim-witness-program' },
-  { icon: 'scales', title: 'Court Service Unit', phone: '276-346-7724', category: 'courts', href: 'https://www.leecova.com/victim-witness-program' },
+  { icon: 'people', title: 'Victim/Witness Advocate', phone: '276-346-2689', category: 'courts', href: '/victim-witness-program' },
 ]
 
 const governmentLinks = [
-  { icon: 'people', title: 'Board of Supervisors', text: 'Meeting schedules, agendas, minutes, and county decisions.', href: '/elected-officials' },
+  { icon: 'people', title: 'Board of Supervisors', text: 'Meet the elected representatives serving Lee County’s five districts.', href: '/board-of-supervisors' },
   { icon: 'building', title: 'County Administration', text: 'Connect with the County Administrator and county operations.', href: '/county-administration' },
   { icon: 'columns', title: 'Constitutional Offices', text: "Lee County's constitutional officers and their services.", href: '/elected-officials' },
   { icon: 'scales', title: 'Courts', text: 'Information and resources for court services serving Lee County.', href: '/courts' },
@@ -246,7 +255,7 @@ const countyAdministrationResponsibilities = [
 ]
 
 const countyAdministrationResources = [
-  { icon: 'people', title: 'Board of Supervisors', text: 'County leadership, public meetings, and Board information.', href: '/elected-officials' },
+  { icon: 'people', title: 'Board of Supervisors', text: 'County leadership, district representatives, and Board information.', href: '/board-of-supervisors' },
   { icon: 'meeting', title: 'Meetings & agendas', text: 'Browse agendas, minutes, and available audio recordings.', href: '/meeting-minutes' },
   { icon: 'notice', title: 'Public notices', text: 'Read current official notices and opportunities for public input.', href: '/public-notices' },
   { icon: 'budget', title: 'County budgets', text: 'Access published county budgets and financial documents.', href: '/county-budgets' },
@@ -255,6 +264,69 @@ const countyAdministrationResources = [
   { icon: 'code', title: 'Lee County Code', text: 'Review county ordinances in the online code library.', href: 'https://codelibrary.amlegal.com/codes/leecountyva/latest/overview', external: true },
   { icon: 'employment', title: 'Employment', text: 'Find county departments and employment information.', href: '/departments' },
 ]
+
+const fallbackBoardSupervisors = [
+  { district: 1, name: 'Mike Kidwell', address_line_1: '903 Trojan Dr.', address_line_2: 'Ewing, VA 24248', phone: '', image_url: SUPERVISOR_FALLBACK_IMAGE_URL, image_alt: 'Lee County, Virginia seal' },
+  { district: 2, name: 'Roger Waddell', address_line_1: 'P.O. Box 333', address_line_2: 'Jonesville, VA 24263', phone: '423-335-1987', image_url: SUPERVISOR_FALLBACK_IMAGE_URL, image_alt: 'Lee County, Virginia seal' },
+  { district: 3, name: 'Brian Shoemaker', address_line_1: '777 Hickory Flats Rd.', address_line_2: 'Pennington Gap, VA 24277', phone: '', image_url: SUPERVISOR_FALLBACK_IMAGE_URL, image_alt: 'Lee County, Virginia seal' },
+  { district: 4, name: 'Josh Flanary', address_line_1: 'P.O. Box 703', address_line_2: 'Dryden, VA 24243', phone: '', image_url: SUPERVISOR_FALLBACK_IMAGE_URL, image_alt: 'Lee County, Virginia seal' },
+  { district: 5, name: 'D.D. Leonard', address_line_1: '120 Bear Road', address_line_2: 'Keokee, VA 24265', phone: '', image_url: SUPERVISOR_FALLBACK_IMAGE_URL, image_alt: 'Lee County, Virginia seal' },
+]
+
+const fallbackSiteRoles = [
+  { role_key: 'county_administrator', department: 'County Administration', role_title: 'County Administrator', person_name: 'Clint Carter', email: 'ccarter@leecova.org', secondary_email: '', phone: '(276) 346-7714', display_order: 10 },
+  { role_key: 'administrative_assistant', department: 'County Administration', role_title: 'Administrative Assistant', person_name: 'Angie Thomas', email: 'athomas@leecova.org', secondary_email: '', phone: '(276) 346-7714', display_order: 20 },
+  { role_key: 'building_code_official', department: 'Building Safety / Inspection', role_title: 'Building Code Official', person_name: 'Joshua Cox', email: 'jcox@leecova.org', secondary_email: '', phone: '(276) 346-7715', display_order: 30 },
+  { role_key: 'planning_zoning_secretary', department: 'Building and Zoning', role_title: 'Secretary', person_name: 'Cathy Wilder', email: 'cpwilder@leecova.org', secondary_email: '', phone: '(276) 346-7715', display_order: 40 },
+  { role_key: 'litter_control_coordinator', department: 'Litter Control and Recycling', role_title: 'Litter Control Coordinator', person_name: '', email: 'leelc@leecova.org', secondary_email: 'lcac@leecova.org', phone: '(276) 346-7710', display_order: 50 },
+  { role_key: 'victim_witness_director', department: 'Victim/Witness Assistance Program', role_title: 'Director, Victim/Witness Assistance Program', person_name: 'Billie Kay Coleman', email: 'bcoleman@leecova.org', secondary_email: '', phone: '(276) 346-2689', display_order: 60 },
+]
+
+function mergeSiteRoles(records = []) {
+  const savedRoles = new Map(records.map((role) => [role.role_key, role]))
+  const mergedFallbacks = fallbackSiteRoles.map((fallback) => ({ ...fallback, ...(savedRoles.get(fallback.role_key) || {}) }))
+  const knownKeys = new Set(fallbackSiteRoles.map((role) => role.role_key))
+  return [...mergedFallbacks, ...records.filter((role) => !knownKeys.has(role.role_key))]
+    .sort((first, second) => (first.display_order || 0) - (second.display_order || 0))
+}
+
+function getSiteRole(roles, roleKey) {
+  return roles.find((role) => role.role_key === roleKey)
+    || fallbackSiteRoles.find((role) => role.role_key === roleKey)
+    || { role_key: roleKey, department: '', role_title: '', person_name: '', email: '', secondary_email: '', phone: '' }
+}
+
+function roleInitials(role) {
+  const source = role.person_name || role.role_title || ''
+  const parts = source.replace(/[^A-Za-z0-9 ]/g, ' ').trim().split(/\s+/).filter(Boolean)
+  return parts.slice(0, 2).map((part) => part[0]).join('').toUpperCase() || 'LC'
+}
+
+function phoneHref(phone) {
+  const digits = String(phone || '').replace(/\D/g, '')
+  return digits ? `tel:${digits}` : ''
+}
+
+function useSiteRoles() {
+  const [roles, setRoles] = useState(fallbackSiteRoles)
+
+  useEffect(() => {
+    let active = true
+    if (!supabase) return undefined
+
+    supabase
+      .from('site_roles')
+      .select('role_key,department,role_title,person_name,email,secondary_email,phone,display_order')
+      .order('display_order', { ascending: true })
+      .then(({ data, error }) => {
+        if (active && !error && data?.length) setRoles(mergeSiteRoles(data))
+      })
+
+    return () => { active = false }
+  }, [])
+
+  return roles
+}
 
 const BUILDING_PERMIT_PORTAL_URL = 'https://leecountyvapermit.portal.iworq.net/portalhome/leecountyvapermit'
 const ZONING_PERMIT_PORTAL_URL = 'https://leecountyvapz.portal.iworq.net/portalhome/leecountyvapz'
@@ -531,8 +603,9 @@ const publicNoticeResources = [
     icon: 'map',
     title: '2025 Comprehensive Plan',
     text: 'Read Lee County’s long-range guide for growth, land use, and community development.',
-    href: 'https://www.leecova.com/_files/ugd/0394e7_d621df55224d457c8cbbf777512923a0.pdf',
-    label: 'Open plan (PDF)',
+    href: 'https://www.leecova.com/_files/ugd/0394e7_de4fe8a4731a4b21958fb9430a6956d2.pdf?dn=Lee-County-2025-Comprehensive-Plan.pdf',
+    download: 'Lee-County-2025-Comprehensive-Plan.pdf',
+    label: 'Download plan (PDF)',
   },
 ]
 
@@ -934,6 +1007,24 @@ const emptyZoningDocumentForm = () => ({
   is_published: true,
 })
 
+const emptySupervisorForm = () => ({
+  name: '',
+  address_line_1: '',
+  address_line_2: '',
+  phone: '',
+  image_url: '',
+  image_alt: '',
+})
+
+const emptySiteRoleForm = () => ({
+  department: '',
+  role_title: '',
+  person_name: '',
+  email: '',
+  secondary_email: '',
+  phone: '',
+})
+
 const emptyAdminEventForm = () => ({
   title: '',
   category: 'Community',
@@ -1005,6 +1096,13 @@ const interiorPages = {
     title: 'Zoning Department',
     intro: 'Find zoning permit requirements, application forms, fees, manufactured home procedures, and help for your property or project.',
   },
+  '/litter-control-recycling': {
+    kind: 'litter-control-recycling',
+    navTitle: 'Litter Control & Recycling',
+    eyebrow: 'Keep Lee County Beautiful',
+    title: 'Litter Control & Recycling',
+    intro: 'Learn how to report illegal dumping, dispose of solid waste, join county cleanup efforts, and help protect the natural beauty of Lee County.',
+  },
   '/media': {
     navTitle: 'Media',
     eyebrow: 'News & Public Information',
@@ -1025,14 +1123,23 @@ const interiorPages = {
     eyebrow: 'Lee County Government',
     title: 'Elected Officials',
     intro: 'Connect with the public officials and constitutional offices serving the people of Lee County.',
-    heading: 'Public service and accountable government',
-    overview: 'Lee County’s elected leadership and constitutional offices carry out the public responsibilities of local government. Find meeting information, office resources, and ways to stay connected with county decisions.',
+    heading: 'Elected leadership and constitutional offices',
+    overview: 'Connect with the Lee County Board of Supervisors and the five constitutional offices serving Lee County. Select an office below to open its official website or county information page.',
     cards: [
-      { icon: 'people', title: 'Board of Supervisors', text: 'Meeting schedules, agendas, minutes, and county decisions.' },
-      { icon: 'columns', title: 'Constitutional Offices', text: 'Information about Lee County’s constitutional officers and their services.' },
-      { icon: 'building', title: 'County Administration', text: 'Connect with county administration and learn about county operations.', href: '/county-administration' },
-      { icon: 'meeting', title: 'Public Meetings', text: 'Find upcoming meetings and access available public meeting records.' },
+      { icon: 'people', title: 'Lee County Board of Supervisors', text: 'Meet the representatives serving Lee County’s five election districts.', href: '/board-of-supervisors' },
+      { icon: 'form', title: 'Clerk of the Circuit Court', text: 'Phone: 276-346-7763', href: 'https://www.leeccc.com/' },
+      { icon: 'budget', title: 'Commissioner of the Revenue', text: 'Phone: 276-346-7722', href: 'https://www.leecor.org/' },
+      { icon: 'scales', title: "Commonwealth's Attorney", text: 'Phone: 276-346-1921', href: 'https://www.leecwa.com/' },
+      { icon: 'shield', title: "Sheriff's Office", text: 'Phone: 276-346-7753', href: 'https://www.leecountysheriff.net/' },
+      { icon: 'payment', title: 'Treasurer', text: 'Phone: 276-346-7716', href: 'https://www.leecountytreasurer.com/' },
     ],
+  },
+  '/board-of-supervisors': {
+    kind: 'board-of-supervisors',
+    navTitle: 'Board of Supervisors',
+    eyebrow: 'Lee County Government',
+    title: 'Board of Supervisors',
+    intro: 'Meet the five elected representatives who set policy, adopt the county budget, and serve Lee County’s election districts.',
   },
   '/courts': {
     navTitle: 'Courts',
@@ -1042,11 +1149,22 @@ const interiorPages = {
     heading: 'Court information in one place',
     overview: 'Use these resources to locate court information, understand available services, and connect with the appropriate office. Specific case, filing, and schedule information should be confirmed with the relevant court.',
     cards: [
-      { icon: 'scales', title: 'Court Information', text: 'General information about the courts serving Lee County.' },
-      { icon: 'columns', title: 'Court Services', text: 'Find the appropriate court office and available public services.' },
-      { icon: 'form', title: 'Records & Forms', text: 'Access available court record and form resources.' },
-      { icon: 'calendar', title: 'Schedules & Calendars', text: 'Connect with official sources for current court schedules.' },
+      { icon: 'people', title: 'Juvenile & Domestic Court Services', text: 'Local court-service information and contacts for juvenile and domestic matters.', href: 'https://www.leecova.com/juvenile-domestic-court-services' },
+      { icon: 'columns', title: 'General District Court', text: 'Official Lee General District Court information, contacts, policies, and schedules.', href: 'https://www.vacourts.gov/courts/gd/lee/home' },
+      { icon: 'people', title: 'Victim/Witness Assistance Program', text: 'Rights, court support, notifications, and resources for victims and witnesses.', href: '/victim-witness-program' },
+      { icon: 'form', title: 'Circuit Court Clerk', text: 'Open the official Lee County Circuit Court Clerk website.', href: 'https://www.leeccc.com/' },
+      { icon: 'search', title: 'Case Information', text: 'Search official Virginia court case status and information resources.', href: 'https://www.vacourts.gov/caseinfo/home' },
+      { icon: 'scales', title: 'Court Information', text: 'General information about Virginia’s courts and judicial system.', href: 'https://www.vacourts.gov/courts/home' },
+      { icon: 'form', title: 'Records & Forms', text: 'Access official Virginia court forms and filing resources.', href: 'https://www.vacourts.gov/forms/home' },
+      { icon: 'calendar', title: 'Schedules & Calendars', text: 'View the current Lee General District Court schedule.', href: 'https://www.vacourts.gov/courts/gd/lee/home' },
     ],
+  },
+  '/victim-witness-program': {
+    kind: 'victim-witness-program',
+    navTitle: 'Victim/Witness Assistance',
+    eyebrow: 'Support, Information & Advocacy',
+    title: 'Victim/Witness Assistance Program',
+    intro: 'Get help understanding your rights, preparing for court, receiving case notifications, seeking protection, and connecting with financial and support resources.',
   },
   '/airport': {
     navTitle: 'Airport',
@@ -1154,6 +1272,8 @@ function Icon({ name, size = 24 }) {
     pin: <><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></>,
     phone: <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4 13 13 0 0 0 2.8.7 2 2 0 0 1 1.7 2Z" />,
     clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
+    info: <><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></>,
+    mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></>,
     audio: <><path d="M9 18V5l10-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="16" cy="16" r="3" /></>,
     external: <><path d="M15 3h6v6M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></>,
     road: <><path d="M8 3 6 21M16 3l2 18M12 4v3M12 10v4M12 17v3" /></>,
@@ -1317,26 +1437,48 @@ function getDocumentMimeType(file) {
   return types[extension] || ''
 }
 
+async function withSupervisorImageUrls(supervisors) {
+  return Promise.all((supervisors || []).map(async (supervisor) => {
+    if (!supervisor.image_path || !supabase) {
+      return { ...supervisor, imageDisplayUrl: supervisor.image_url || SUPERVISOR_FALLBACK_IMAGE_URL }
+    }
+    const { data } = await supabase.storage
+      .from(DOCUMENT_BUCKET)
+      .createSignedUrl(supervisor.image_path, 3600)
+    return { ...supervisor, imageDisplayUrl: data?.signedUrl || supervisor.image_url || SUPERVISOR_FALLBACK_IMAGE_URL }
+  }))
+}
+
 function PublicDocumentLibrary({ page }) {
   const [documents, setDocuments] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const requestedCategory = new URLSearchParams(window.location.search).get('category')
+  const selectedCategory = page.category || (documentCategories.includes(requestedCategory) ? requestedCategory : null)
+  const isAllDocuments = !selectedCategory
+  const resultsTitle = isAllDocuments ? 'All documents' : selectedCategory
 
   useEffect(() => {
     let active = true
 
     async function loadDocuments() {
+      setLoading(true)
+      setError('')
+
       if (!supabase) {
         setError('The document library is not connected yet.')
         setLoading(false)
         return
       }
 
-      const { data, error: queryError } = await supabase
+      let query = supabase
         .from('county_documents')
         .select('id,title,description,category,document_date,file_name,storage_path,mime_type,file_size')
-        .eq('category', page.category)
         .eq('is_published', true)
+
+      if (selectedCategory) query = query.eq('category', selectedCategory)
+
+      const { data, error: queryError } = await query
         .order('document_date', { ascending: false })
         .order('created_at', { ascending: false })
 
@@ -1362,7 +1504,7 @@ function PublicDocumentLibrary({ page }) {
 
     loadDocuments()
     return () => { active = false }
-  }, [page.category])
+  }, [selectedCategory])
 
   return (
     <main id="main-content" className="interior-page">
@@ -1373,21 +1515,26 @@ function PublicDocumentLibrary({ page }) {
             <p className="eyebrow">Public Information</p>
             <h2>Document library</h2>
             <nav aria-label="Document categories">
-              <a className={page.category === 'Public Notices' ? 'active' : ''} href={sitePath('/public-notices')}>Public Notices</a>
-              <a className={page.category === 'Meeting Minutes' ? 'active' : ''} href={sitePath('/meeting-minutes')}>Meeting Minutes</a>
-              <a className={page.category === 'Bid Notices' ? 'active' : ''} href={sitePath('/bid-notices')}>Bid Notices</a>
-              <a className={page.category === 'County Budgets' ? 'active' : ''} href={sitePath('/county-budgets')}>County Budgets</a>
+              <a className={isAllDocuments ? 'active' : ''} href={sitePath('/documents')}>All Documents</a>
+              <a className={selectedCategory === 'Public Notices' ? 'active' : ''} href={sitePath('/public-notices')}>Public Notices</a>
+              <a className={selectedCategory === 'Meeting Minutes' ? 'active' : ''} href={sitePath('/meeting-minutes')}>Meeting Minutes</a>
+              <a className={selectedCategory === 'Bid Notices' ? 'active' : ''} href={sitePath('/bid-notices')}>Bid Notices</a>
+              <a className={selectedCategory === 'County Budgets' ? 'active' : ''} href={sitePath('/county-budgets')}>County Budgets</a>
+              <a className={selectedCategory === 'Forms' ? 'active' : ''} href={sitePath('/documents?category=Forms')}>Forms</a>
+              <a className={selectedCategory === 'Reports' ? 'active' : ''} href={sitePath('/documents?category=Reports')}>Reports</a>
+              <a className={selectedCategory === 'Policies' ? 'active' : ''} href={sitePath('/documents?category=Policies')}>Policies</a>
+              <a className={selectedCategory === 'Other' ? 'active' : ''} href={sitePath('/documents?category=Other')}>Other</a>
             </nav>
           </aside>
           <div className="document-results">
-            <div className="document-results-heading"><div><p className="eyebrow">Published Records</p><h2>{page.category}</h2></div><span>{loading ? 'Loading…' : `${documents.length} document${documents.length === 1 ? '' : 's'}`}</span></div>
+            <div className="document-results-heading"><div><p className="eyebrow">Published Records</p><h2>{resultsTitle}</h2></div><span>{loading ? 'Loading…' : `${documents.length} document${documents.length === 1 ? '' : 's'}`}</span></div>
             {error && <div className="document-state" role="status"><Icon name="notice" size={28} /><h3>Documents unavailable</h3><p>{error}</p></div>}
-            {!error && !loading && documents.length === 0 && <div className="document-state"><Icon name="form" size={28} /><h3>No documents published yet</h3><p>Published {page.category.toLowerCase()} will appear here.</p></div>}
+            {!error && !loading && documents.length === 0 && <div className="document-state" role="status"><Icon name="form" size={28} /><h3>No documents published yet</h3><p>{isAllDocuments ? 'General county documents will appear here after they are published. Use the categories to browse notices, meeting records, bid notices, and budgets.' : `Published ${selectedCategory.toLowerCase()} will appear here.`}</p></div>}
             {!error && documents.length > 0 && <div className="document-list">
               {documents.map((document) => (
                 <article className="document-row" key={document.id}>
                   <span className="document-type"><Icon name="form" size={24} /></span>
-                  <div><p>{formatDocumentDate(document.document_date)} · {formatFileSize(document.file_size)}</p><h3>{document.title}</h3>{document.description && <span>{document.description}</span>}<small>{document.file_name}</small></div>
+                  <div><p>{isAllDocuments && `${document.category} · `}{formatDocumentDate(document.document_date)} · {formatFileSize(document.file_size)}</p><h3>{document.title}</h3>{document.description && <span>{document.description}</span>}<small>{document.file_name}</small></div>
                   {document.downloadUrl ? <a href={document.downloadUrl} target="_blank" rel="noreferrer">Download <Icon name="arrow" size={17} /></a> : <span className="download-unavailable">Unavailable</span>}
                 </article>
               ))}
@@ -1399,10 +1546,11 @@ function PublicDocumentLibrary({ page }) {
   )
 }
 
-function PublicNoticesPage({ page }) {
+function PublicNoticesPage({ page, siteRoles }) {
   const [notices, setNotices] = useState(isSupabaseConfigured ? [] : fallbackPublicNotices.filter((notice) => isRetainedPublicNotice(notice)))
   const [loading, setLoading] = useState(isSupabaseConfigured)
   const [loadError, setLoadError] = useState('')
+  const countyAdministrator = getSiteRole(siteRoles, 'county_administrator')
 
   useEffect(() => {
     let active = true
@@ -1462,10 +1610,10 @@ function PublicNoticesPage({ page }) {
           </div>
           <div className="notice-resource-links">
             {publicNoticeResources.map((resource) => (
-              <a href={resource.href} target="_blank" rel="noreferrer" key={resource.title}>
+              <a href={resource.href} download={resource.download || undefined} target={resource.download ? undefined : '_blank'} rel={resource.download ? undefined : 'noreferrer'} key={resource.title}>
                 <span className="notice-resource-icon"><Icon name={resource.icon} size={25} /></span>
                 <span><strong>{resource.title}</strong><small>{resource.text}</small><em>{resource.label}</em></span>
-                <Icon name="external" size={18} />
+                <Icon name={resource.download ? 'form' : 'external'} size={18} />
               </a>
             ))}
           </div>
@@ -1524,7 +1672,7 @@ function PublicNoticesPage({ page }) {
       <section className="notice-help">
         <div className="container notice-help-inner">
           <div><p className="eyebrow">Questions about a notice?</p><h2>Contact County Administration</h2><p>County staff can help you locate a document or connect with the office responsible for a notice.</p></div>
-          <div className="notice-help-actions"><a href="tel:2763467714"><Icon name="phone" size={18} />(276) 346-7714</a><a href={sitePath('/documents')}>Browse all documents<Icon name="arrow" size={18} /></a></div>
+          <div className="notice-help-actions">{countyAdministrator.phone && <a href={phoneHref(countyAdministrator.phone)}><Icon name="phone" size={18} />{countyAdministrator.phone}</a>}<a href={sitePath('/documents')}>Browse all documents<Icon name="arrow" size={18} /></a></div>
         </div>
       </section>
     </main>
@@ -1995,6 +2143,8 @@ function AdminPage() {
   const [adminView, setAdminView] = useState('events')
   const [documents, setDocuments] = useState([])
   const [zoningDocuments, setZoningDocuments] = useState([])
+  const [supervisors, setSupervisors] = useState([])
+  const [siteRoles, setSiteRoles] = useState([])
   const [notices, setNotices] = useState([])
   const [meetingDocuments, setMeetingDocuments] = useState([])
   const [adminEvents, setAdminEvents] = useState([])
@@ -2018,6 +2168,11 @@ function AdminPage() {
   const [zoningForm, setZoningForm] = useState(emptyZoningDocumentForm)
   const [zoningFile, setZoningFile] = useState(null)
   const [editingZoningDocument, setEditingZoningDocument] = useState(null)
+  const [supervisorForm, setSupervisorForm] = useState(emptySupervisorForm)
+  const [supervisorImage, setSupervisorImage] = useState(null)
+  const [editingSupervisor, setEditingSupervisor] = useState(null)
+  const [siteRoleForm, setSiteRoleForm] = useState(emptySiteRoleForm)
+  const [editingSiteRole, setEditingSiteRole] = useState(null)
   const [noticeForm, setNoticeForm] = useState(emptyNoticeForm)
   const [noticeFile, setNoticeFile] = useState(null)
   const [editingNotice, setEditingNotice] = useState(null)
@@ -2078,15 +2233,21 @@ function AdminPage() {
         Promise.all([
           supabase.from('county_documents').select('*').order('document_date', { ascending: false }).order('created_at', { ascending: false }),
           supabase.from('zoning_documents').select('*').order('display_order', { ascending: true }),
+          supabase.from('board_supervisors').select('*').order('district', { ascending: true }),
+          supabase.from('site_roles').select('*').order('display_order', { ascending: true }),
           supabase.from('public_notices').select('*').order('updated_at', { ascending: false }),
           supabase.from('meeting_documents').select('*').order('meeting_date', { ascending: false }).order('document_type', { ascending: true }),
           supabase.from('events').select('*,event_submission_contacts(contact_name,contact_email,created_at)').order('created_at', { ascending: false }),
-        ]).then(([documentResult, zoningResult, noticeResult, meetingResult, eventResult]) => {
+        ]).then(async ([documentResult, zoningResult, supervisorResult, siteRoleResult, noticeResult, meetingResult, eventResult]) => {
           if (!active) return
           if (documentResult.error) setMessage(`Could not load documents: ${documentResult.error.message}`)
           else setDocuments(documentResult.data || [])
           if (zoningResult.error) setMessage('Zoning PDFs are not configured yet. Run the zoning_documents.sql setup script in Supabase.')
           else setZoningDocuments(zoningResult.data || [])
+          if (supervisorResult.error) setMessage('Board members are not configured yet. Run the board_supervisors.sql setup script in Supabase.')
+          else setSupervisors(await withSupervisorImageUrls(supervisorResult.data || []))
+          if (siteRoleResult.error) setMessage('Staff roles are not configured yet. Run the site_roles.sql setup script in Supabase.')
+          else setSiteRoles(mergeSiteRoles(siteRoleResult.data || []))
           if (noticeResult.error) setMessage('Public notices are not configured yet. Run the public_notices.sql setup script in Supabase.')
           else setNotices(noticeResult.data || [])
           if (meetingResult.error) setMessage('Meeting records are not configured yet. Run the meeting_documents.sql setup script in Supabase.')
@@ -2109,6 +2270,18 @@ function AdminPage() {
     const { data, error } = await supabase.from('zoning_documents').select('*').order('display_order', { ascending: true })
     if (error) setMessage(`Could not load zoning PDFs: ${error.message}`)
     else setZoningDocuments(data || [])
+  }
+
+  async function loadAdminSupervisors() {
+    const { data, error } = await supabase.from('board_supervisors').select('*').order('district', { ascending: true })
+    if (error) setMessage(`Could not load Board members: ${error.message}`)
+    else setSupervisors(await withSupervisorImageUrls(data || []))
+  }
+
+  async function loadAdminSiteRoles() {
+    const { data, error } = await supabase.from('site_roles').select('*').order('display_order', { ascending: true })
+    if (error) setMessage(`Could not load staff roles: ${error.message}`)
+    else setSiteRoles(mergeSiteRoles(data || []))
   }
 
   async function loadAdminNotices() {
@@ -2823,6 +2996,147 @@ function AdminPage() {
     setBusy(false)
   }
 
+  function resetSupervisorEditor() {
+    setEditingSupervisor(null)
+    setSupervisorForm(emptySupervisorForm())
+    setSupervisorImage(null)
+  }
+
+  function editSupervisor(item) {
+    setEditingSupervisor(item)
+    setSupervisorImage(null)
+    setSupervisorForm({
+      name: item.name || '',
+      address_line_1: item.address_line_1 || '',
+      address_line_2: item.address_line_2 || '',
+      phone: item.phone || '',
+      image_url: item.image_url || '',
+      image_alt: item.image_alt || '',
+    })
+    setTimeout(() => document.querySelector('.supervisor-editor')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 0)
+  }
+
+  async function handleSupervisorSubmit(event) {
+    event.preventDefault()
+    if (!editingSupervisor) return
+
+    const imageMimeType = supervisorImage ? getDocumentMimeType(supervisorImage) : ''
+    if (supervisorImage && (supervisorImage.size > SUPERVISOR_IMAGE_MAX_BYTES || !['image/jpeg', 'image/png', 'image/webp'].includes(imageMimeType))) {
+      setMessage(`Board member images must be JPG, PNG, or WebP files no larger than ${SUPERVISOR_IMAGE_MAX_MB} MB.`)
+      return
+    }
+
+    setBusy(true)
+    setMessage('')
+    let newImagePath = ''
+    const externalImageUrl = supervisorForm.image_url.trim()
+    const imageUrlChanged = externalImageUrl !== (editingSupervisor.image_url || '')
+    let imageFields = {
+      image_url: editingSupervisor.image_url,
+      image_path: editingSupervisor.image_path,
+      image_file_name: editingSupervisor.image_file_name,
+      image_mime_type: editingSupervisor.image_mime_type,
+      image_file_size: editingSupervisor.image_file_size,
+    }
+
+    if (supervisorImage) {
+      const safeName = supervisorImage.name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/^-+|-+$/g, '')
+      newImagePath = `board-supervisors/district-${editingSupervisor.district}/${crypto.randomUUID()}-${safeName}`
+      const { error: uploadError } = await supabase.storage.from(DOCUMENT_BUCKET).upload(newImagePath, supervisorImage, { contentType: imageMimeType, upsert: false })
+      if (uploadError) {
+        setMessage(`Image upload failed: ${uploadError.message}`)
+        setBusy(false)
+        return
+      }
+      imageFields = {
+        image_url: null,
+        image_path: newImagePath,
+        image_file_name: supervisorImage.name,
+        image_mime_type: imageMimeType,
+        image_file_size: supervisorImage.size,
+      }
+    } else if (imageUrlChanged) {
+      imageFields = {
+        image_url: externalImageUrl || null,
+        image_path: null,
+        image_file_name: null,
+        image_mime_type: null,
+        image_file_size: null,
+      }
+    }
+
+    const { error } = await supabase.from('board_supervisors').update({
+      name: supervisorForm.name.trim(),
+      address_line_1: supervisorForm.address_line_1.trim(),
+      address_line_2: supervisorForm.address_line_2.trim(),
+      phone: supervisorForm.phone.trim() || null,
+      image_alt: supervisorForm.image_alt.trim() || `${supervisorForm.name.trim()}, District ${editingSupervisor.district} supervisor`,
+      updated_by: session.user.id,
+      ...imageFields,
+    }).eq('id', editingSupervisor.id)
+
+    if (error) {
+      if (newImagePath) await supabase.storage.from(DOCUMENT_BUCKET).remove([newImagePath])
+      setMessage(`Could not update District ${editingSupervisor.district}: ${error.message}`)
+      setBusy(false)
+      return
+    }
+
+    if (editingSupervisor.image_path && (newImagePath || imageUrlChanged)) {
+      await supabase.storage.from(DOCUMENT_BUCKET).remove([editingSupervisor.image_path])
+    }
+    setMessage(`District ${editingSupervisor.district} updated successfully.`)
+    resetSupervisorEditor()
+    await loadAdminSupervisors()
+    setBusy(false)
+  }
+
+  function resetSiteRoleEditor() {
+    setEditingSiteRole(null)
+    setSiteRoleForm(emptySiteRoleForm())
+  }
+
+  function editSiteRole(role) {
+    setEditingSiteRole(role)
+    setSiteRoleForm({
+      department: role.department || '',
+      role_title: role.role_title || '',
+      person_name: role.person_name || '',
+      email: role.email || '',
+      secondary_email: role.secondary_email || '',
+      phone: role.phone || '',
+    })
+    setTimeout(() => document.querySelector('.site-role-editor')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 0)
+  }
+
+  async function handleSiteRoleSubmit(event) {
+    event.preventDefault()
+    if (!editingSiteRole) return
+
+    setBusy(true)
+    setMessage('')
+    const { error } = await supabase.from('site_roles').update({
+      department: siteRoleForm.department.trim(),
+      role_title: siteRoleForm.role_title.trim(),
+      person_name: siteRoleForm.person_name.trim() || null,
+      email: siteRoleForm.email.trim() || null,
+      secondary_email: siteRoleForm.secondary_email.trim() || null,
+      phone: siteRoleForm.phone.trim() || null,
+      updated_by: session.user.id,
+    }).eq('role_key', editingSiteRole.role_key)
+
+    if (error) {
+      setMessage(`Could not update ${editingSiteRole.role_title}: ${error.message}`)
+      setBusy(false)
+      return
+    }
+
+    setMessage(`${siteRoleForm.role_title.trim()} updated throughout the website.`)
+    resetSiteRoleEditor()
+    await loadAdminSiteRoles()
+    setBusy(false)
+  }
+
   async function togglePublished(document) {
     setMessage('')
     const { error } = await supabase.from('county_documents').update({ is_published: !document.is_published }).eq('id', document.id)
@@ -2849,7 +3163,7 @@ function AdminPage() {
     }
   }
 
-  const adminPage = { navTitle: 'Administration', eyebrow: 'Secure County Administration', title: 'Content Administration', intro: 'Review submitted events and maintain public notices, meeting records, and county documents from one secure workspace.' }
+  const adminPage = { navTitle: 'Administration', eyebrow: 'Secure County Administration', title: 'Content Administration', intro: 'Review submitted events and maintain Board members, public notices, meeting records, and county documents from one secure workspace.' }
   const preview = previewNotice === 'form' ? { ...noticeForm, id: 'form-preview' } : previewNotice
   const adminYearMeetingDocuments = meetingDocuments.filter((item) => item.meeting_date?.startsWith(adminMeetingYear))
   const pendingEventCount = adminEvents.filter((item) => item.status === 'pending').length
@@ -2879,7 +3193,7 @@ function AdminPage() {
           {access === 'denied' && <div className="admin-auth-card"><h2>Administrator access required</h2><p>This account is signed in but is not listed as an approved Lee County administrator.</p><button type="button" onClick={() => supabase.auth.signOut()}>Sign out</button></div>}
           {access === 'admin' && <div className="admin-dashboard">
             <div className="admin-toolbar"><div><p className="eyebrow">County Content</p><h2>Manage public content</h2><p>Signed in as {session.user.email}</p></div><button type="button" className="button-quiet" onClick={() => supabase.auth.signOut()}>Sign out</button></div>
-            <div className="admin-tabs" role="tablist" aria-label="Content type"><button type="button" role="tab" aria-selected={adminView === 'events'} onClick={() => setAdminView('events')}>Events <span title="Pending approval">{pendingEventCount}</span></button><button type="button" role="tab" aria-selected={adminView === 'notices'} onClick={() => setAdminView('notices')}>Public notices <span>{notices.length}</span></button><button type="button" role="tab" aria-selected={adminView === 'meetings'} onClick={() => setAdminView('meetings')}>Meetings <span>{meetingDocuments.length}</span></button><button type="button" role="tab" aria-selected={adminView === 'zoning'} onClick={() => setAdminView('zoning')}>Zoning PDFs <span>{zoningDocuments.length}</span></button><button type="button" role="tab" aria-selected={adminView === 'documents'} onClick={() => setAdminView('documents')}>Document library <span>{documents.length}</span></button></div>
+            <div className="admin-tabs" role="tablist" aria-label="Content type"><button type="button" role="tab" aria-selected={adminView === 'events'} onClick={() => setAdminView('events')}>Events <span title="Pending approval">{pendingEventCount}</span></button><button type="button" role="tab" aria-selected={adminView === 'notices'} onClick={() => setAdminView('notices')}>Public notices <span>{notices.length}</span></button><button type="button" role="tab" aria-selected={adminView === 'meetings'} onClick={() => setAdminView('meetings')}>Meetings <span>{meetingDocuments.length}</span></button><button type="button" role="tab" aria-selected={adminView === 'zoning'} onClick={() => setAdminView('zoning')}>Zoning PDFs <span>{zoningDocuments.length}</span></button><button type="button" role="tab" aria-selected={adminView === 'roles'} onClick={() => setAdminView('roles')}>Staff &amp; roles <span>{siteRoles.length}</span></button><button type="button" role="tab" aria-selected={adminView === 'supervisors'} onClick={() => setAdminView('supervisors')}>Board <span>{supervisors.length}</span></button><button type="button" role="tab" aria-selected={adminView === 'documents'} onClick={() => setAdminView('documents')}>Document library <span>{documents.length}</span></button></div>
             {message && <div className="admin-message" role="status"><p>{message}</p>{reportDownloads.some((report) => report.message === message) && <div className="admin-report-links">{reportDownloads.filter((report) => report.message === message).map((report) => <a href={report.url} target="_blank" rel="noreferrer" download key={report.label}>{report.label}</a>)}</div>}</div>}
             {accessibilityReport?.message === message && <AccessibilityRepairResults report={accessibilityReport} onRestore={restoreAutoRepairOriginal} restoring={taggingPath === accessibilityReport.repair?.outputPath} />}
 
@@ -2948,6 +3262,36 @@ function AdminPage() {
               <div className="admin-document-list zoning-admin-list"><div className="admin-list-heading"><div><h3>Zoning page PDFs</h3><small>Auto-repair imports legacy county PDFs when needed, then runs the same Adobe workflow used for meeting records.</small></div><span>{zoningDocuments.length}</span></div>{zoningDocuments.length === 0 ? <div className="admin-empty">No zoning PDF slots are configured. Run the zoning document setup script.</div> : zoningDocuments.map((item) => <article key={item.document_key}><div><span className={item.is_published ? 'status published' : 'status draft'}>{item.is_published ? 'Published' : 'Hidden'}</span><p>{item.file_name ? 'County upload · Ready for auto-repair' : 'External PDF · Imports automatically'}</p><h4>{item.title}</h4><small>{item.file_name ? `${item.file_name} · ${formatFileSize(item.file_size)}` : item.external_url}</small></div><div className="admin-document-actions"><button type="button" onClick={() => editZoningDocument(item)}>Edit</button><button type="button" disabled={Boolean(taggingPath)} title={item.storage_path ? 'Run Adobe PDF accessibility auto-repair' : 'Import this official county PDF and run Adobe auto-repair'} onClick={() => autoRepairZoningDocument(item)}>{taggingPath === item.storage_path || taggingPath === `zoning-import:${item.document_key}` ? 'Repairing…' : 'Auto-repair'}</button></div></article>)}</div>
             </div>}
 
+            {adminView === 'roles' && <div className="admin-layout site-role-admin-layout">
+              {editingSiteRole ? <form className="document-upload-form site-role-editor" onSubmit={handleSiteRoleSubmit}>
+                <div><p className="eyebrow">Shared website contact</p><h3>Edit staff role</h3><small className="event-editor-note">Saving updates every current page that uses this role.</small></div>
+                <label>Department or office<input type="text" value={siteRoleForm.department} onChange={(event) => setSiteRoleForm({ ...siteRoleForm, department: event.target.value })} maxLength="140" required /></label>
+                <label>Role title<input type="text" value={siteRoleForm.role_title} onChange={(event) => setSiteRoleForm({ ...siteRoleForm, role_title: event.target.value })} maxLength="180" required /></label>
+                <label>Person’s name <span className="optional-label">Leave blank if vacant</span><input type="text" value={siteRoleForm.person_name} onChange={(event) => setSiteRoleForm({ ...siteRoleForm, person_name: event.target.value })} maxLength="140" /></label>
+                <label>Email <span className="optional-label">Optional</span><input type="email" value={siteRoleForm.email} onChange={(event) => setSiteRoleForm({ ...siteRoleForm, email: event.target.value })} maxLength="254" /></label>
+                <label>Additional email <span className="optional-label">Optional</span><input type="email" value={siteRoleForm.secondary_email} onChange={(event) => setSiteRoleForm({ ...siteRoleForm, secondary_email: event.target.value })} maxLength="254" /></label>
+                <label>Phone <span className="optional-label">Optional</span><input type="tel" value={siteRoleForm.phone} onChange={(event) => setSiteRoleForm({ ...siteRoleForm, phone: event.target.value })} maxLength="40" /></label>
+                <div className="notice-form-actions"><button type="submit" disabled={busy}>{busy ? 'Saving…' : 'Save everywhere'}</button><button type="button" className="button-secondary" onClick={resetSiteRoleEditor}>Cancel edit</button></div>
+              </form> : <div className="document-upload-form event-editor-empty"><span className="event-editor-icon"><Icon name="people" size={28} /></span><p className="eyebrow">Staff &amp; roles</p><h3>Select a role to edit</h3><p>Update a name, title, email address, or phone number once. Every current page connected to that role will use the saved information.</p></div>}
+              <div className="admin-document-list site-role-admin-list"><div className="admin-list-heading"><div><h3>Shared staff contacts</h3><small>Board members remain in the separate Board tab because each district has an image and mailing address.</small></div><span>{siteRoles.length}</span></div>{siteRoles.length === 0 ? <div className="admin-empty">Staff roles are not configured. Run the site_roles.sql setup script.</div> : siteRoles.map((role) => <article key={role.role_key}><span className="site-role-list-initials" aria-hidden="true">{roleInitials(role)}</span><div><span className="status published">{role.department}</span><p>{role.role_title}</p><h4>{role.person_name || 'Position currently vacant'}</h4><small>{[role.email, role.secondary_email, role.phone].filter(Boolean).join(' · ') || 'No public contact details'}</small></div><div className="admin-document-actions"><button type="button" onClick={() => editSiteRole(role)}>Edit</button></div></article>)}</div>
+            </div>}
+
+            {adminView === 'supervisors' && <div className="admin-layout supervisor-admin-layout">
+              {editingSupervisor ? <form className="document-upload-form supervisor-editor" onSubmit={handleSupervisorSubmit}>
+                <div><p className="eyebrow">District {editingSupervisor.district}</p><h3>Edit Board member</h3></div>
+                <div className="supervisor-admin-preview"><img src={editingSupervisor.imageDisplayUrl || editingSupervisor.image_url || SUPERVISOR_FALLBACK_IMAGE_URL} alt="Current Board member" /></div>
+                <label>Name<input type="text" value={supervisorForm.name} onChange={(event) => setSupervisorForm({ ...supervisorForm, name: event.target.value })} maxLength="140" required /></label>
+                <label>Address line 1<input type="text" value={supervisorForm.address_line_1} onChange={(event) => setSupervisorForm({ ...supervisorForm, address_line_1: event.target.value })} maxLength="180" required /></label>
+                <label>Address line 2<input type="text" value={supervisorForm.address_line_2} onChange={(event) => setSupervisorForm({ ...supervisorForm, address_line_2: event.target.value })} maxLength="180" required /></label>
+                <label>Phone <span className="optional-label">Optional</span><input type="tel" value={supervisorForm.phone} onChange={(event) => setSupervisorForm({ ...supervisorForm, phone: event.target.value })} maxLength="40" /></label>
+                <label className="file-field">Replace image<input key={editingSupervisor.id} type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" onChange={(event) => setSupervisorImage(event.target.files?.[0] || null)} /><span>Optional · JPG, PNG, or WebP · {SUPERVISOR_IMAGE_MAX_MB} MB maximum</span></label>
+                <label>External image link <span className="optional-label">Optional</span><input type="url" value={supervisorForm.image_url} onChange={(event) => setSupervisorForm({ ...supervisorForm, image_url: event.target.value })} maxLength="1000" placeholder="https://" /><span className="admin-field-help">Saving a changed link replaces any uploaded image. Uploading a file takes priority.</span></label>
+                <label>Image description<input type="text" value={supervisorForm.image_alt} onChange={(event) => setSupervisorForm({ ...supervisorForm, image_alt: event.target.value })} maxLength="240" placeholder={`${supervisorForm.name || 'Board member'}, District ${editingSupervisor.district} supervisor`} /></label>
+                <div className="notice-form-actions"><button type="submit" disabled={busy}>{busy ? 'Saving…' : 'Save Board member'}</button><button type="button" className="button-secondary" onClick={resetSupervisorEditor}>Cancel edit</button></div>
+              </form> : <div className="document-upload-form event-editor-empty"><span className="event-editor-icon"><Icon name="people" size={28} /></span><p className="eyebrow">Board of Supervisors</p><h3>Select a member to edit</h3><p>Choose Edit beside a district to update the representative’s name, mailing address, phone number, or public image.</p></div>}
+              <div className="admin-document-list supervisor-admin-list"><div className="admin-list-heading"><div><h3>Board members</h3><small>Public profiles are ordered by district.</small></div><span>{supervisors.length}</span></div>{supervisors.length === 0 ? <div className="admin-empty">Board member records are not configured. Run the board_supervisors.sql setup script.</div> : supervisors.map((item) => <article key={item.id}><img src={item.imageDisplayUrl || item.image_url || SUPERVISOR_FALLBACK_IMAGE_URL} alt="" /><div><span className="status published">District {item.district}</span><p>{item.address_line_1} · {item.address_line_2}</p><h4>{item.name}</h4><small>{item.phone || 'No public phone number'} · {item.image_path ? 'Uploaded image' : 'External image'}</small></div><div className="admin-document-actions"><button type="button" onClick={() => editSupervisor(item)}>Edit</button></div></article>)}</div>
+            </div>}
+
             {adminView === 'documents' && <div className="admin-layout">
               <form className="document-upload-form" onSubmit={handleUpload}>
                 <div><p className="eyebrow">New Document</p><h3>Upload a file</h3></div>
@@ -2972,7 +3316,11 @@ function AdminPage() {
   )
 }
 
-function CountyAdministrationPage({ page }) {
+function CountyAdministrationPage({ page, siteRoles }) {
+  const countyAdministrator = getSiteRole(siteRoles, 'county_administrator')
+  const administrativeAssistant = getSiteRole(siteRoles, 'administrative_assistant')
+  const administrationTeam = [countyAdministrator, administrativeAssistant]
+
   return (
     <main id="main-content" className="interior-page county-administration-page">
       <PageHero page={page} />
@@ -2982,7 +3330,7 @@ function CountyAdministrationPage({ page }) {
           <div className="county-office-copy">
             <p className="eyebrow">Office of the County Administrator</p>
             <h2 id="county-office-overview-title">Turning county policy into public service</h2>
-            <p>The County Administrator is appointed by the Lee County Board of Supervisors to serve as the County’s Chief Administrative Officer and as Clerk to the Board.</p>
+            <p>The {countyAdministrator.role_title} is appointed by the Lee County Board of Supervisors to serve as the County’s Chief Administrative Officer and as Clerk to the Board.</p>
             <p>The office carries out the day-to-day operations of Lee County government, supervises county staff, implements policies established by the Board, and works with local agencies and community partners to provide services to Lee County citizens.</p>
             <div className="county-office-callout"><Icon name="people" size={27} /><p><strong>Working with the Board of Supervisors</strong><span>The Administrator helps coordinate Board business, supports implementation of Board decisions, and connects county departments with the priorities established by elected leadership.</span></p></div>
           </div>
@@ -2992,7 +3340,7 @@ function CountyAdministrationPage({ page }) {
             <h2>County Administration</h2>
             <div className="county-office-contact-row"><span><Icon name="pin" size={21} /></span><address>Lee County Courthouse<br />Room 111<br />33640 Main Street<br />P.O. Box 367<br />Jonesville, VA 24263</address></div>
             <div className="county-office-contact-row"><span><Icon name="clock" size={21} /></span><p><strong>Office hours</strong><br />8:00 AM–4:30 PM<br />Monday–Friday</p></div>
-            <div className="county-office-contact-actions"><a href="tel:2763467714"><Icon name="phone" size={18} /><span>Call the office<small>(276) 346-7714</small></span></a><div><Icon name="form" size={18} /><span>Fax<small>(276) 346-7712</small></span></div></div>
+            <div className="county-office-contact-actions">{countyAdministrator.phone && <a href={phoneHref(countyAdministrator.phone)}><Icon name="phone" size={18} /><span>Call the office<small>{countyAdministrator.phone}</small></span></a>}<div><Icon name="form" size={18} /><span>Fax<small>(276) 346-7712</small></span></div></div>
           </aside>
         </div>
       </section>
@@ -3001,8 +3349,7 @@ function CountyAdministrationPage({ page }) {
         <div className="container">
           <div className="county-office-section-heading"><div><p className="eyebrow">Administration team</p><h2 id="county-office-leadership-title">Here to help Lee County</h2></div><p>Contact the County Administration team with questions about county operations, Board business, or the appropriate office for a county service.</p></div>
           <div className="county-office-staff-grid">
-            <article><span className="county-office-initials" aria-hidden="true">CC</span><div><p>County Administrator</p><h3>Clint Carter</h3><a href="mailto:ccarter@leecova.org">ccarter@leecova.org <Icon name="arrow" size={16} /></a></div></article>
-            <article><span className="county-office-initials" aria-hidden="true">AT</span><div><p>Administrative Assistant</p><h3>Angie Thomas</h3><a href="mailto:athomas@leecova.org">athomas@leecova.org <Icon name="arrow" size={16} /></a></div></article>
+            {administrationTeam.map((role) => <article key={role.role_key}><span className="county-office-initials" aria-hidden="true">{roleInitials(role)}</span><div><p>{role.role_title}</p><h3>{role.person_name || 'Position currently vacant'}</h3>{role.email && <a href={`mailto:${role.email}`}>{role.email} <Icon name="arrow" size={16} /></a>}</div></article>)}
           </div>
         </div>
       </section>
@@ -3024,7 +3371,12 @@ function CountyAdministrationPage({ page }) {
   )
 }
 
-function BuildingInspectionsPage({ page }) {
+function BuildingInspectionsPage({ page, siteRoles }) {
+  const buildingCodeOfficial = getSiteRole(siteRoles, 'building_code_official')
+  const buildingSecretary = getSiteRole(siteRoles, 'planning_zoning_secretary')
+  const buildingPhone = buildingCodeOfficial.phone || buildingSecretary.phone
+  const buildingTeam = [buildingCodeOfficial, buildingSecretary]
+
   return (
     <main id="main-content" className="interior-page building-inspections-page">
       <PageHero page={page} />
@@ -3047,7 +3399,7 @@ function BuildingInspectionsPage({ page }) {
             <p>Before construction, demolition, system installation, or a major renovation begins, review the requirements below or contact the office. Staff can help you determine which permits apply to your project.</p>
             <div className="building-overview-actions">
               <a className="building-primary-action" href={BUILDING_PERMIT_PORTAL_URL} target="_blank" rel="noreferrer">Open the permit portal <Icon name="external" size={18} /></a>
-              <a className="building-secondary-action" href="tel:2763467715">Call (276) 346-7715 <Icon name="phone" size={17} /></a>
+              {buildingPhone && <a className="building-secondary-action" href={phoneHref(buildingPhone)}>Call {buildingPhone} <Icon name="phone" size={17} /></a>}
             </div>
             <p className="building-action-note">Applications open in the county’s secure permitting portal in a new tab.</p>
           </div>
@@ -3056,12 +3408,11 @@ function BuildingInspectionsPage({ page }) {
             <p className="eyebrow light">Visit or contact the office</p>
             <h2>Building Safety / Inspection</h2>
             <div className="building-staff-list">
-              <article><span>JC</span><div><p>Building Code Official</p><h3>Joshua Cox</h3><a href="mailto:jcox@leecova.org">jcox@leecova.org</a></div></article>
-              <article><span>CW</span><div><p>Secretary</p><h3>Cathy Wilder</h3><a href="mailto:cpwilder@leecova.org">cpwilder@leecova.org</a></div></article>
+              {buildingTeam.map((role) => <article key={role.role_key}><span>{roleInitials(role)}</span><div><p>{role.role_title}</p><h3>{role.person_name || 'Position currently vacant'}</h3>{role.email && <a href={`mailto:${role.email}`}>{role.email}</a>}</div></article>)}
             </div>
             <div className="building-contact-row"><span><Icon name="pin" size={20} /></span><address>Lee County Courthouse<br />2nd Floor, Room 206<br />P.O. Box 367<br />Jonesville, VA 24263</address></div>
             <div className="building-contact-row"><span><Icon name="clock" size={20} /></span><p><strong>Office hours</strong><br />8:00 AM–4:30 PM<br />Monday–Friday</p></div>
-            <a className="building-contact-phone" href="tel:2763467715"><Icon name="phone" size={19} /><span>Call the department<strong>(276) 346-7715</strong></span></a>
+            {buildingPhone && <a className="building-contact-phone" href={phoneHref(buildingPhone)}><Icon name="phone" size={19} /><span>Call the department<strong>{buildingPhone}</strong></span></a>}
           </aside>
         </div>
       </section>
@@ -3070,7 +3421,7 @@ function BuildingInspectionsPage({ page }) {
         <div className="container">
           <div className="building-section-heading"><div><p className="eyebrow">Before work begins</p><h2 id="permit-requirements-title">When do you need a building permit?</h2></div><p>A permit is required for new construction, additions, and major renovations in Lee County, including the work listed below.</p></div>
           <ol className="building-requirements-list">{buildingPermitRequirements.map((requirement, index) => <li key={requirement}><span>{String(index + 1).padStart(2, '0')}</span><p>{requirement}</p></li>)}</ol>
-          <div className="building-permit-help"><span><Icon name="inspection" size={27} /></span><div><h3>Still unsure whether you need a permit?</h3><p>Contact the department before starting work. Staff can help identify the permits and inspections required for your project.</p></div><a href="tel:2763467715">Call the office <Icon name="arrow" size={17} /></a></div>
+          <div className="building-permit-help"><span><Icon name="inspection" size={27} /></span><div><h3>Still unsure whether you need a permit?</h3><p>Contact the department before starting work. Staff can help identify the permits and inspections required for your project.</p></div>{buildingPhone && <a href={phoneHref(buildingPhone)}>Call the office <Icon name="arrow" size={17} /></a>}</div>
         </div>
       </section>
 
@@ -3105,9 +3456,13 @@ function BuildingInspectionsPage({ page }) {
   )
 }
 
-function ZoningDepartmentPage({ page }) {
+function ZoningDepartmentPage({ page, siteRoles }) {
   const [zoningDocuments, setZoningDocuments] = useState(fallbackZoningDocuments.map((document) => ({ ...document, downloadUrl: document.external_url })))
   const [documentsLoading, setDocumentsLoading] = useState(Boolean(supabase))
+  const zoningAdministrator = getSiteRole(siteRoles, 'county_administrator')
+  const zoningSecretary = getSiteRole(siteRoles, 'planning_zoning_secretary')
+  const zoningPhone = zoningSecretary.phone || zoningAdministrator.phone
+  const zoningTeam = [zoningAdministrator, zoningSecretary]
 
   useEffect(() => {
     let active = true
@@ -3173,7 +3528,7 @@ function ZoningDepartmentPage({ page }) {
             </div>
             <div className="zoning-planning-notice">
               <span><Icon name="map" size={25} /></span>
-              <div><p className="eyebrow">Zoning map review</p><h3>Planning Commission review in progress</h3><p>The Planning Commission is reviewing the Zoning Map for potential revisions as land-use patterns change. The Commission will keep the public informed as the process develops and meets on the third Wednesday of each month. Contact Cathy Wilder with questions about the review.</p></div>
+              <div><p className="eyebrow">Zoning map review</p><h3>Planning Commission review in progress</h3><p>The Planning Commission is reviewing the Zoning Map for potential revisions as land-use patterns change. The Commission will keep the public informed as the process develops and meets on the third Wednesday of each month. Contact {zoningSecretary.person_name || `the ${zoningSecretary.role_title}`} with questions about the review.</p></div>
             </div>
           </div>
 
@@ -3181,12 +3536,11 @@ function ZoningDepartmentPage({ page }) {
             <p className="eyebrow light">Visit or contact the office</p>
             <h2>Zoning Department</h2>
             <div className="building-staff-list">
-              <article><span>CC</span><div><p>Administrator</p><h3>Clint Carter</h3><a href="mailto:bldginsp@leecova.org">bldginsp@leecova.org</a></div></article>
-              <article><span>CW</span><div><p>Secretary</p><h3>Cathy Wilder</h3><a href="mailto:cpwilder@leecova.org">cpwilder@leecova.org</a></div></article>
+              {zoningTeam.map((role) => <article key={role.role_key}><span>{roleInitials(role)}</span><div><p>{role.role_title}</p><h3>{role.person_name || 'Position currently vacant'}</h3>{role.email && <a href={`mailto:${role.email}`}>{role.email}</a>}</div></article>)}
             </div>
             <div className="building-contact-row"><span><Icon name="pin" size={20} /></span><address>Lee County Courthouse<br />Room 206<br />P.O. Box 912<br />Jonesville, VA 24263</address></div>
             <div className="building-contact-row"><span><Icon name="clock" size={20} /></span><p><strong>Office hours</strong><br />8:00 AM–12:00 PM<br />1:00 PM–4:30 PM<br />Monday–Friday</p></div>
-            <a className="building-contact-phone" href="tel:2763467715"><Icon name="phone" size={19} /><span>Call the department<strong>(276) 346-7715</strong></span></a>
+            {zoningPhone && <a className="building-contact-phone" href={phoneHref(zoningPhone)}><Icon name="phone" size={19} /><span>Call the department<strong>{zoningPhone}</strong></span></a>}
           </aside>
         </div>
       </section>
@@ -3209,7 +3563,7 @@ function ZoningDepartmentPage({ page }) {
         <div className="container">
           <div className="building-section-heading"><div><p className="eyebrow">Before work begins</p><h2 id="zoning-permits-title">When do you need a zoning permit?</h2></div><p>A zoning permit is required for new construction, additions, and major renovations in Lee County, including the work listed below.</p></div>
           <ol className="building-requirements-list">{zoningPermitRequirements.map((requirement, index) => <li key={requirement}><span>{String(index + 1).padStart(2, '0')}</span><p>{requirement}</p></li>)}</ol>
-          <div className="building-permit-help"><span><Icon name="zoning" size={27} /></span><div><h3>Still unsure whether you need a zoning permit?</h3><p>Contact the department before starting work. Staff can help identify the zoning approvals and other permits required for your project.</p></div><a href="tel:2763467715">Call the office <Icon name="phone" size={17} /></a></div>
+          <div className="building-permit-help"><span><Icon name="zoning" size={27} /></span><div><h3>Still unsure whether you need a zoning permit?</h3><p>Contact the department before starting work. Staff can help identify the zoning approvals and other permits required for your project.</p></div>{zoningPhone && <a href={phoneHref(zoningPhone)}>Call the office <Icon name="phone" size={17} /></a>}</div>
         </div>
       </section>
 
@@ -3248,11 +3602,313 @@ function ZoningDepartmentPage({ page }) {
   )
 }
 
-function InteriorPage({ page }) {
-  if (page?.kind === 'county-administration') return <CountyAdministrationPage page={page} />
-  if (page?.kind === 'building-inspections') return <BuildingInspectionsPage page={page} />
-  if (page?.kind === 'zoning-department') return <ZoningDepartmentPage page={page} />
-  if (page?.category === 'Public Notices') return <PublicNoticesPage page={page} />
+function LitterControlRecyclingPage({ page, siteRoles }) {
+  const residentActions = [
+    { icon: 'recycle', title: 'Do not litter', text: 'Keep a litter bag in your vehicle. Free litter bags are available by contacting the Litter Control Office.' },
+    { icon: 'property', title: 'Keep property clear', text: 'Remove litter and clutter such as old cars, appliances, garbage, and scrap metal. Many metal items may be accepted by local scrap yards.' },
+    { icon: 'people', title: 'Volunteer', text: 'Call the Litter Control Office to ask about cleanup projects and other ways to get involved.' },
+    { icon: 'road', title: 'Report problem areas', text: 'Report illegal dumping and heavily littered roads so the Litter Control Office can identify locations that need attention.' },
+  ]
+  const transferStationFees = [
+    { label: 'General waste', fee: '$37.50', unit: 'per ton' },
+    { label: 'Tires', fee: '$60.00', unit: 'per ton' },
+    { label: 'Metal', fee: 'Free', unit: 'no charge' },
+  ]
+  const litterCoordinator = getSiteRole(siteRoles, 'litter_control_coordinator')
+
+  return (
+    <main id="main-content" className="interior-page litter-control-page">
+      <PageHero page={page} />
+
+      <nav className="building-page-nav litter-page-nav" aria-label="Litter Control and Recycling page sections">
+        <div className="container">
+          <a href="#keep-lee-county-beautiful">How you can help</a>
+          <a href="#waste-disposal">Waste disposal</a>
+          <a href="#litter-programs">Litter programs</a>
+          <a href="#recycling-status">Recycling status</a>
+          {litterCoordinator.phone && <a className="building-page-nav-primary" href={phoneHref(litterCoordinator.phone)}>Call the office <Icon name="phone" size={16} /></a>}
+        </div>
+      </nav>
+
+      <section className="section litter-overview" aria-labelledby="litter-overview-title">
+        <div className="container litter-overview-grid">
+          <div className="litter-overview-copy">
+            <p className="eyebrow">Litter prevention and responsible disposal</p>
+            <h2 id="litter-overview-title">A cleaner county starts with all of us</h2>
+            <p>Lee County citizens have inherited a beautiful part of the world—glorious mountains, rolling hills, deep green valleys, and remarkable streams. Protecting that landscape is a responsibility we share.</p>
+            <p>The Litter Control and Recycling Office coordinates cleanup efforts, responds to reports of illegal dumping and heavily littered roads, and connects residents with practical ways to keep Lee County beautiful.</p>
+            <div className="litter-overview-callout"><span><Icon name="recycle" size={27} /></span><p><strong>Free litter bags are available</strong><span>Contact the Litter Control Office to request a litter bag for your vehicle.</span></p></div>
+          </div>
+
+          <aside className="litter-contact-card" aria-label="Litter Control and Recycling contact information">
+            <p className="eyebrow light">Visit or contact the office</p>
+            <h2>{litterCoordinator.person_name || litterCoordinator.role_title}</h2>
+            {litterCoordinator.person_name && <p className="litter-contact-role">{litterCoordinator.role_title}</p>}
+            <p className="litter-contact-location">Office located at the Lee County Transfer Station</p>
+            <div className="litter-contact-row"><span><Icon name="pin" size={20} /></span><address>P.O. Box 367<br />Jonesville, VA 24263</address></div>
+            <div className="litter-contact-row"><span><Icon name="clock" size={20} /></span><p><strong>Office hours</strong><br />8:00–10:00 AM<br />Monday–Friday</p></div>
+            {litterCoordinator.phone && <a className="litter-contact-action" href={phoneHref(litterCoordinator.phone)}><Icon name="phone" size={19} /><span>Call the office<strong>{litterCoordinator.phone}</strong></span></a>}
+            {litterCoordinator.email && <a className="litter-contact-action" href={`mailto:${litterCoordinator.email}`}><Icon name="form" size={19} /><span>Email Litter Control<strong>{litterCoordinator.email}</strong></span></a>}
+            {litterCoordinator.secondary_email && <a className="litter-contact-action" href={`mailto:${litterCoordinator.secondary_email}`}><Icon name="form" size={19} /><span>Additional email contact<strong>{litterCoordinator.secondary_email}</strong></span></a>}
+          </aside>
+        </div>
+      </section>
+
+      <section className="section litter-actions" id="keep-lee-county-beautiful" aria-labelledby="litter-actions-title">
+        <div className="container">
+          <div className="litter-section-heading"><div><p className="eyebrow">Everyday stewardship</p><h2 id="litter-actions-title">How you can keep Lee County beautiful</h2></div><p>Small, practical actions help protect roadsides, neighborhoods, waterways, and the mountain landscape we all share.</p></div>
+          <div className="litter-action-grid">{residentActions.map((action) => <article key={action.title}><span><Icon name={action.icon} size={26} /></span><h3>{action.title}</h3><p>{action.text}</p></article>)}</div>
+        </div>
+      </section>
+
+      <section className="section litter-disposal" id="waste-disposal" aria-labelledby="waste-disposal-title">
+        <div className="container">
+          <div className="litter-disposal-layout">
+            <div className="litter-disposal-intro"><p className="eyebrow light">Solid waste disposal</p><h2 id="waste-disposal-title">Bring non-household waste to the transfer station</h2><p>Building debris, tree trimmings, and other solid waste that is not household garbage should be taken to the Lee County Transfer Station in Jonesville.</p>{litterCoordinator.phone && <a href={phoneHref(litterCoordinator.phone)}><Icon name="phone" size={18} /> Call to confirm disposal details</a>}</div>
+            <div className="litter-fee-grid" aria-label="Transfer station prices">{transferStationFees.map((item) => <article key={item.label}><span>{item.label}</span><strong>{item.fee}</strong><small>{item.unit}</small></article>)}</div>
+          </div>
+          <div className="litter-convenience-callout"><span><Icon name="map" size={27} /></span><div><p className="eyebrow">Free for Lee County residents</p><h3>Use a county convenience center for household items</h3><p>Convenience centers are located throughout the county and accept household garbage, white goods such as metal appliances, mattresses, and couches.</p></div></div>
+        </div>
+      </section>
+
+      <section className="section litter-programs" id="litter-programs" aria-labelledby="litter-programs-title">
+        <div className="container">
+          <div className="litter-section-heading"><div><p className="eyebrow">County cleanup efforts</p><h2 id="litter-programs-title">Litter Control programs</h2></div><p>County programs coordinate recurring roadside cleanup and community service work across Lee County.</p></div>
+          <div className="litter-program-grid">
+            <article><span className="litter-program-icon"><Icon name="road" size={28} /></span><div><p className="eyebrow">Roadside cleanup</p><h3>Lee County Assign-A-Highway Program</h3><ul><li>Probationers are assigned a one-mile stretch of highway to clean once every two weeks.</li><li>As of May 1, 2009, Lee County had 120 participants.</li></ul></div></article>
+            <article><span className="litter-program-icon"><Icon name="people" size={28} /></span><div><p className="eyebrow">Court partnership</p><h3>Community Service Program</h3><p>The Litter Control Office receives community service workers through the court system to support cleanup efforts.</p></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section className="litter-recycling-status" id="recycling-status" aria-labelledby="recycling-status-title">
+        <div className="container litter-recycling-status-inner"><span><Icon name="recycle" size={34} /></span><div><p className="eyebrow light">Recycling update</p><h2 id="recycling-status-title">Recycling program suspended</h2><p>Due to poor market conditions for recycled products, the Lee County recycling program has been suspended indefinitely.</p></div></div>
+      </section>
+    </main>
+  )
+}
+
+function VictimWitnessProgramPage({ page, siteRoles }) {
+  const victimRights = [
+    'Protection from further harm or reprisal through appropriate bail and release conditions',
+    'Respect, dignity, and fairness throughout the criminal justice process',
+    'An opportunity to address the circuit court when sentence is imposed',
+    'Timely notice of judicial proceedings',
+    'Restitution when ordered by the court',
+    'Notice of an offender’s release from custody or escape',
+    'An opportunity to confer with the prosecution',
+  ]
+  const supportServices = [
+    { icon: 'shield', title: 'Protection and safety', text: 'Get information about protective orders, safety planning, and available protections in cases involving abuse, violence, force, threats, or stalking.' },
+    { icon: 'columns', title: 'Courtroom support', text: 'Ask about court accompaniment, preparation, a separate waiting area, interpreter services, and what to expect during a court appearance.' },
+    { icon: 'property', title: 'Property and restitution', text: 'Receive help seeking the return of eligible property held as evidence and documenting crime-related losses for possible restitution.' },
+    { icon: 'briefcase', title: 'Employer intercession', text: 'The program can help explain protections that may apply when a subpoena or criminal proceeding requires time away from work.' },
+    { icon: 'payment', title: 'Witness expenses', text: 'Victims and witnesses traveling from out of town may qualify for certain court-attendance expenses. Contact the program before traveling.' },
+    { icon: 'resources', title: 'Referrals and assistance', text: 'Connect with crisis services, emergency assistance, social services, victim compensation, and other local or statewide resources.' },
+  ]
+  const compensationHelp = [
+    'Medical and dental expenses',
+    'Trauma-related counseling',
+    'Partial loss of earnings',
+    'Funeral and burial expenses',
+    'Certain safety or relocation costs',
+    'Other eligible crime-related expenses',
+  ]
+  const victimWitnessDirector = getSiteRole(siteRoles, 'victim_witness_director')
+
+  return (
+    <main id="main-content" className="interior-page victim-witness-page">
+      <PageHero page={page} />
+
+      <section className="victim-safety-banner" aria-label="Immediate safety information">
+        <div className="container victim-safety-inner"><span><Icon name="shield" size={27} /></span><div><strong>Are you in immediate danger?</strong><p>Call 911 now. The Victim/Witness Assistance Program is not an emergency response service.</p></div><a href="tel:911">Call 911</a></div>
+      </section>
+
+      <nav className="building-page-nav victim-page-nav" aria-label="Victim/Witness Assistance page sections">
+        <div className="container">
+          <a href="#victim-rights">Your rights</a>
+          <a href="#victim-support">Support services</a>
+          <a href="#victim-notifications">Notifications</a>
+          <a href="#victim-compensation">Financial assistance</a>
+          {victimWitnessDirector.phone && <a className="building-page-nav-primary" href={phoneHref(victimWitnessDirector.phone)}>Call the program <Icon name="phone" size={16} /></a>}
+        </div>
+      </nav>
+
+      <section className="section victim-overview" aria-labelledby="victim-overview-title">
+        <div className="container victim-overview-grid">
+          <div className="victim-overview-copy">
+            <p className="eyebrow">Here to help</p>
+            <h2 id="victim-overview-title">Guidance through the criminal justice process</h2>
+            <p>The Lee County Victim/Witness Assistance Program helps victims and witnesses understand the court process, exercise available rights, prepare for proceedings, and connect with practical support.</p>
+            <p>Services may include case information, court accompaniment, safety planning, help with victim impact statements, employer intercession, restitution guidance, referrals, and assistance applying to the Virginia Victims Fund.</p>
+            <div className="victim-overview-callout"><Icon name="people" size={27} /><p><strong>You do not have to navigate this alone</strong><span>Contact the program when you have questions about your case, court attendance, notifications, or available support.</span></p></div>
+          </div>
+
+          <aside className="victim-contact-card" aria-label="Lee County Victim/Witness Assistance Program contact information">
+            <p className="eyebrow light">Local program contact</p>
+            <h2>{victimWitnessDirector.person_name || 'Position currently vacant'}</h2>
+            <p className="victim-contact-role">{victimWitnessDirector.role_title}</p>
+            <div className="victim-contact-row"><span><Icon name="pin" size={20} /></span><address>P.O. Box 177<br />Jonesville, VA 24263</address></div>
+            {victimWitnessDirector.phone && <a className="victim-contact-action" href={phoneHref(victimWitnessDirector.phone)}><Icon name="phone" size={19} /><span>Call the program<strong>{victimWitnessDirector.phone}</strong></span></a>}
+            {victimWitnessDirector.email && <a className="victim-contact-action" href={`mailto:${victimWitnessDirector.email}`}><Icon name="form" size={19} /><span>Email the director<strong>{victimWitnessDirector.email}</strong></span></a>}
+          </aside>
+        </div>
+      </section>
+
+      <section className="section victim-rights" id="victim-rights" aria-labelledby="victim-rights-title">
+        <div className="container">
+          <div className="victim-section-heading"><div><p className="eyebrow">Virginia’s Victim Bill of Rights</p><h2 id="victim-rights-title">Fairness, dignity, information, and a meaningful role</h2></div><p>Article I, Section 8-A of the Constitution of Virginia recognizes important rights for victims in criminal prosecutions.</p></div>
+          <div className="victim-rights-layout">
+            <ol className="victim-rights-list">{victimRights.map((right) => <li key={right}><span><Icon name="shield" size={18} /></span><p>{right}</p></li>)}</ol>
+            <aside className="victim-definition-card"><span><Icon name="people" size={29} /></span><p className="eyebrow">Who is a victim?</p><h3>Virginia law includes more than the person directly harmed</h3><p>A victim may be someone who experiences physical, psychological, or economic harm as the direct result of a felony or certain misdemeanors.</p><ul><li>Spouses and children of victims may be included.</li><li>Parents, guardians, and siblings of minor, incapacitated, or homicide victims may also qualify.</li><li>Foster parents or other caregivers may qualify in certain circumstances.</li></ul></aside>
+          </div>
+          <div className="victim-rights-resources"><p><strong>Some rights require you to request services or keep your contact information current.</strong><span>The local program can explain the steps that apply to your case.</span></p><a href="https://law.lis.virginia.gov/constitution/article1/section8-A/" target="_blank" rel="noreferrer">Read Article I, Section 8-A <Icon name="external" size={17} /></a><a href="https://www.dcjs.virginia.gov/sites/dcjs.virginia.gov/files/publications/victims/crime-victim-witness-rights-card-english.pdf" target="_blank" rel="noreferrer">Open the state rights card <Icon name="external" size={17} /></a></div>
+        </div>
+      </section>
+
+      <section className="section victim-support" id="victim-support" aria-labelledby="victim-support-title">
+        <div className="container">
+          <div className="victim-section-heading"><div><p className="eyebrow">Protection and court assistance</p><h2 id="victim-support-title">Support before, during, and after court</h2></div><p>Available services depend on the case and your circumstances. The program can help identify the right next step.</p></div>
+          <div className="victim-support-grid">{supportServices.map((service) => <article key={service.title}><span><Icon name={service.icon} size={26} /></span><h3>{service.title}</h3><p>{service.text}</p></article>)}</div>
+        </div>
+      </section>
+
+      <section className="section victim-notifications" id="victim-notifications" aria-labelledby="victim-notifications-title">
+        <div className="container">
+          <div className="victim-section-heading victim-section-heading-light"><div><p className="eyebrow light">Court and custody updates</p><h2 id="victim-notifications-title">Register to receive the notifications you need</h2></div><p>Different systems cover court dates, local or regional jails, and Virginia Department of Corrections custody.</p></div>
+          <div className="victim-notification-grid">
+            <article><span className="victim-notification-icon"><Icon name="calendar" size={27} /></span><p className="eyebrow light">Court dates</p><h3>Keep your information current</h3><p>Provide your current name, address, and phone number to the Commonwealth’s Attorney’s Office or Victim/Witness Program if you want advance notice of preliminary hearings, trials, and sentencing hearings.</p>{victimWitnessDirector.phone && <a href={phoneHref(victimWitnessDirector.phone)}>Call the local program</a>}</article>
+            <article><span className="victim-notification-icon"><Icon name="notice" size={27} /></span><p className="eyebrow light">Local and regional jails</p><h3>Virginia VINE</h3><p>VINE provides free, confidential custody-status information and notifications for people held in Virginia’s local and regional jails.</p><div><a href="https://www.vinelink.com/" target="_blank" rel="noreferrer">Open VINELink <Icon name="external" size={16} /></a><a href="tel:18004674943">1-800-467-4943</a></div></article>
+            <article><span className="victim-notification-icon"><Icon name="shield" size={27} /></span><p className="eyebrow light">State custody</p><h3>VADOC NAAVI</h3><p>NAAVI is a separate registration system for victims seeking status notifications and post-sentencing services for people in Virginia Department of Corrections custody.</p><div><a href="https://naavi.virginia.gov/" target="_blank" rel="noreferrer">Register with NAAVI <Icon name="external" size={16} /></a><a href="tel:18005604292">1-800-560-4292</a></div></article>
+          </div>
+          <p className="victim-notification-note"><Icon name="notice" size={20} /><span>VINE and NAAVI are separate systems. Registration in one does not register you for the other.</span></p>
+        </div>
+      </section>
+
+      <section className="section victim-input" aria-labelledby="victim-input-title">
+        <div className="container victim-input-layout">
+          <div className="victim-input-intro"><p className="eyebrow">Your voice in the process</p><h2 id="victim-input-title">Courtroom participation and victim impact</h2><p>Victims may have opportunities to be present, provide information, and explain how a crime has affected their lives.</p></div>
+          <div className="victim-input-cards">
+            <article><span><Icon name="columns" size={25} /></span><div><h3>Right to remain in the courtroom</h3><p>Victims generally have the right to remain in the courtroom during proceedings the defendant attends. In a case involving a victim under 18, the court may allow a chosen adult support person to remain if that person is not a material witness.</p></div></article>
+            <article><span><Icon name="form" size={25} /></span><div><h3>Victim Impact Statement</h3><p>In eligible cases, a written Victim Impact Statement gives the victim an opportunity to describe the physical, emotional, and financial effects of the crime for the court’s consideration at sentencing.</p></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section className="section victim-compensation" id="victim-compensation" aria-labelledby="victim-compensation-title">
+        <div className="container victim-compensation-layout">
+          <div className="victim-compensation-copy"><p className="eyebrow">Virginia Victims Fund</p><h2 id="victim-compensation-title">Help with eligible crime-related expenses</h2><p>The Virginia Victims Fund may reimburse certain unreimbursed expenses for eligible victims of violent crime and qualifying family members. Eligibility, deadlines, and documentation requirements depend on the crime and when it occurred.</p><p>The Lee County Victim/Witness Assistance Program can help you understand the application process. Final eligibility decisions are made by the Virginia Victims Fund on an individual basis.</p><div className="victim-compensation-actions">{victimWitnessDirector.phone && <a href={phoneHref(victimWitnessDirector.phone)}><Icon name="phone" size={18} /> Call the local program</a>}<a href="https://vvf.virginia.gov/" target="_blank" rel="noreferrer">Visit the Virginia Victims Fund <Icon name="external" size={17} /></a></div></div>
+          <aside className="victim-compensation-card"><p className="eyebrow">Expenses may include</p><ul>{compensationHelp.map((item) => <li key={item}><Icon name="shield" size={17} />{item}</li>)}</ul><div><span>Virginia Victims Fund</span><a href="tel:18005524007">1-800-552-4007</a><small>Apply promptly and respond to requests for documents so applicable deadlines can be met.</small></div></aside>
+        </div>
+      </section>
+
+      <section className="victim-page-note"><div className="container"><Icon name="form" size={22} /><p><strong>General information only.</strong> This page summarizes available services and is not legal advice. Rights and procedures can depend on the facts of a case and current Virginia law. Contact the Lee County Victim/Witness Assistance Program for case-specific guidance.</p></div></section>
+    </main>
+  )
+}
+
+function BoardOfSupervisorsPage({ page, siteRoles }) {
+  const fallbackSupervisors = fallbackBoardSupervisors.map((supervisor) => ({ ...supervisor, imageDisplayUrl: supervisor.image_url }))
+  const [supervisors, setSupervisors] = useState(fallbackSupervisors)
+  const countyAdministrator = getSiteRole(siteRoles, 'county_administrator')
+
+  useEffect(() => {
+    let active = true
+    if (!supabase) return undefined
+
+    async function loadSupervisors() {
+      const { data, error } = await supabase
+        .from('board_supervisors')
+        .select('id,district,name,address_line_1,address_line_2,phone,image_url,image_path,image_alt')
+        .order('district', { ascending: true })
+
+      if (!active || error || !data?.length) return
+      const withImages = await withSupervisorImageUrls(data)
+      if (active) setSupervisors(withImages)
+    }
+
+    loadSupervisors()
+    return () => { active = false }
+  }, [])
+
+  return (
+    <main id="main-content" className="interior-page board-supervisors-page">
+      <PageHero page={page} />
+
+      <section className="section board-supervisors-section" aria-labelledby="board-supervisors-title">
+        <div className="container">
+          <div className="board-supervisors-heading"><div><p className="eyebrow">Your district representatives</p><h2 id="board-supervisors-title">Serving every part of Lee County</h2></div><p>The Board of Supervisors is Lee County’s governing body. Each member represents one of the county’s five election districts.</p></div>
+          <div className="board-supervisor-grid">
+            {supervisors.map((supervisor) => <article key={supervisor.id || supervisor.district}>
+              <div className="board-supervisor-image"><img src={supervisor.imageDisplayUrl || supervisor.image_url || SUPERVISOR_FALLBACK_IMAGE_URL} alt={supervisor.image_alt || `${supervisor.name}, District ${supervisor.district} supervisor`} onError={(event) => { event.currentTarget.src = countyLogo }} /></div>
+              <div className="board-supervisor-card-body">
+                <p>District {supervisor.district}</p>
+                <h3>{supervisor.name}</h3>
+                <address>{supervisor.address_line_1}<br />{supervisor.address_line_2}</address>
+                {supervisor.phone && <a href={`tel:${supervisor.phone.replace(/\D/g, '')}`}><Icon name="phone" size={18} /><span><small>Phone</small><strong>{supervisor.phone}</strong></span></a>}
+              </div>
+            </article>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="board-supervisors-resources" aria-labelledby="board-resources-title">
+        <div className="container board-supervisors-resources-inner">
+          <div><p className="eyebrow light">Board information</p><h2 id="board-resources-title">Follow the work of the Board</h2><p>Review meeting records, find upcoming county dates, or contact County Administration for help reaching the appropriate office.</p></div>
+          <nav aria-label="Board of Supervisors resources">
+            <a href={sitePath('/meeting-minutes')}><span><Icon name="meeting" size={24} /></span><strong>Meetings & agendas</strong></a>
+            <a href={sitePath('/calendar')}><span><Icon name="calendar" size={24} /></span><strong>County calendar</strong></a>
+            <a href={sitePath('/county-administration')}><span><Icon name="building" size={24} /></span><strong>County Administration</strong></a>
+          </nav>
+        </div>
+      </section>
+
+      <section className="section board-governance-section" aria-labelledby="board-governance-title">
+        <div className="container board-governance-layout">
+          <div className="board-governance-copy">
+            <p className="eyebrow">About the Board</p>
+            <h2 id="board-governance-title">Governing Lee County</h2>
+            <p>The Board of Supervisors is the governing body of Lee County. Its five members represent the county’s five districts and are each elected to a four-year term.</p>
+            <p>The Board sets County ordinances, policies, and procedures. It also approves the County’s spending budget, sets tax rates, and appoints Lee County citizens to boards, authorities, commissions, and committees.</p>
+          </div>
+          <aside className="board-meeting-card" aria-labelledby="board-meeting-title">
+            <span className="board-meeting-icon" aria-hidden="true"><Icon name="calendar" size={27} /></span>
+            <div>
+              <p className="eyebrow">Meeting schedule</p>
+              <h3 id="board-meeting-title">Regular monthly meetings</h3>
+              <p>The Board of Supervisors meets on the third Tuesday of every month at 6:00 PM in the General District Courtroom on the third floor of the Lee County Courthouse.</p>
+              <p className="board-meeting-note"><Icon name="info" size={18} />Recessed and special called meetings are set as needed.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section className="board-foia-section" aria-labelledby="board-foia-title">
+        <div className="container board-foia-layout">
+          <div className="board-foia-copy">
+            <p className="eyebrow light">Public records</p>
+            <h2 id="board-foia-title">Freedom of Information Act inquiries</h2>
+            <p>{countyAdministrator.person_name ? `${countyAdministrator.role_title} ${countyAdministrator.person_name}` : `The ${countyAdministrator.role_title}`} is Lee County’s designated Freedom of Information Act (FOIA) officer. All requests for information under the Freedom of Information Act should be made in writing and directed to the contact listed here.</p>
+          </div>
+          <address className="board-foia-contact">
+            <div className="board-foia-name"><span><Icon name="form" size={23} /></span><p><strong>{countyAdministrator.person_name || 'Position currently vacant'}</strong><small>{countyAdministrator.role_title}</small></p></div>
+            <div className="board-foia-detail"><Icon name="pin" size={20} /><p><small>Postal mail</small><span>P.O. Box 367<br />Jonesville, VA 24263</span></p></div>
+            {countyAdministrator.email && <div className="board-foia-detail"><Icon name="mail" size={20} /><p><small>Email</small><a href={`mailto:${countyAdministrator.email}`}>{countyAdministrator.email}</a></p></div>}
+          </address>
+        </div>
+      </section>
+    </main>
+  )
+}
+
+function InteriorPage({ page, siteRoles }) {
+  if (page?.kind === 'county-administration') return <CountyAdministrationPage page={page} siteRoles={siteRoles} />
+  if (page?.kind === 'building-inspections') return <BuildingInspectionsPage page={page} siteRoles={siteRoles} />
+  if (page?.kind === 'zoning-department') return <ZoningDepartmentPage page={page} siteRoles={siteRoles} />
+  if (page?.kind === 'litter-control-recycling') return <LitterControlRecyclingPage page={page} siteRoles={siteRoles} />
+  if (page?.kind === 'victim-witness-program') return <VictimWitnessProgramPage page={page} siteRoles={siteRoles} />
+  if (page?.kind === 'board-of-supervisors') return <BoardOfSupervisorsPage page={page} siteRoles={siteRoles} />
+  if (page?.category === 'Public Notices') return <PublicNoticesPage page={page} siteRoles={siteRoles} />
   if (page?.kind === 'meetings') return <MeetingArchivePage page={page} />
   if (page?.kind === 'documents') return <PublicDocumentLibrary page={page} />
   if (page?.kind === 'calendar') return <CountyCalendarPage page={page} />
@@ -3291,15 +3947,16 @@ function InteriorPage({ page }) {
             <p>{page.overview}</p>
           </div>
           <div className="interior-card-grid">
-            {page.cards.map((card) => (
-              <a className="interior-card" href={sitePath(card.href || '#page-contact')} key={card.title}>
+            {page.cards.map((card) => {
+              const isExternal = card.href?.startsWith('http')
+              return <a className="interior-card" href={sitePath(card.href || '#page-contact')} target={isExternal ? '_blank' : undefined} rel={isExternal ? 'noreferrer' : undefined} key={card.title}>
                 <span className="service-icon"><Icon name={card.icon} size={27} /></span>
                 <span className="interior-card-number">{String(page.cards.indexOf(card) + 1).padStart(2, '0')}</span>
                 <h3>{card.title}</h3>
                 <p>{card.text}</p>
-                <span className="learn-more">View information <Icon name="arrow" size={17} /></span>
+                <span className="learn-more">{isExternal ? 'Visit official website' : 'View information'} <Icon name={isExternal ? 'external' : 'arrow'} size={17} /></span>
               </a>
-            ))}
+            })}
           </div>
         </div>
       </section>
@@ -3314,13 +3971,25 @@ function InteriorPage({ page }) {
   )
 }
 
-function CountyServicesDirectory() {
+function CountyServicesDirectory({ siteRoles }) {
   const [category, setCategory] = useState('all')
   const [search, setSearch] = useState('')
   const normalizedSearch = search.trim().toLowerCase()
   const compactSearch = normalizedSearch.replace(/[^a-z0-9]/g, '')
+  const serviceRoleKeys = {
+    'County Administration': 'county_administrator',
+    'Building & Inspections': 'building_code_official',
+    'Zoning Department': 'planning_zoning_secretary',
+    'Litter Control & Recycling': 'litter_control_coordinator',
+    'Victim/Witness Advocate': 'victim_witness_director',
+  }
+  const effectiveCountyServices = countyServiceDirectory.map((service) => {
+    const roleKey = serviceRoleKeys[service.title]
+    if (!roleKey) return service
+    return { ...service, phone: getSiteRole(siteRoles, roleKey).phone || service.phone }
+  })
   const categoryLabel = (value) => countyServiceCategories.find((item) => item.value === value)?.label || value
-  const filteredServices = countyServiceDirectory.filter((service) => {
+  const filteredServices = effectiveCountyServices.filter((service) => {
     if (category !== 'all' && service.category !== category) return false
     if (!normalizedSearch) return true
     const searchable = `${service.title} ${service.phone} ${categoryLabel(service.category)}`.toLowerCase()
@@ -3341,18 +4010,18 @@ function CountyServicesDirectory() {
   return (
     <section className="section services-section county-services-section" id="services" aria-labelledby="services-heading">
       <div className="container">
-        <div className="county-services-heading"><div><p className="eyebrow">County Services</p><h2 id="services-heading">Find the right office</h2></div><p>Search Lee County departments, public safety agencies, community services, revenue offices, and courts. Call directly or continue to an office website.</p></div>
+        <div className="county-services-heading"><div><p className="eyebrow">County Services</p><h2 id="services-heading">Find the right office</h2></div><p>Search Lee County departments, constitutional offices, public safety agencies, community services, and courts. Call directly or continue to an office website.</p></div>
 
         <div className="county-service-tools" aria-label="County service filters">
           <label className="county-service-search"><span>Search county services</span><div><Icon name="search" size={19} /><input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search by office, service, or phone" /></div></label>
           <div className="county-service-filter">
             <div className="county-service-filter-heading"><span>Filter by service type</span>{hasActiveFilters && <button type="button" onClick={clearServiceFilters}>Clear filters</button>}</div>
             <div className="county-service-filter-options" role="group" aria-label="Filter county services by type">
-              <button type="button" aria-pressed={category === 'all'} onClick={() => setCategory('all')}>All services <span>{countyServiceDirectory.length}</span></button>
-              {countyServiceCategories.map((item) => <button type="button" aria-pressed={category === item.value} onClick={() => setCategory(item.value)} key={item.value}>{item.label} <span>{countyServiceDirectory.filter((service) => service.category === item.value).length}</span></button>)}
+              <button type="button" aria-pressed={category === 'all'} onClick={() => setCategory('all')}>All services <span>{effectiveCountyServices.length}</span></button>
+              {countyServiceCategories.map((item) => <button type="button" aria-pressed={category === item.value} onClick={() => setCategory(item.value)} key={item.value}>{item.label} <span>{effectiveCountyServices.filter((service) => service.category === item.value).length}</span></button>)}
             </div>
           </div>
-          <p className="county-service-results" aria-live="polite">Showing <strong>{filteredServices.length}</strong> of {countyServiceDirectory.length} county services</p>
+          <p className="county-service-results" aria-live="polite">Showing <strong>{filteredServices.length}</strong> of {effectiveCountyServices.length} county services</p>
         </div>
 
         {filteredServices.length > 0 ? <div className="county-service-grid">{filteredServices.map((service) => {
@@ -3373,6 +4042,7 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [searchMessage, setSearchMessage] = useState('')
+  const siteRoles = useSiteRoles()
   const requestedPath = routePath(window.location.pathname)
   const currentPath = initialAuthRedirect.type === 'invite' ? '/admin' : requestedPath
   const currentPage = interiorPages[currentPath]
@@ -3456,7 +4126,7 @@ function App() {
           </div>
         </section>
 
-        <CountyServicesDirectory />
+        <CountyServicesDirectory siteRoles={siteRoles} />
 
         <section className="government-section" id="government" aria-labelledby="government-heading">
           <div className="government-intro"><div className="government-pattern" aria-hidden="true" /><div className="government-intro-content"><p className="eyebrow light">Lee County Government</p><h2 id="government-heading">Serving our communities. Building our future.</h2><p>Lee County government provides effective public services, supports our communities, and promotes responsible growth throughout the county.</p><ArrowLink href="#footer">Explore county government</ArrowLink></div></div>
@@ -3509,12 +4179,12 @@ function App() {
           <div className="welcome-mark" aria-hidden="true">L</div>
           <div className="container welcome-inner"><img src={countyLogo} alt="" /><p className="eyebrow light">Welcome to Lee County</p><h2 id="welcome-heading">Where Virginia Begins</h2><p>From our communities and businesses to our mountains, historic sites, and natural resources, Lee County is a special part of Southwest Virginia.</p><p className="welcome-signoff">Lee County, Virginia <span>•</span> Where Virginia Begins.</p></div>
         </section>
-      </main> : <InteriorPage page={currentPage} />}
+      </main> : <InteriorPage page={currentPage} siteRoles={siteRoles} />}
 
       <footer className="site-footer" id="footer">
         <div className="container footer-main">
           <div className="footer-brand"><a className="brand footer-logo" href={sitePath('/')}><img src={countyLogo} alt="Lee County, Virginia seal" /><span className="brand-copy"><strong>Lee County</strong><span>Virginia</span></span></a><p>County Administration<br />33640 Main Street<br />Jonesville, Virginia</p></div>
-          <div className="footer-column"><h3>Quick Links</h3><a href={sitePath('/')}>Home</a><a href={sitePath('/about')}>About Lee County</a><a href={sitePath('/departments')}>County Departments</a><a href={sitePath('/elected-officials')}>Board of Supervisors</a><a href={sitePath('/public-notices')}>Public Notices</a><a href={sitePath('/meeting-minutes')}>Meetings & Minutes</a><a href={sitePath('/bid-notices')}>Bid Notices</a></div>
+          <div className="footer-column"><h3>Quick Links</h3><a href={sitePath('/')}>Home</a><a href={sitePath('/about')}>About Lee County</a><a href={sitePath('/departments')}>County Departments</a><a href={sitePath('/board-of-supervisors')}>Board of Supervisors</a><a href={sitePath('/public-notices')}>Public Notices</a><a href={sitePath('/meeting-minutes')}>Meetings & Minutes</a><a href={sitePath('/bid-notices')}>Bid Notices</a></div>
           <div className="footer-column"><h3>Government</h3><a href={sitePath('/county-administration')}>County Administration</a><a href={sitePath('/elected-officials')}>Constitutional Offices</a><a href={sitePath('/courts')}>Courts</a><a href={sitePath('/#public-info')}>County Code</a><a href={sitePath('/county-budgets')}>Budgets & Audits</a><a href={sitePath('/#public-info')}>Disbursements</a></div>
           <div className="footer-column"><h3>Community</h3><a href={sitePath('/#community')}>Economic Development</a><a href={sitePath('/about')}>Tourism</a><a href={sitePath('/airport')}>Airport</a><a href={sitePath('/#resources')}>Community Resources</a><a href={sitePath('/#resources')}>County Links</a><a href={sitePath('/departments')}>Employment</a></div>
         </div>

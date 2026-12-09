@@ -68,6 +68,30 @@ Rerun it after deploying this version if the zoning table already exists; it rai
 
 If an older installation applied the storage migrations in a different order, run [`supabase/storage_public_read_policy.sql`](supabase/storage_public_read_policy.sql) once after all four content migrations. It restores public read access for published documents, current notices, meeting PDFs, and zoning PDFs while keeping drafts private.
 
+## Add editable Board of Supervisors profiles
+
+After the document schema is installed, run all of [`supabase/board_supervisors.sql`](supabase/board_supervisors.sql). This additive migration:
+
+- creates one stable profile for each of Lee County's five election districts;
+- seeds the names, mailing addresses, phone number, and county image supplied for the public page;
+- lets approved administrators edit every profile from the **Board** tab;
+- supports either an external image link or a JPG, PNG, or WebP upload up to 5 MB;
+- stores uploaded Board images in the existing private `county-documents` bucket and grants public access only while an image is attached to a Board profile.
+
+The script is safe to rerun and does not overwrite later staff edits.
+
+## Add shared staff and officeholder roles
+
+After the document schema is installed, run all of [`supabase/site_roles.sql`](supabase/site_roles.sql). This additive migration:
+
+- creates stable shared records for County Administration, Building Safety, Zoning, Litter Control, and Victim/Witness contacts;
+- seeds every named staff role currently shown on the public website;
+- lets approved administrators edit names, titles, departments, email addresses, and phone numbers from the **Staff & roles** tab;
+- updates every current page connected to a role from one saved record, including the homepage service directory and the Board's FOIA contact;
+- keeps historical public notices unchanged so their original issued contacts remain part of the record.
+
+The script is safe to rerun and does not overwrite later staff edits. Board district representatives remain in the separate **Board** tab because those records also contain district mailing addresses and public images.
+
 ## Local configuration
 
 Use the Lee County website's configured Supabase project URL and publishable key:
@@ -95,7 +119,7 @@ If invitations are sent with the Auth Admin API instead of the Supabase Dashboar
 
 An Auth invitation and administrator authorization are separate. Before the new user signs in, add the invited user's ID to `calendar_admins` through the existing administrator procedure. Do not weaken the table's Row Level Security policies or treat every authenticated account as an administrator.
 
-From the **Public notices** tab, staff can create a draft, preview it, publish it, edit its content, replace its PDF, or archive it. The **Meetings** tab manages Board of Supervisors agendas and minutes. The **Zoning PDFs** tab manages every PDF shown on the Zoning Department page. The **Document library** tab manages bids, budgets, forms, reports, and other standalone files.
+From the **Public notices** tab, staff can create a draft, preview it, publish it, edit its content, replace its PDF, or archive it. The **Meetings** tab manages Board of Supervisors agendas and minutes. The **Zoning PDFs** tab manages every PDF shown on the Zoning Department page. The **Staff & roles** tab manages shared staff names, titles, and contact information. The **Board** tab manages supervisor names, addresses, phone numbers, and images. The **Document library** tab manages bids, budgets, forms, reports, and other standalone files.
 
 Create and revoke administrators through the Lee County Supabase project's existing administrator procedure. Public sign-up should remain disabled.
 
