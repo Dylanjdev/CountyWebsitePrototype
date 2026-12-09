@@ -224,16 +224,24 @@ const countyServiceCategories = [
 ]
 
 const countyServiceDirectory = [
+  { icon: 'people', title: 'Animal Control', phone: '276-346-7710', category: 'county', href: 'https://www.leecova.com/animal-control' },
+  { icon: 'inspection', title: 'Building Safety / Inspection', phone: '276-346-7715', category: 'county', href: '/building-inspections' },
+  { icon: 'budget', title: 'Central Accounting', phone: '276-346-7714', category: 'county', href: 'https://www.leecova.com/central-accounting' },
+  { icon: 'briefcase', title: 'Central Purchasing', phone: '276-346-7714', category: 'county', href: 'https://www.leecova.com/central-purchasing' },
   { icon: 'building', title: 'County Administration', phone: '276-346-7714', category: 'county', href: '/county-administration' },
-  { icon: 'inspection', title: 'Building & Inspections', phone: '276-346-7715', category: 'county', href: '/building-inspections' },
+  { icon: 'shield', title: 'E-911', phone: '276-346-6653', category: 'safety', href: 'https://www.leecounty911.com/' },
+  { icon: 'briefcase', title: 'Economic Development Authority', phone: '276-346-7766', category: 'community', href: 'https://leecountyeda.com/' },
+  { icon: 'form', title: 'Electoral Board / Registrar', phone: '276-346-7780', category: 'county', href: 'https://www.leecova.com/electrical-board-registrar' },
+  { icon: 'recycle', title: 'Litter Control / Recycling', phone: '276-346-7710', category: 'county', href: '/litter-control-recycling' },
+  { icon: 'departments', title: 'Public Works', phone: '276-346-7788', category: 'county', href: 'https://www.leecova.com/public-works' },
+  { icon: 'map', title: 'Tourism', phone: '276-548-8871', category: 'community', href: 'https://www.ilovelee.org/' },
+  { icon: 'employment', title: 'Works Program', phone: '276-346-4364', category: 'county', href: 'https://www.leecova.com/works-program' },
   { icon: 'zoning', title: 'Zoning Department', phone: '276-346-7715', category: 'county', href: '/zoning-department' },
-  { icon: 'recycle', title: 'Litter Control & Recycling', phone: '276-346-7710', category: 'county', href: '/litter-control-recycling' },
   { icon: 'payment', title: 'Treasurer', phone: '276-346-7716', category: 'constitutional', href: 'https://www.leecountytreasurer.com/' },
   { icon: 'budget', title: 'Commissioner of Revenue', phone: '276-346-7722', category: 'constitutional', href: 'https://www.leecor.org/' },
   { icon: 'form', title: 'Circuit Court Clerk', phone: '276-346-7763', category: 'constitutional', href: 'https://www.leeccc.com/' },
   { icon: 'shield', title: 'Sheriff', phone: '276-346-7753', category: 'constitutional', href: 'https://www.leecountysheriff.net/' },
   { icon: 'scales', title: "Commonwealth's Attorney", phone: '276-346-1921', category: 'constitutional', href: 'https://www.leecwa.com/' },
-  { icon: 'shield', title: 'E-911', phone: '276-346-6653', category: 'safety', href: 'https://www.leecounty911.com/' },
   { icon: 'people', title: 'Lee County DSS', phone: '276-346-1010', category: 'community', href: 'https://www.leecountydss.com/' },
   { icon: 'columns', title: 'General District Court Clerk', phone: '276-346-7729', category: 'courts' },
   { icon: 'columns', title: 'Juvenile & Domestic Relations Court Clerk', phone: '276-346-7735', category: 'courts' },
@@ -3978,9 +3986,9 @@ function CountyServicesDirectory({ siteRoles }) {
   const compactSearch = normalizedSearch.replace(/[^a-z0-9]/g, '')
   const serviceRoleKeys = {
     'County Administration': 'county_administrator',
-    'Building & Inspections': 'building_code_official',
+    'Building Safety / Inspection': 'building_code_official',
     'Zoning Department': 'planning_zoning_secretary',
-    'Litter Control & Recycling': 'litter_control_coordinator',
+    'Litter Control / Recycling': 'litter_control_coordinator',
     'Victim/Witness Advocate': 'victim_witness_director',
   }
   const effectiveCountyServices = countyServiceDirectory.map((service) => {
