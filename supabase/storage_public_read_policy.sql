@@ -1,6 +1,6 @@
 -- Repair the shared private bucket's public read policy after applying the
--- county documents, public notices, meeting documents, and zoning documents
--- migrations.
+-- county documents, public notices, meeting documents, zoning documents, and
+-- Employee Form document migrations.
 
 begin;
 
@@ -31,6 +31,10 @@ using (
     )
     or exists (
       select 1 from public.zoning_documents
+      where storage_path = name and is_published = true
+    )
+    or exists (
+      select 1 from public.employee_form_documents
       where storage_path = name and is_published = true
     )
   )

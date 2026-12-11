@@ -503,6 +503,99 @@
 .zoning-admin-list .admin-list-heading > div { display: flex; flex-direction: column; gap: 4px; }
 .zoning-admin-list .admin-list-heading small { color: var(--muted); font-size: .61rem; font-weight: 400; }
 
+.animal-page-nav .container { gap: 26px; }
+.animal-officer-grid { margin-top: 34px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.animal-officer-grid article { min-height: 190px; padding: 25px; display: grid; grid-template-columns: auto minmax(0,1fr); align-items: start; gap: 17px; background: white; border: 1px solid var(--line); }
+.animal-officer-initials { width: 53px; height: 53px; display: grid; place-items: center; color: white; background: var(--forest-800); border-radius: 50%; font-family: 'Newsreader', Georgia, serif; font-size: 1.05rem; font-weight: 700; }
+.animal-officer-grid article p { margin: 2px 0 7px; color: var(--gold); font-size: .78rem; font-weight: 700; line-height: 1.45; text-transform: uppercase; }
+.animal-officer-grid h3 { margin: 0 0 13px; color: var(--forest-950); font-family: 'Newsreader', Georgia, serif; font-size: 1.38rem; font-weight: 600; line-height: 1.2; }
+.animal-officer-grid a { width: fit-content; margin-top: 5px; display: block; color: var(--forest-700); font-size: .9rem; font-weight: 700; line-height: 1.4; text-decoration: none; overflow-wrap: anywhere; }
+.animal-officer-grid a:hover { text-decoration: underline; }
+.animal-adoption-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(340px,.85fr); gap: 80px; align-items: center; }
+.animal-adoption-card { padding: 36px; color: var(--forest-950); background: var(--gold-light); }
+.animal-adoption-card > span { width: 61px; height: 61px; display: grid; place-items: center; color: #694d20; background: rgba(255,255,255,.55); border-radius: 50%; }
+.animal-adoption-card .eyebrow { margin: 27px 0 8px; color: #785827; }
+.animal-adoption-card h3 { margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 1.65rem; font-weight: 600; line-height: 1.15; }
+.animal-adoption-card > p:last-of-type { margin: 17px 0 0; color: #66573f; font-size: 1rem; line-height: 1.7; }
+.animal-adoption-card > a { width: fit-content; margin-top: 25px; padding-bottom: 4px; display: inline-flex; color: #5d431b; border-bottom: 1px solid currentColor; font-size: .95rem; font-weight: 700; text-decoration: none; }
+.animal-location { background: var(--cream); }
+.animal-location-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(330px,.8fr); gap: 80px; align-items: center; }
+.animal-location-layout h2 { margin: 0; color: var(--forest-950); font-family: 'Newsreader', Georgia, serif; font-size: clamp(2.5rem,4vw,3.65rem); font-weight: 500; line-height: 1.03; letter-spacing: -.035em; }
+.animal-location-layout > div > p:last-child { max-width: 650px; margin: 22px 0 0; color: var(--muted); font-size: 1rem; line-height: 1.8; }
+.animal-location-layout address { padding: 31px; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 19px; color: white; background: var(--forest-900); font-style: normal; }
+.animal-location-layout address > span { width: 58px; height: 58px; display: grid; place-items: center; color: var(--gold-light); border: 1px solid rgba(255,255,255,.25); border-radius: 50%; }
+.animal-location-layout address strong { font-family: 'Newsreader', Georgia, serif; font-size: 1.4rem; font-weight: 600; }
+.animal-location-layout address p { margin: 8px 0 0; color: #c7d5d0; font-size: 1rem; line-height: 1.65; }
+
+.accounting-page-nav .container { gap: 29px; }
+.accounting-responsibilities { background: white; }
+.accounting-responsibility-grid { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.accounting-responsibility-grid article { min-height: 310px; padding: 30px 26px; grid-column: span 2; background: var(--cream); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.accounting-responsibility-grid article:nth-child(n+4) { grid-column: span 3; }
+.accounting-responsibility-grid article > span { width: 54px; height: 54px; display: grid; place-items: center; color: var(--forest-700); background: white; border-radius: 50%; }
+.accounting-responsibility-grid h3 { margin: 31px 0 13px; color: var(--forest-950); font-family: 'Newsreader', Georgia, serif; font-size: 1.45rem; font-weight: 600; }
+.accounting-responsibility-grid p { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.68; }
+.accounting-forms { padding: 70px 0; color: white; background: var(--forest-900); }
+.accounting-forms-inner { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 27px; }
+.accounting-forms-inner > span { width: 72px; height: 72px; display: grid; place-items: center; color: var(--gold-light); border: 1px solid rgba(255,255,255,.3); border-radius: 50%; }
+.accounting-forms .eyebrow { color: var(--gold-light); }
+.accounting-forms h2 { margin: 0; color: white; font-family: 'Newsreader', Georgia, serif; font-size: clamp(2.3rem,4vw,3.4rem); font-weight: 500; letter-spacing: -.035em; }
+.accounting-forms div > p:last-child { max-width: 760px; margin: 12px 0 0; color: #c7d5d0; font-size: 1rem; line-height: 1.7; }
+.accounting-forms-inner > a { min-height: 52px; padding: 0 20px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; color: var(--forest-950); background: var(--gold-light); font-size: .9rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.accounting-forms-inner > a:hover { background: white; }
+
+.purchasing-page-nav .container { gap: 29px; }
+.purchasing-vendors { background: white; }
+.purchasing-form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.purchasing-form-grid article { min-height: 330px; padding: 32px; display: flex; flex-direction: column; align-items: flex-start; background: var(--cream); border: 1px solid var(--line); }
+.purchasing-form-grid article > span { width: 58px; height: 58px; margin-bottom: 29px; display: grid; place-items: center; color: var(--forest-700); background: white; border-radius: 50%; }
+.purchasing-form-grid h3 { margin: 0; color: var(--forest-950); font-family: 'Newsreader', Georgia, serif; font-size: 1.75rem; font-weight: 600; line-height: 1.2; }
+.purchasing-form-grid article > p:not(.eyebrow) { margin: 13px 0 27px; color: var(--muted); font-size: 1rem; line-height: 1.65; }
+.purchasing-form-grid button { min-height: 51px; margin-top: auto; padding: 0 20px; color: white; background: var(--forest-800); border: 0; font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
+.purchasing-form-grid button:hover { background: var(--forest-950); }
+.purchasing-form-grid button:disabled { opacity: .62; cursor: wait; }
+
+.employee-forms-nav .container { gap: 31px; }
+.employee-forms-instructions { padding: 37px 0; background: var(--gold-light); }
+.employee-forms-instructions .container { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 22px; }
+.employee-forms-instructions .container > span { width: 61px; height: 61px; display: grid; place-items: center; color: #694d20; background: rgba(255,255,255,.55); border-radius: 50%; }
+.employee-forms-instructions .eyebrow { margin-bottom: 5px; color: #765725; }
+.employee-forms-instructions h2 { margin: 0; color: var(--forest-950); font-family: 'Newsreader', Georgia, serif; font-size: 1.75rem; font-weight: 600; }
+.employee-forms-instructions div > p:last-child { margin: 7px 0 0; color: #65583f; font-size: 1rem; line-height: 1.65; }
+.employee-form-library { background: white; }
+.employee-form-library-heading { margin-bottom: 43px; display: flex; align-items: end; justify-content: space-between; gap: 60px; }
+.employee-form-library-heading h2 { margin: 0; color: var(--forest-950); font-family: 'Newsreader', Georgia, serif; font-size: clamp(2.5rem,4vw,3.65rem); font-weight: 500; line-height: 1.03; letter-spacing: -.035em; }
+.employee-form-library-heading > p { max-width: 440px; margin: 0 0 4px; color: var(--muted); font-size: 1rem; line-height: 1.7; }
+.employee-form-group-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.employee-form-group-grid > article { min-height: 455px; padding: 30px 26px; scroll-margin-top: 115px; background: var(--cream); border: 1px solid var(--line); }
+.employee-form-group-grid h3,
+.employee-resource-columns h3 { margin: 0; color: var(--forest-950); font-family: 'Newsreader', Georgia, serif; font-size: 1.55rem; font-weight: 600; line-height: 1.2; }
+.employee-form-group-description { min-height: 54px; margin: 12px 0 25px; color: var(--muted); font-size: 1rem; line-height: 1.6; }
+.employee-form-download-status { margin: -22px 0 25px; padding: 12px 15px; color: var(--forest-900); background: var(--forest-100); border-left: 3px solid var(--forest-700); font-size: .9rem; line-height: 1.5; }
+.employee-form-group-grid article > div,
+.employee-resource-columns article > div { border-top: 1px solid var(--line); }
+.employee-form-group-grid :is(a,button),
+.employee-resource-columns :is(a,button) { width: 100%; min-height: 78px; padding: 15px 2px; display: flex; align-items: center; justify-content: space-between; gap: 18px; color: var(--forest-900); background: transparent; border: 0; border-bottom: 1px solid var(--line); font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.employee-form-group-grid :is(a,button):hover,
+.employee-resource-columns :is(a,button):hover { color: var(--gold); }
+.employee-form-group-grid button:disabled,
+.employee-resource-columns button:disabled { opacity: .62; cursor: wait; }
+.employee-form-group-grid :is(a,button) > span,
+.employee-resource-columns :is(a,button) > span { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.employee-form-group-grid :is(a,button) small,
+.employee-resource-columns :is(a,button) small { color: var(--gold); font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.employee-form-group-grid :is(a,button) strong,
+.employee-resource-columns :is(a,button) strong { font-size: 1rem; line-height: 1.35; }
+.employee-form-group-grid :is(a,button) em,
+.employee-resource-columns :is(a,button) em { color: var(--muted); font-size: .9rem; font-style: normal; font-weight: 400; line-height: 1.45; }
+.employee-form-group-grid :is(a,button) > svg,
+.employee-resource-columns :is(a,button) > svg { flex: 0 0 auto; }
+.employee-benefit-resources { background: var(--cream); }
+.employee-resource-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.employee-resource-columns > article { min-height: 405px; padding: 31px 29px; scroll-margin-top: 115px; background: white; border: 1px solid var(--line); }
+.employee-resource-icon { width: 55px; height: 55px; margin-bottom: 27px; display: grid; place-items: center; color: var(--forest-700); background: var(--forest-100); border-radius: 50%; }
+.employee-resource-columns article > div { margin-top: 25px; }
+
 .litter-page-nav .container { gap: 26px; }
 .litter-overview { background: var(--cream); }
 .litter-overview-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(360px,430px); gap: 82px; align-items: start; }
@@ -1324,6 +1417,24 @@
   .zoning-manufactured-intro { position: static; max-width: 650px; }
   .zoning-application-grid { grid-template-columns: 1fr 1fr; }
   .zoning-fee-layout { grid-template-columns: 1fr; gap: 35px; }
+  .animal-page-nav .container { gap: 20px; }
+  .animal-adoption-layout,
+  .animal-location-layout { grid-template-columns: 1fr; gap: 45px; }
+  .animal-adoption .litter-disposal-intro,
+  .animal-location-layout > div { max-width: 680px; }
+  .accounting-page-nav .container { gap: 20px; }
+  .accounting-responsibility-grid { grid-template-columns: 1fr 1fr; }
+  .accounting-responsibility-grid article,
+  .accounting-responsibility-grid article:nth-child(n+4) { grid-column: auto; }
+  .accounting-responsibility-grid article:last-child { grid-column: 1 / -1; }
+  .accounting-forms-inner { grid-template-columns: auto minmax(0,1fr); }
+  .accounting-forms-inner > a { width: fit-content; grid-column: 2; }
+  .purchasing-page-nav .container { gap: 20px; }
+  .employee-forms-nav .container { gap: 20px; }
+  .employee-form-library-heading { align-items: flex-start; flex-direction: column; gap: 18px; }
+  .employee-form-library-heading > p { max-width: 650px; }
+  .employee-form-group-grid { grid-template-columns: 1fr; }
+  .employee-form-group-grid > article { min-height: 0; }
   .litter-page-nav .container { gap: 20px; }
   .litter-overview-grid { grid-template-columns: 1fr; gap: 42px; }
   .litter-contact-card { width: min(100%,620px); }
@@ -1475,6 +1586,20 @@
   #zoning-permits,
   #manufactured-homes,
   #applications-fees,
+  #animal-control-team,
+  #pound-guidelines,
+  #animal-adoption,
+  #animal-control-location,
+  #accounting-overview,
+  #accounting-responsibilities,
+  #accounting-forms,
+  #purchasing-overview,
+  #purchasing-vendors,
+  #enrollment-forms,
+  #tax-forms,
+  #payroll-forms,
+  #employee-links,
+  #vrs-resources,
   #keep-lee-county-beautiful,
   #waste-disposal,
   #litter-programs,
@@ -1505,6 +1630,31 @@
   .zoning-application-grid { grid-template-columns: 1fr; }
   .zoning-application-grid article { min-height: 0; padding: 24px 20px; }
   .zoning-fee-layout { margin-top: 55px; padding-top: 45px; }
+  .animal-page-nav .container { grid-template-columns: 1fr 1fr; }
+  .animal-page-nav .building-page-nav-primary { grid-column: 1 / -1; }
+  .animal-officer-grid { grid-template-columns: 1fr; }
+  .animal-officer-grid article { min-height: 0; padding: 23px 20px; }
+  .animal-adoption-card { padding: 29px 22px; }
+  .animal-location-layout address { padding: 26px 22px; }
+  .accounting-page-nav .container { grid-template-columns: 1fr 1fr; }
+  .accounting-page-nav .building-page-nav-primary { grid-column: 1 / -1; }
+  .accounting-responsibility-grid { grid-template-columns: 1fr; }
+  .accounting-responsibility-grid article,
+  .accounting-responsibility-grid article:last-child { min-height: 0; padding: 25px 22px 29px; grid-column: auto; }
+  .accounting-responsibility-grid h3 { margin-top: 24px; }
+  .accounting-forms { padding: 60px 0; }
+  .accounting-forms-inner { grid-template-columns: 1fr; }
+  .accounting-forms-inner > a { width: 100%; grid-column: auto; }
+  .purchasing-page-nav .container { grid-template-columns: 1fr 1fr; }
+  .purchasing-page-nav .building-page-nav-primary { grid-column: 1 / -1; }
+  .purchasing-form-grid { grid-template-columns: 1fr; }
+  .purchasing-form-grid article { min-height: 0; padding: 26px 22px; }
+  .employee-forms-nav .container { grid-template-columns: 1fr 1fr; }
+  .employee-forms-instructions .container { grid-template-columns: 1fr; }
+  .employee-form-group-grid > article { padding: 25px 21px; scroll-margin-top: 0; }
+  .employee-form-group-description { min-height: 0; }
+  .employee-resource-columns { grid-template-columns: 1fr; }
+  .employee-resource-columns > article { min-height: 0; padding: 26px 21px; scroll-margin-top: 0; }
   .litter-page-nav .container { grid-template-columns: 1fr 1fr; }
   .litter-page-nav .building-page-nav-primary { grid-column: 1 / -1; }
   .litter-contact-card { padding: 29px 22px; }

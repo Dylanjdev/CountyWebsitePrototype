@@ -64,7 +64,11 @@ values
   ('building_code_official', 'Building Safety / Inspection', 'Building Code Official', 'Joshua Cox', 'jcox@leecova.org', null, '(276) 346-7715', 30),
   ('planning_zoning_secretary', 'Building and Zoning', 'Secretary', 'Cathy Wilder', 'cpwilder@leecova.org', null, '(276) 346-7715', 40),
   ('litter_control_coordinator', 'Litter Control and Recycling', 'Litter Control Coordinator', null, 'leelc@leecova.org', 'lcac@leecova.org', '(276) 346-7710', 50),
-  ('victim_witness_director', 'Victim/Witness Assistance Program', 'Director, Victim/Witness Assistance Program', 'Billie Kay Coleman', 'bcoleman@leecova.org', null, '(276) 346-2689', 60)
+  ('victim_witness_director', 'Victim/Witness Assistance Program', 'Director, Victim/Witness Assistance Program', 'Billie Kay Coleman', 'bcoleman@leecova.org', null, '(276) 346-2689', 60),
+  ('animal_control_chief_deputy', 'Animal Control', 'Chief Deputy Animal Control Officer', 'Allen Fortner', 'lcac@leecova.org', null, '(276) 346-7710', 70),
+  ('animal_control_deputy', 'Animal Control', 'Deputy Animal Control Officer', 'Cecil Miles', null, null, '(276) 346-7710', 80),
+  ('central_accounting_clerk', 'Central Accounting', 'Accounting Clerk', 'Jeny Hughes', 'jhughes@leecova.org', null, '(276) 346-7714', 90),
+  ('central_purchasing_clerk', 'Central Purchasing', 'Purchasing Clerk', 'Jerrica Eldridge-Carter', 'jeldridge-carter@leecova.org', null, '(276) 346-7714', 100)
 on conflict (role_key) do nothing;
 
 commit;

@@ -66,7 +66,20 @@ After the document, public-notice, and meeting migrations are installed, run all
 The script can be rerun safely and does not overwrite changes already made by staff.
 Rerun it after deploying this version if the zoning table already exists; it raises both the existing zoning record constraint and the shared bucket ceiling to 50 MB. The Supabase project's global Storage limit must also be at least 50 MB.
 
-If an older installation applied the storage migrations in a different order, run [`supabase/storage_public_read_policy.sql`](supabase/storage_public_read_policy.sql) once after all four content migrations. It restores public read access for published documents, current notices, meeting PDFs, and zoning PDFs while keeping drafts private.
+If an older installation applied the storage migrations in a different order, run [`supabase/storage_public_read_policy.sql`](supabase/storage_public_read_policy.sql) once after all content migrations. It restores public read access for published documents, current notices, meeting PDFs, zoning PDFs, Employee Form PDFs, and Purchasing vendor PDFs while keeping drafts private.
+
+## Add editable department PDFs
+
+After the document, public-notice, meeting, and zoning migrations are installed, run all of [`supabase/employee_form_documents.sql`](supabase/employee_form_documents.sql). This additive migration:
+
+- creates eleven stable PDF slots for employee enrollment, tax, payroll, insurance-change, sick-leave, direct-deposit, VRS beneficiary, and Central Purchasing vendor forms;
+- preserves the supplied official county PDF links as the initial public versions;
+- lets approved administrators rename, describe, hide, relink, or upload a replacement for each PDF from the **Department PDFs** tab;
+- stores uploaded replacements in the existing private county-document bucket;
+- allows uploaded replacements to use the existing Adobe accessibility auto-repair workflow;
+- extends the private storage policy so only published Employee Form and Purchasing replacements can be opened by public visitors.
+
+The script is safe to rerun and does not overwrite changes already made by staff.
 
 ## Add editable Board of Supervisors profiles
 
@@ -84,7 +97,7 @@ The script is safe to rerun and does not overwrite later staff edits.
 
 After the document schema is installed, run all of [`supabase/site_roles.sql`](supabase/site_roles.sql). This additive migration:
 
-- creates stable shared records for County Administration, Building Safety, Zoning, Litter Control, and Victim/Witness contacts;
+- creates stable shared records for County Administration, Building Safety, Zoning, Litter Control, Victim/Witness, Animal Control, Central Accounting, and Central Purchasing contacts;
 - seeds every named staff role currently shown on the public website;
 - lets approved administrators edit names, titles, departments, email addresses, and phone numbers from the **Staff & roles** tab;
 - updates every current page connected to a role from one saved record, including the homepage service directory and the Board's FOIA contact;
@@ -119,7 +132,7 @@ If invitations are sent with the Auth Admin API instead of the Supabase Dashboar
 
 An Auth invitation and administrator authorization are separate. Before the new user signs in, add the invited user's ID to `calendar_admins` through the existing administrator procedure. Do not weaken the table's Row Level Security policies or treat every authenticated account as an administrator.
 
-From the **Public notices** tab, staff can create a draft, preview it, publish it, edit its content, replace its PDF, or archive it. The **Meetings** tab manages Board of Supervisors agendas and minutes. The **Zoning PDFs** tab manages every PDF shown on the Zoning Department page. The **Staff & roles** tab manages shared staff names, titles, and contact information. The **Board** tab manages supervisor names, addresses, phone numbers, and images. The **Document library** tab manages bids, budgets, forms, reports, and other standalone files.
+From the **Public notices** tab, staff can create a draft, preview it, publish it, edit its content, replace its PDF, or archive it. The **Meetings** tab manages Board of Supervisors agendas and minutes. The **Zoning PDFs** tab manages every PDF shown on the Zoning Department page. The **Department PDFs** tab manages PDFs shown on the Employee Forms and Central Purchasing pages. The **Staff & roles** tab manages shared staff names, titles, and contact information. The **Board** tab manages supervisor names, addresses, phone numbers, and images. The **Document library** tab manages bids, budgets, forms, reports, and other standalone files.
 
 Create and revoke administrators through the Lee County Supabase project's existing administrator procedure. Public sign-up should remain disabled.
 

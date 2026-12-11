@@ -11,6 +11,8 @@ const SITE_BASE_PATH = import.meta.env.BASE_URL.replace(/\/+$/, '')
 const INVITE_SETUP_STORAGE_KEY = 'lee-county-admin-invite-setup'
 const ZONING_PDF_MAX_MB = 50
 const ZONING_PDF_MAX_BYTES = ZONING_PDF_MAX_MB * 1024 * 1024
+const EMPLOYEE_FORM_PDF_MAX_MB = 25
+const EMPLOYEE_FORM_PDF_MAX_BYTES = EMPLOYEE_FORM_PDF_MAX_MB * 1024 * 1024
 const SUPERVISOR_IMAGE_MAX_MB = 5
 const SUPERVISOR_IMAGE_MAX_BYTES = SUPERVISOR_IMAGE_MAX_MB * 1024 * 1024
 const SUPERVISOR_FALLBACK_IMAGE_URL = 'https://static.wixstatic.com/media/0fdb7d_fb33f416b99b4b5badaca03dabd6aa7a~mv2.png/v1/fill/w_146,h_125,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Lee%20County%202048x1747.png'
@@ -200,10 +202,10 @@ const quickLinks = [
 ]
 
 const services = [
-  { icon: 'people', title: 'Animal Control', text: 'Animal control services, office information, adoption guidance, and reporting contacts.', href: 'https://www.leecova.com/animal-control' },
+  { icon: 'people', title: 'Animal Control', text: 'Animal control services, office information, adoption guidance, and reporting contacts.', href: '/animal-control' },
   { icon: 'inspection', title: 'Building Safety / Inspection', text: 'Permits, inspections, building requirements, and development information.', href: '/building-inspections' },
-  { icon: 'budget', title: 'Central Accounting', text: 'County accounting, accounts payable, budget, payroll, personnel, and benefits information.', href: 'https://www.leecova.com/central-accounting' },
-  { icon: 'briefcase', title: 'Central Purchasing', text: 'County purchasing, vendor registration, purchase orders, and procurement forms.', href: 'https://www.leecova.com/central-purchasing' },
+  { icon: 'budget', title: 'Central Accounting', text: 'County accounting, accounts payable, budget, payroll, personnel, and benefits information.', href: '/central-accounting' },
+  { icon: 'briefcase', title: 'Central Purchasing', text: 'County purchasing, vendor registration, purchase orders, and procurement forms.', href: '/central-purchasing' },
   { icon: 'building', title: 'County Administration', text: 'County government operations, administration, and public services.', href: '/county-administration' },
   { icon: 'shield', title: 'E-911', text: 'Emergency communications, public safety dispatch, resources, and contact information.', href: 'https://www.leecounty911.com/' },
   { icon: 'briefcase', title: 'Economic Development Authority', text: 'Business development, workforce, available sites, incentives, and investment resources.', href: 'https://leecountyeda.com/' },
@@ -224,10 +226,10 @@ const countyServiceCategories = [
 ]
 
 const countyServiceDirectory = [
-  { icon: 'people', title: 'Animal Control', phone: '276-346-7710', category: 'county', href: 'https://www.leecova.com/animal-control' },
+  { icon: 'people', title: 'Animal Control', phone: '276-346-7710', category: 'county', href: '/animal-control' },
   { icon: 'inspection', title: 'Building Safety / Inspection', phone: '276-346-7715', category: 'county', href: '/building-inspections' },
-  { icon: 'budget', title: 'Central Accounting', phone: '276-346-7714', category: 'county', href: 'https://www.leecova.com/central-accounting' },
-  { icon: 'briefcase', title: 'Central Purchasing', phone: '276-346-7714', category: 'county', href: 'https://www.leecova.com/central-purchasing' },
+  { icon: 'budget', title: 'Central Accounting', phone: '276-346-7714', category: 'county', href: '/central-accounting' },
+  { icon: 'briefcase', title: 'Central Purchasing', phone: '276-346-7714', category: 'county', href: '/central-purchasing' },
   { icon: 'building', title: 'County Administration', phone: '276-346-7714', category: 'county', href: '/county-administration' },
   { icon: 'shield', title: 'E-911', phone: '276-346-6653', category: 'safety', href: 'https://www.leecounty911.com/' },
   { icon: 'briefcase', title: 'Economic Development Authority', phone: '276-346-7766', category: 'community', href: 'https://leecountyeda.com/' },
@@ -288,6 +290,10 @@ const fallbackSiteRoles = [
   { role_key: 'planning_zoning_secretary', department: 'Building and Zoning', role_title: 'Secretary', person_name: 'Cathy Wilder', email: 'cpwilder@leecova.org', secondary_email: '', phone: '(276) 346-7715', display_order: 40 },
   { role_key: 'litter_control_coordinator', department: 'Litter Control and Recycling', role_title: 'Litter Control Coordinator', person_name: '', email: 'leelc@leecova.org', secondary_email: 'lcac@leecova.org', phone: '(276) 346-7710', display_order: 50 },
   { role_key: 'victim_witness_director', department: 'Victim/Witness Assistance Program', role_title: 'Director, Victim/Witness Assistance Program', person_name: 'Billie Kay Coleman', email: 'bcoleman@leecova.org', secondary_email: '', phone: '(276) 346-2689', display_order: 60 },
+  { role_key: 'animal_control_chief_deputy', department: 'Animal Control', role_title: 'Chief Deputy Animal Control Officer', person_name: 'Allen Fortner', email: 'lcac@leecova.org', secondary_email: '', phone: '(276) 346-7710', display_order: 70 },
+  { role_key: 'animal_control_deputy', department: 'Animal Control', role_title: 'Deputy Animal Control Officer', person_name: 'Cecil Miles', email: '', secondary_email: '', phone: '(276) 346-7710', display_order: 80 },
+  { role_key: 'central_accounting_clerk', department: 'Central Accounting', role_title: 'Accounting Clerk', person_name: 'Jeny Hughes', email: 'jhughes@leecova.org', secondary_email: '', phone: '(276) 346-7714', display_order: 90 },
+  { role_key: 'central_purchasing_clerk', department: 'Central Purchasing', role_title: 'Purchasing Clerk', person_name: 'Jerrica Eldridge-Carter', email: 'jeldridge-carter@leecova.org', secondary_email: '', phone: '(276) 346-7714', display_order: 100 },
 ]
 
 function mergeSiteRoles(records = []) {
@@ -389,6 +395,32 @@ const fallbackZoningDocuments = [
     is_published: true,
   },
 ]
+
+const employeeFormGroups = [
+  { id: 'enrollment-forms', key: 'enrollment', eyebrow: 'Enrollment', title: 'Enrollment forms', description: 'Insurance and emergency air-medical enrollment documents.' },
+  { id: 'tax-forms', key: 'tax', eyebrow: 'Taxes', title: 'Tax withholding forms', description: 'Federal and Virginia employee tax-withholding documents.' },
+  { id: 'payroll-forms', key: 'payroll', eyebrow: 'Payroll', title: 'Payroll forms', description: 'Direct deposit, sick leave sharing, and insurance-account changes.' },
+]
+
+const fallbackEmployeeFormDocuments = [
+  { document_key: 'insurance-enrollment', group_key: 'enrollment', title: 'Insurance Enrollment Form', description: '', external_url: 'https://www.leecova.com/_files/ugd/174d8e_5e4bd52d5ebc48eaab90da16d1ea27de.pdf', display_order: 10, is_published: true },
+  { document_key: 'airmed-application', group_key: 'enrollment', title: 'AirMed Application', description: '', external_url: 'https://www.leecova.com/_files/ugd/174d8e_859745a4b71c413db505aa40de65aef7.pdf', display_order: 20, is_published: true },
+  { document_key: 'federal-tax-withholding', group_key: 'tax', title: 'Federal Tax Withholding Form', description: '', external_url: 'https://www.leecova.com/_files/ugd/174d8e_8e2e0b0fa6e34825ab20a60b8526cfae.pdf', display_order: 30, is_published: true },
+  { document_key: 'virginia-tax-withholding', group_key: 'tax', title: 'Virginia Tax Withholding Form', description: '', external_url: 'https://www.leecova.com/_files/ugd/174d8e_ec3d83e768f64db78ae7be619fef7324.pdf', display_order: 40, is_published: true },
+  { document_key: 'direct-deposit-request', group_key: 'payroll', title: 'Direct Deposit Request Form', description: '', external_url: 'https://www.leecova.com/_files/ugd/174d8e_27a0190c19ad428a8448ef07fa8aba43.pdf', display_order: 50, is_published: true },
+  { document_key: 'sick-leave-sharing-application', group_key: 'payroll', title: 'Sick Leave Sharing Application', description: '', external_url: 'https://www.leecova.com/_files/ugd/174d8e_2f0b6ed05b3148b5a898b32e13360788.pdf', display_order: 60, is_published: true },
+  { document_key: 'sick-leave-sharing-donation', group_key: 'payroll', title: 'Sick Leave Sharing Donation', description: '', external_url: 'https://www.leecova.com/_files/ugd/174d8e_608c49415792440e888ed9dd953ea1df.pdf', display_order: 70, is_published: true },
+  { document_key: 'bcbs-name-address-change', group_key: 'payroll', title: 'BC/BS Name / Address Change', description: '', external_url: 'https://www.leecova.com/_files/ugd/174d8e_8bfbd2e3c86447529c8493141a90afff.pdf', display_order: 80, is_published: true },
+  { document_key: 'vrs-beneficiary-designation', group_key: 'vrs', title: 'Beneficiary Designation', description: '', external_url: 'https://www.leecova.com/_files/ugd/174d8e_c7f149945df94edd816bf431bb5dabb8.pdf', display_order: 90, is_published: true },
+  { document_key: 'purchasing-bidders-list', group_key: 'purchasing', title: 'Bidder’s List Form', description: 'Register to receive information about county purchasing opportunities.', external_url: 'https://www.leecova.com/_files/ugd/174d8e_1d3bf97954d04f6bb9594941587d4541.pdf', display_order: 100, is_published: true },
+  { document_key: 'purchasing-w9', group_key: 'purchasing', title: 'W-9', description: 'Provide taxpayer identification information to the Purchasing Department.', external_url: 'https://www.leecova.com/_files/ugd/174d8e_ef896f8b856249dc99f855d3a21262e9.pdf', display_order: 110, is_published: true },
+]
+
+function departmentDocumentGroupTitle(groupKey) {
+  if (groupKey === 'vrs') return 'VRS resources'
+  if (groupKey === 'purchasing') return 'Purchasing vendor forms'
+  return employeeFormGroups.find((group) => group.key === groupKey)?.title || 'Department forms'
+}
 
 const zoningPermitRequirements = [
   'Manufactured homes',
@@ -580,7 +612,7 @@ const resourceLinks = [
   { icon: 'resources', title: 'Resources', text: 'Helpful county and community resources.' },
   { icon: 'link', title: 'County Links', text: 'Local, regional, state, and community organizations.' },
   { icon: 'employment', title: 'Employment', text: 'Employment opportunities with Lee County.' },
-  { icon: 'form', title: 'Employee Forms', text: 'Forms and resources for county employees.' },
+  { icon: 'form', title: 'Employee Forms', text: 'Forms and resources for county employees.', href: '/employee-forms' },
   { icon: 'payment', title: 'Payments', text: 'Online payment resources for county services.' },
 ]
 
@@ -1015,6 +1047,13 @@ const emptyZoningDocumentForm = () => ({
   is_published: true,
 })
 
+const emptyEmployeeFormDocumentForm = () => ({
+  title: '',
+  description: '',
+  external_url: '',
+  is_published: true,
+})
+
 const emptySupervisorForm = () => ({
   name: '',
   address_line_1: '',
@@ -1082,6 +1121,34 @@ const interiorPages = {
     heading: 'County services, organized around you',
     overview: 'Use this directory to locate county departments and the information you need. Each department connects residents, property owners, businesses, and visitors with essential public services.',
     cards: services,
+  },
+  '/animal-control': {
+    kind: 'animal-control',
+    navTitle: 'Animal Control',
+    eyebrow: 'Lee County Government',
+    title: 'Animal Control',
+    intro: 'Meet the Animal Control team, find office and pound information, and learn about surrender, reclaim, adoption, and animal-call procedures.',
+  },
+  '/central-accounting': {
+    kind: 'central-accounting',
+    navTitle: 'Central Accounting',
+    eyebrow: 'Lee County Government',
+    title: 'Central Accounting',
+    intro: 'Find accounting office contacts, hours, responsibilities, payroll and personnel information, and employee forms.',
+  },
+  '/central-purchasing': {
+    kind: 'central-purchasing',
+    navTitle: 'Central Purchasing',
+    eyebrow: 'Lee County Government',
+    title: 'Central Purchasing',
+    intro: 'Find Purchasing Department contacts, office hours, vendor registration information, and required vendor forms.',
+  },
+  '/employee-forms': {
+    kind: 'employee-forms',
+    navTitle: 'Employee Forms',
+    eyebrow: 'Lee County Employees',
+    title: 'Employee Forms',
+    intro: 'Access enrollment, tax, payroll, insurance, and Virginia Retirement System forms and resources.',
   },
   '/county-administration': {
     kind: 'county-administration',
@@ -2151,6 +2218,7 @@ function AdminPage() {
   const [adminView, setAdminView] = useState('events')
   const [documents, setDocuments] = useState([])
   const [zoningDocuments, setZoningDocuments] = useState([])
+  const [employeeFormDocuments, setEmployeeFormDocuments] = useState([])
   const [supervisors, setSupervisors] = useState([])
   const [siteRoles, setSiteRoles] = useState([])
   const [notices, setNotices] = useState([])
@@ -2176,6 +2244,9 @@ function AdminPage() {
   const [zoningForm, setZoningForm] = useState(emptyZoningDocumentForm)
   const [zoningFile, setZoningFile] = useState(null)
   const [editingZoningDocument, setEditingZoningDocument] = useState(null)
+  const [employeeFormDocumentForm, setEmployeeFormDocumentForm] = useState(emptyEmployeeFormDocumentForm)
+  const [employeeFormDocumentFile, setEmployeeFormDocumentFile] = useState(null)
+  const [editingEmployeeFormDocument, setEditingEmployeeFormDocument] = useState(null)
   const [supervisorForm, setSupervisorForm] = useState(emptySupervisorForm)
   const [supervisorImage, setSupervisorImage] = useState(null)
   const [editingSupervisor, setEditingSupervisor] = useState(null)
@@ -2241,17 +2312,20 @@ function AdminPage() {
         Promise.all([
           supabase.from('county_documents').select('*').order('document_date', { ascending: false }).order('created_at', { ascending: false }),
           supabase.from('zoning_documents').select('*').order('display_order', { ascending: true }),
+          supabase.from('employee_form_documents').select('*').order('display_order', { ascending: true }),
           supabase.from('board_supervisors').select('*').order('district', { ascending: true }),
           supabase.from('site_roles').select('*').order('display_order', { ascending: true }),
           supabase.from('public_notices').select('*').order('updated_at', { ascending: false }),
           supabase.from('meeting_documents').select('*').order('meeting_date', { ascending: false }).order('document_type', { ascending: true }),
           supabase.from('events').select('*,event_submission_contacts(contact_name,contact_email,created_at)').order('created_at', { ascending: false }),
-        ]).then(async ([documentResult, zoningResult, supervisorResult, siteRoleResult, noticeResult, meetingResult, eventResult]) => {
+        ]).then(async ([documentResult, zoningResult, employeeFormResult, supervisorResult, siteRoleResult, noticeResult, meetingResult, eventResult]) => {
           if (!active) return
           if (documentResult.error) setMessage(`Could not load documents: ${documentResult.error.message}`)
           else setDocuments(documentResult.data || [])
           if (zoningResult.error) setMessage('Zoning PDFs are not configured yet. Run the zoning_documents.sql setup script in Supabase.')
           else setZoningDocuments(zoningResult.data || [])
+          if (employeeFormResult.error) setMessage('Department PDFs are not configured yet. Run the employee_form_documents.sql setup script in Supabase.')
+          else setEmployeeFormDocuments(employeeFormResult.data || [])
           if (supervisorResult.error) setMessage('Board members are not configured yet. Run the board_supervisors.sql setup script in Supabase.')
           else setSupervisors(await withSupervisorImageUrls(supervisorResult.data || []))
           if (siteRoleResult.error) setMessage('Staff roles are not configured yet. Run the site_roles.sql setup script in Supabase.')
@@ -2278,6 +2352,12 @@ function AdminPage() {
     const { data, error } = await supabase.from('zoning_documents').select('*').order('display_order', { ascending: true })
     if (error) setMessage(`Could not load zoning PDFs: ${error.message}`)
     else setZoningDocuments(data || [])
+  }
+
+  async function loadAdminEmployeeFormDocuments() {
+    const { data, error } = await supabase.from('employee_form_documents').select('*').order('display_order', { ascending: true })
+    if (error) setMessage(`Could not load department PDFs: ${error.message}`)
+    else setEmployeeFormDocuments(data || [])
   }
 
   async function loadAdminSupervisors() {
@@ -2909,7 +2989,7 @@ function AdminPage() {
         backupPath: repair.originalPath,
         outputPath: repair.outputPath,
       })
-      await Promise.all([loadAdminNotices(), loadAdminMeetingDocuments(), loadAdminDocuments(), loadAdminZoningDocuments()])
+      await Promise.all([loadAdminNotices(), loadAdminMeetingDocuments(), loadAdminDocuments(), loadAdminZoningDocuments(), loadAdminEmployeeFormDocuments()])
       setReportDownloads([])
       setAccessibilityReport(null)
       setMessage(`The original PDF for “${accessibilityReport.title}” has been restored.`)
@@ -3001,6 +3081,88 @@ function AdminPage() {
     setMessage('Zoning PDF updated successfully.')
     resetZoningDocumentEditor()
     await loadAdminZoningDocuments()
+    setBusy(false)
+  }
+
+  function resetEmployeeFormDocumentEditor() {
+    setEditingEmployeeFormDocument(null)
+    setEmployeeFormDocumentForm(emptyEmployeeFormDocumentForm())
+    setEmployeeFormDocumentFile(null)
+  }
+
+  function editEmployeeFormDocument(item) {
+    setEditingEmployeeFormDocument(item)
+    setEmployeeFormDocumentFile(null)
+    setEmployeeFormDocumentForm({
+      title: item.title || '',
+      description: item.description || '',
+      external_url: item.external_url || '',
+      is_published: Boolean(item.is_published),
+    })
+    setTimeout(() => document.querySelector('.employee-form-document-editor')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 0)
+  }
+
+  async function handleEmployeeFormDocumentSubmit(event) {
+    event.preventDefault()
+    if (!editingEmployeeFormDocument) return
+    if (employeeFormDocumentFile && (employeeFormDocumentFile.size > EMPLOYEE_FORM_PDF_MAX_BYTES || getDocumentMimeType(employeeFormDocumentFile) !== 'application/pdf')) {
+      setMessage(`Department forms must be PDF files no larger than ${EMPLOYEE_FORM_PDF_MAX_MB} MB.`)
+      return
+    }
+    if (!employeeFormDocumentFile && !editingEmployeeFormDocument.storage_path && !employeeFormDocumentForm.external_url.trim()) {
+      setMessage('Provide an external PDF link or upload a replacement PDF.')
+      return
+    }
+
+    setBusy(true)
+    setMessage('')
+    let newStoragePath = ''
+    let fileFields = {
+      storage_path: editingEmployeeFormDocument.storage_path,
+      file_name: editingEmployeeFormDocument.file_name,
+      mime_type: editingEmployeeFormDocument.mime_type,
+      file_size: editingEmployeeFormDocument.file_size,
+    }
+
+    if (employeeFormDocumentFile) {
+      const safeName = employeeFormDocumentFile.name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/^-+|-+$/g, '')
+      newStoragePath = `department-forms/${editingEmployeeFormDocument.group_key}/${editingEmployeeFormDocument.document_key}/${crypto.randomUUID()}-${safeName}`
+      const { error: uploadError } = await supabase.storage.from(DOCUMENT_BUCKET).upload(newStoragePath, employeeFormDocumentFile, { contentType: 'application/pdf', upsert: false })
+      if (uploadError) {
+        setMessage(`PDF upload failed: ${uploadError.message}`)
+        setBusy(false)
+        return
+      }
+      fileFields = {
+        storage_path: newStoragePath,
+        file_name: employeeFormDocumentFile.name,
+        mime_type: 'application/pdf',
+        file_size: employeeFormDocumentFile.size,
+      }
+    }
+
+    const { error } = await supabase.from('employee_form_documents').update({
+      title: employeeFormDocumentForm.title.trim(),
+      description: employeeFormDocumentForm.description.trim() || null,
+      external_url: employeeFormDocumentForm.external_url.trim() || null,
+      is_published: employeeFormDocumentForm.is_published,
+      updated_by: session.user.id,
+      ...fileFields,
+    }).eq('document_key', editingEmployeeFormDocument.document_key)
+
+    if (error) {
+      if (newStoragePath) await supabase.storage.from(DOCUMENT_BUCKET).remove([newStoragePath])
+      setMessage(`Could not update the Employee Form PDF: ${error.message}`)
+      setBusy(false)
+      return
+    }
+
+    if (newStoragePath && editingEmployeeFormDocument.storage_path) {
+      await supabase.storage.from(DOCUMENT_BUCKET).remove(documentStorageFiles(editingEmployeeFormDocument.storage_path))
+    }
+    setMessage('Employee Form PDF updated successfully.')
+    resetEmployeeFormDocumentEditor()
+    await loadAdminEmployeeFormDocuments()
     setBusy(false)
   }
 
@@ -3201,7 +3363,7 @@ function AdminPage() {
           {access === 'denied' && <div className="admin-auth-card"><h2>Administrator access required</h2><p>This account is signed in but is not listed as an approved Lee County administrator.</p><button type="button" onClick={() => supabase.auth.signOut()}>Sign out</button></div>}
           {access === 'admin' && <div className="admin-dashboard">
             <div className="admin-toolbar"><div><p className="eyebrow">County Content</p><h2>Manage public content</h2><p>Signed in as {session.user.email}</p></div><button type="button" className="button-quiet" onClick={() => supabase.auth.signOut()}>Sign out</button></div>
-            <div className="admin-tabs" role="tablist" aria-label="Content type"><button type="button" role="tab" aria-selected={adminView === 'events'} onClick={() => setAdminView('events')}>Events <span title="Pending approval">{pendingEventCount}</span></button><button type="button" role="tab" aria-selected={adminView === 'notices'} onClick={() => setAdminView('notices')}>Public notices <span>{notices.length}</span></button><button type="button" role="tab" aria-selected={adminView === 'meetings'} onClick={() => setAdminView('meetings')}>Meetings <span>{meetingDocuments.length}</span></button><button type="button" role="tab" aria-selected={adminView === 'zoning'} onClick={() => setAdminView('zoning')}>Zoning PDFs <span>{zoningDocuments.length}</span></button><button type="button" role="tab" aria-selected={adminView === 'roles'} onClick={() => setAdminView('roles')}>Staff &amp; roles <span>{siteRoles.length}</span></button><button type="button" role="tab" aria-selected={adminView === 'supervisors'} onClick={() => setAdminView('supervisors')}>Board <span>{supervisors.length}</span></button><button type="button" role="tab" aria-selected={adminView === 'documents'} onClick={() => setAdminView('documents')}>Document library <span>{documents.length}</span></button></div>
+            <div className="admin-tabs" role="tablist" aria-label="Content type"><button type="button" role="tab" aria-selected={adminView === 'events'} onClick={() => setAdminView('events')}>Events <span title="Pending approval">{pendingEventCount}</span></button><button type="button" role="tab" aria-selected={adminView === 'notices'} onClick={() => setAdminView('notices')}>Public notices <span>{notices.length}</span></button><button type="button" role="tab" aria-selected={adminView === 'meetings'} onClick={() => setAdminView('meetings')}>Meetings <span>{meetingDocuments.length}</span></button><button type="button" role="tab" aria-selected={adminView === 'zoning'} onClick={() => setAdminView('zoning')}>Zoning PDFs <span>{zoningDocuments.length}</span></button><button type="button" role="tab" aria-selected={adminView === 'employee-forms'} onClick={() => setAdminView('employee-forms')}>Department PDFs <span>{employeeFormDocuments.length}</span></button><button type="button" role="tab" aria-selected={adminView === 'roles'} onClick={() => setAdminView('roles')}>Staff &amp; roles <span>{siteRoles.length}</span></button><button type="button" role="tab" aria-selected={adminView === 'supervisors'} onClick={() => setAdminView('supervisors')}>Board <span>{supervisors.length}</span></button><button type="button" role="tab" aria-selected={adminView === 'documents'} onClick={() => setAdminView('documents')}>Document library <span>{documents.length}</span></button></div>
             {message && <div className="admin-message" role="status"><p>{message}</p>{reportDownloads.some((report) => report.message === message) && <div className="admin-report-links">{reportDownloads.filter((report) => report.message === message).map((report) => <a href={report.url} target="_blank" rel="noreferrer" download key={report.label}>{report.label}</a>)}</div>}</div>}
             {accessibilityReport?.message === message && <AccessibilityRepairResults report={accessibilityReport} onRestore={restoreAutoRepairOriginal} restoring={taggingPath === accessibilityReport.repair?.outputPath} />}
 
@@ -3268,6 +3430,19 @@ function AdminPage() {
                 <div className="notice-form-actions"><button type="submit" disabled={busy}>{busy ? 'Saving…' : 'Save changes'}</button><button type="button" className="button-secondary" onClick={resetZoningDocumentEditor}>Cancel edit</button></div>
               </form> : <div className="document-upload-form event-editor-empty"><span className="event-editor-icon"><Icon name="zoning" size={28} /></span><p className="eyebrow">Zoning Documents</p><h3>Select a PDF to edit</h3><p>Choose Edit beside a zoning document to change its public title or description, update its link, replace the PDF, or remove it from the public page.</p></div>}
               <div className="admin-document-list zoning-admin-list"><div className="admin-list-heading"><div><h3>Zoning page PDFs</h3><small>Auto-repair imports legacy county PDFs when needed, then runs the same Adobe workflow used for meeting records.</small></div><span>{zoningDocuments.length}</span></div>{zoningDocuments.length === 0 ? <div className="admin-empty">No zoning PDF slots are configured. Run the zoning document setup script.</div> : zoningDocuments.map((item) => <article key={item.document_key}><div><span className={item.is_published ? 'status published' : 'status draft'}>{item.is_published ? 'Published' : 'Hidden'}</span><p>{item.file_name ? 'County upload · Ready for auto-repair' : 'External PDF · Imports automatically'}</p><h4>{item.title}</h4><small>{item.file_name ? `${item.file_name} · ${formatFileSize(item.file_size)}` : item.external_url}</small></div><div className="admin-document-actions"><button type="button" onClick={() => editZoningDocument(item)}>Edit</button><button type="button" disabled={Boolean(taggingPath)} title={item.storage_path ? 'Run Adobe PDF accessibility auto-repair' : 'Import this official county PDF and run Adobe auto-repair'} onClick={() => autoRepairZoningDocument(item)}>{taggingPath === item.storage_path || taggingPath === `zoning-import:${item.document_key}` ? 'Repairing…' : 'Auto-repair'}</button></div></article>)}</div>
+            </div>}
+
+            {adminView === 'employee-forms' && <div className="admin-layout zoning-admin-layout">
+              {editingEmployeeFormDocument ? <form className="document-upload-form employee-form-document-editor" onSubmit={handleEmployeeFormDocumentSubmit}>
+                <div><p className="eyebrow">Edit Department PDF</p><h3>Update public form</h3><small className="event-editor-note">Section: {departmentDocumentGroupTitle(editingEmployeeFormDocument.group_key)}</small></div>
+                <label>Display title<input type="text" value={employeeFormDocumentForm.title} onChange={(event) => setEmployeeFormDocumentForm({ ...employeeFormDocumentForm, title: event.target.value })} maxLength="180" required /></label>
+                <label>Description <span className="optional-label">Optional</span><textarea value={employeeFormDocumentForm.description} onChange={(event) => setEmployeeFormDocumentForm({ ...employeeFormDocumentForm, description: event.target.value })} maxLength="1000" rows="4" /></label>
+                <label>External PDF link<input type="url" value={employeeFormDocumentForm.external_url} onChange={(event) => setEmployeeFormDocumentForm({ ...employeeFormDocumentForm, external_url: event.target.value })} maxLength="1000" placeholder="https://" /><span className="admin-field-help">Used when no county-uploaded replacement PDF is available.</span></label>
+                <label className="file-field">Replace PDF<input key={editingEmployeeFormDocument.document_key} type="file" accept="application/pdf,.pdf" onChange={(event) => setEmployeeFormDocumentFile(event.target.files?.[0] || null)} /><span>{editingEmployeeFormDocument.file_name ? `Current upload: ${editingEmployeeFormDocument.file_name}. Choose a file only to replace it (PDF only · ${EMPLOYEE_FORM_PDF_MAX_MB} MB maximum).` : `Optional · PDF only · ${EMPLOYEE_FORM_PDF_MAX_MB} MB maximum`}</span></label>
+                <label className="publish-check"><input type="checkbox" checked={employeeFormDocumentForm.is_published} onChange={(event) => setEmployeeFormDocumentForm({ ...employeeFormDocumentForm, is_published: event.target.checked })} /> Show on the public department page</label>
+                <div className="notice-form-actions"><button type="submit" disabled={busy}>{busy ? 'Saving…' : 'Save changes'}</button><button type="button" className="button-secondary" onClick={resetEmployeeFormDocumentEditor}>Cancel edit</button></div>
+              </form> : <div className="document-upload-form event-editor-empty"><span className="event-editor-icon"><Icon name="form" size={28} /></span><p className="eyebrow">Department Forms</p><h3>Select a PDF to edit</h3><p>Choose Edit beside a form to change its title or description, update its external link, replace the PDF, or hide it from the public department page.</p></div>}
+              <div className="admin-document-list zoning-admin-list"><div className="admin-list-heading"><div><h3>Department page PDFs</h3><small>Manage Employee Forms and Central Purchasing vendor forms. Uploaded replacements use the county document bucket and can run through the accessibility auto-repair workflow.</small></div><span>{employeeFormDocuments.length}</span></div>{employeeFormDocuments.length === 0 ? <div className="admin-empty">No department PDF slots are configured. Run the department form document setup script.</div> : employeeFormDocuments.map((item) => <article key={item.document_key}><div><span className={item.is_published ? 'status published' : 'status draft'}>{item.is_published ? 'Published' : 'Hidden'}</span><p>{departmentDocumentGroupTitle(item.group_key)} · {item.file_name ? 'County upload' : 'External PDF'}</p><h4>{item.title}</h4><small>{item.file_name ? `${item.file_name} · ${formatFileSize(item.file_size)}` : item.external_url}</small></div><div className="admin-document-actions"><button type="button" onClick={() => editEmployeeFormDocument(item)}>Edit</button>{item.storage_path && <button type="button" disabled={Boolean(taggingPath)} onClick={() => autoRepairPdf(item.storage_path, item.title, loadAdminEmployeeFormDocuments)}>{taggingPath === item.storage_path ? 'Repairing…' : 'Auto-repair'}</button>}</div></article>)}</div>
             </div>}
 
             {adminView === 'roles' && <div className="admin-layout site-role-admin-layout">
@@ -3610,6 +3785,354 @@ function ZoningDepartmentPage({ page, siteRoles }) {
   )
 }
 
+function AnimalControlPage({ page, siteRoles }) {
+  const animalControlOfficers = [
+    getSiteRole(siteRoles, 'animal_control_chief_deputy'),
+    getSiteRole(siteRoles, 'animal_control_deputy'),
+  ]
+  const officeContact = animalControlOfficers.find((role) => role.phone || role.email) || animalControlOfficers[0]
+  const poundGuidelines = [
+    { icon: 'clock', title: 'Use posted hours', text: 'Dogs may be brought to the Lee County Pound during posted office hours only.' },
+    { icon: 'shield', title: 'Do not leave animals unattended', text: 'Leaving dogs outside the pound when it is unattended is considered abandonment and is subject to prosecution.' },
+    { icon: 'form', title: 'Sign a release form', text: 'Owners must complete and sign a release form when surrendering their dogs.' },
+    { icon: 'payment', title: 'Owner reclaim fee', text: 'There is a $4-per-day fee for animals reclaimed by their owners.' },
+  ]
+
+  return (
+    <main id="main-content" className="interior-page animal-control-page">
+      <PageHero page={page} />
+
+      <nav className="building-page-nav animal-page-nav" aria-label="Animal Control page sections">
+        <div className="container">
+          <a href="#animal-control-team">Animal Control team</a>
+          <a href="#pound-guidelines">Pound guidelines</a>
+          <a href="#animal-adoption">Adoption</a>
+          <a href="#animal-control-location">Location</a>
+          {officeContact.phone && <a className="building-page-nav-primary" href={phoneHref(officeContact.phone)}>Call Animal Control <Icon name="phone" size={16} /></a>}
+        </div>
+      </nav>
+
+      <section className="section litter-overview animal-overview" id="animal-control-team" aria-labelledby="animal-control-team-title">
+        <div className="container litter-overview-grid">
+          <div className="litter-overview-copy">
+            <p className="eyebrow">Animal Control team</p>
+            <h2 id="animal-control-team-title">Serving residents and animals across Lee County</h2>
+            <p>Lee County Animal Control responds to animal-related calls, operates the county pound, assists owners with surrender and reclaim procedures, and helps eligible dogs find adoptive homes.</p>
+            <div className="animal-officer-grid">
+              {animalControlOfficers.map((role) => <article key={role.role_key}>
+                <span className="animal-officer-initials" aria-hidden="true">{roleInitials(role)}</span>
+                <div><p>{role.role_title}</p><h3>{role.person_name || 'Position currently vacant'}</h3>{role.email && <a href={`mailto:${role.email}`}>{role.email}</a>}{role.phone && <a href={phoneHref(role.phone)}>{role.phone}</a>}</div>
+              </article>)}
+            </div>
+            <div className="litter-overview-callout"><span><Icon name="phone" size={25} /></span><p><strong>Please direct animal calls to the Animal Control Officer</strong><span>If the officer is unavailable, leave a detailed message and the officer will respond as quickly as possible.</span></p></div>
+          </div>
+
+          <aside className="litter-contact-card" aria-label="Lee County Animal Control contact information">
+            <p className="eyebrow light">Visit or contact Animal Control</p>
+            <h2>Lee County Animal Control</h2>
+            <p className="litter-contact-location">County pound and Animal Control office</p>
+            <div className="litter-contact-row"><span><Icon name="form" size={20} /></span><address><strong>Mailing address</strong><br />P.O. Box 367<br />Jonesville, VA 24263</address></div>
+            <div className="litter-contact-row"><span><Icon name="pin" size={20} /></span><address><strong>Physical address</strong><br />944 Bus Shop Road<br />Jonesville, VA 24263</address></div>
+            <div className="litter-contact-row"><span><Icon name="clock" size={20} /></span><p><strong>Office hours</strong><br />8:00–10:00 AM<br />Monday–Friday</p></div>
+            {officeContact.phone && <a className="litter-contact-action" href={phoneHref(officeContact.phone)}><Icon name="phone" size={19} /><span>Call Animal Control<strong>{officeContact.phone}</strong></span></a>}
+            {officeContact.email && <a className="litter-contact-action" href={`mailto:${officeContact.email}`}><Icon name="mail" size={19} /><span>Email Animal Control<strong>{officeContact.email}</strong></span></a>}
+          </aside>
+        </div>
+      </section>
+
+      <section className="section litter-actions animal-guidelines" id="pound-guidelines" aria-labelledby="pound-guidelines-title">
+        <div className="container">
+          <div className="litter-section-heading"><div><p className="eyebrow">Before bringing a dog</p><h2 id="pound-guidelines-title">County pound guidelines</h2></div><p>Please follow these requirements for surrendering or reclaiming a dog at the Lee County Pound.</p></div>
+          <div className="litter-action-grid">{poundGuidelines.map((guideline) => <article key={guideline.title}><span><Icon name={guideline.icon} size={26} /></span><h3>{guideline.title}</h3><p>{guideline.text}</p></article>)}</div>
+        </div>
+      </section>
+
+      <section className="section litter-disposal animal-adoption" id="animal-adoption" aria-labelledby="animal-adoption-title">
+        <div className="container animal-adoption-layout">
+          <div className="litter-disposal-intro"><p className="eyebrow light">Adoption</p><h2 id="animal-adoption-title">Give a dog a new home</h2><p>Adoptions are free to the public. Adopters must sign an Adoption Agreement and a Spay/Neuter Agreement stating that the animal will be spayed or neutered within the required period based on its age.</p>{officeContact.phone && <a href={phoneHref(officeContact.phone)}><Icon name="phone" size={18} /> Ask about available dogs</a>}</div>
+          <div className="animal-adoption-card"><span><Icon name="shield" size={31} /></span><p className="eyebrow">Dog bites and urgent response</p><h3>Notify the Lee County Sheriff’s Department</h3><p>In the case of a dog bite, call <strong>276-346-7777</strong>. The Sheriff’s Department will page the Animal Control Officer to respond.</p><a href="tel:2763467777">Call 276-346-7777</a></div>
+        </div>
+      </section>
+
+      <section className="section animal-location" id="animal-control-location" aria-labelledby="animal-location-title">
+        <div className="container animal-location-layout">
+          <div><p className="eyebrow">Location</p><h2 id="animal-location-title">Find the Lee County Pound</h2><p>From Highway 58, turn south onto State Route 70 and immediately turn left onto Bus Shop Road. Follow the signs to the pound.</p></div>
+          <address><span><Icon name="pin" size={28} /></span><div><strong>Lee County Pound</strong><p>944 Bus Shop Road<br />Jonesville, VA 24263</p></div></address>
+        </div>
+      </section>
+    </main>
+  )
+}
+
+function CentralAccountingPage({ page, siteRoles }) {
+  const accountingClerk = getSiteRole(siteRoles, 'central_accounting_clerk')
+  const responsibilities = [
+    { icon: 'payment', title: 'Accounts Payable', text: 'Process and pay invoices for county operations, including County and Constitutional Offices.' },
+    { icon: 'budget', title: 'Budget', text: 'Assist the County Administrator in developing the annual budget and monitor the budget throughout the fiscal year.' },
+    { icon: 'audit', title: 'Financial Accounting', text: 'Work with the Treasurer’s Office to provide accurate financial information to the Board of Supervisors, county departments, and state and federal agencies.' },
+    { icon: 'calendar', title: 'Payroll', text: 'Process payroll for approximately 150 employees across County General Government offices and the Department of Social Services.' },
+    { icon: 'people', title: 'Personnel and Benefits', text: 'Maintain personnel, time, and leave records and administer insurance, VRS retirement, workers’ compensation, and unemployment matters.' },
+  ]
+
+  return (
+    <main id="main-content" className="interior-page central-accounting-page">
+      <PageHero page={page} />
+
+      <nav className="building-page-nav accounting-page-nav" aria-label="Central Accounting page sections">
+        <div className="container">
+          <a href="#accounting-overview">Overview</a>
+          <a href="#accounting-responsibilities">Responsibilities</a>
+          <a href="#accounting-forms">Employee forms</a>
+          {accountingClerk.phone && <a className="building-page-nav-primary" href={phoneHref(accountingClerk.phone)}>Call Central Accounting <Icon name="phone" size={16} /></a>}
+        </div>
+      </nav>
+
+      <section className="section litter-overview accounting-overview" id="accounting-overview" aria-labelledby="accounting-overview-title">
+        <div className="container litter-overview-grid">
+          <div className="litter-overview-copy">
+            <p className="eyebrow">County financial operations</p>
+            <h2 id="accounting-overview-title">Supporting responsible county government</h2>
+            <p>Under the direction of the County Administrator, the Central Accounting Department is responsible for the county’s overall accounting system.</p>
+            <p>The department’s work includes accounts payable, budget development and monitoring, financial accounting, payroll, personnel records, and employee benefits.</p>
+            <div className="litter-overview-callout"><span><Icon name="budget" size={25} /></span><p><strong>One office supporting every county department</strong><span>Central Accounting coordinates financial operations for County and Constitutional Offices while working closely with the Treasurer’s Office.</span></p></div>
+          </div>
+
+          <aside className="litter-contact-card" aria-label="Central Accounting contact information">
+            <p className="eyebrow light">Visit or contact the office</p>
+            <h2>{accountingClerk.person_name || 'Central Accounting'}</h2>
+            <p className="litter-contact-role">{accountingClerk.role_title}</p>
+            <p className="litter-contact-location">Lee County Courthouse · Room 111</p>
+            <div className="litter-contact-row"><span><Icon name="pin" size={20} /></span><address>Lee County Courthouse<br />Room 111<br />P.O. Box 367<br />Jonesville, VA 24263</address></div>
+            <div className="litter-contact-row"><span><Icon name="clock" size={20} /></span><p><strong>Office hours</strong><br />8:00 AM–4:30 PM<br />Monday–Friday</p></div>
+            {accountingClerk.phone && <a className="litter-contact-action" href={phoneHref(accountingClerk.phone)}><Icon name="phone" size={19} /><span>Call Central Accounting<strong>{accountingClerk.phone}</strong></span></a>}
+            <a className="litter-contact-action" href="tel:2763467712"><Icon name="form" size={19} /><span>Fax<strong>(276) 346-7712</strong></span></a>
+            {accountingClerk.email && <a className="litter-contact-action" href={`mailto:${accountingClerk.email}`}><Icon name="mail" size={19} /><span>Email the Accounting Clerk<strong>{accountingClerk.email}</strong></span></a>}
+          </aside>
+        </div>
+      </section>
+
+      <section className="section accounting-responsibilities" id="accounting-responsibilities" aria-labelledby="accounting-responsibilities-title">
+        <div className="container">
+          <div className="litter-section-heading"><div><p className="eyebrow">Department responsibilities</p><h2 id="accounting-responsibilities-title">How Central Accounting serves the county</h2></div><p>The department keeps county financial and employee operations accurate, accountable, and moving throughout the year.</p></div>
+          <div className="accounting-responsibility-grid">{responsibilities.map((item) => <article key={item.title}><span><Icon name={item.icon} size={27} /></span><h3>{item.title}</h3><p>{item.text}</p></article>)}</div>
+        </div>
+      </section>
+
+      <section className="accounting-forms" id="accounting-forms" aria-labelledby="accounting-forms-title">
+        <div className="container accounting-forms-inner"><span><Icon name="form" size={33} /></span><div><p className="eyebrow light">Form downloads</p><h2 id="accounting-forms-title">Employee forms and benefit resources</h2><p>Open the county’s current employee forms, payroll documents, tax forms, insurance resources, and VRS links.</p></div><a href={sitePath('/employee-forms')}>View employee forms</a></div>
+      </section>
+    </main>
+  )
+}
+
+function CentralPurchasingPage({ page, siteRoles }) {
+  const purchasingClerk = getSiteRole(siteRoles, 'central_purchasing_clerk')
+  const [purchasingDocuments, setPurchasingDocuments] = useState(fallbackEmployeeFormDocuments.filter((document) => document.group_key === 'purchasing').map((document) => ({ ...document, downloadUrl: document.external_url })))
+  const [downloadingDocumentKey, setDownloadingDocumentKey] = useState('')
+  const [downloadMessage, setDownloadMessage] = useState('')
+
+  useEffect(() => {
+    let active = true
+    if (!supabase) return undefined
+
+    async function loadPurchasingDocuments() {
+      const { data, error } = await supabase
+        .from('employee_form_documents')
+        .select('document_key,group_key,title,description,external_url,storage_path,file_name,file_size,display_order,is_published')
+        .eq('group_key', 'purchasing')
+        .eq('is_published', true)
+        .order('display_order', { ascending: true })
+      if (!active || error) return
+      const withUrls = await Promise.all((data || []).map(async (document) => {
+        if (!document.storage_path) return { ...document, downloadUrl: document.external_url || '' }
+        const { data: signedData } = await supabase.storage.from(DOCUMENT_BUCKET).createSignedUrl(document.storage_path, 3600)
+        return { ...document, downloadUrl: signedData?.signedUrl || document.external_url || '' }
+      }))
+      if (active) setPurchasingDocuments(withUrls)
+    }
+
+    loadPurchasingDocuments()
+    return () => { active = false }
+  }, [])
+
+  async function downloadPurchasingDocument(document) {
+    if (!document?.downloadUrl || downloadingDocumentKey) return
+    setDownloadingDocumentKey(document.document_key)
+    setDownloadMessage('')
+    try {
+      const response = await fetch(document.downloadUrl)
+      if (!response.ok) throw new Error(`Download returned ${response.status}`)
+      const blob = await response.blob()
+      const objectUrl = URL.createObjectURL(blob)
+      const downloadLink = window.document.createElement('a')
+      downloadLink.href = objectUrl
+      downloadLink.download = document.file_name?.toLowerCase().endsWith('.pdf') ? document.file_name : `${slugify(document.title)}.pdf`
+      window.document.body.appendChild(downloadLink)
+      downloadLink.click()
+      downloadLink.remove()
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000)
+      setDownloadMessage(`${document.title} downloaded.`)
+    } catch {
+      setDownloadMessage(`The ${document.title} PDF could not be downloaded. Please try again.`)
+    } finally {
+      setDownloadingDocumentKey('')
+    }
+  }
+
+  return (
+    <main id="main-content" className="interior-page central-purchasing-page">
+      <PageHero page={page} />
+
+      <nav className="building-page-nav purchasing-page-nav" aria-label="Central Purchasing page sections">
+        <div className="container"><a href="#purchasing-overview">Overview</a><a href="#purchasing-vendors">Vendor forms</a>{purchasingClerk.phone && <a className="building-page-nav-primary" href={phoneHref(purchasingClerk.phone)}>Call Central Purchasing <Icon name="phone" size={16} /></a>}</div>
+      </nav>
+
+      <section className="section litter-overview purchasing-overview" id="purchasing-overview" aria-labelledby="purchasing-overview-title">
+        <div className="container litter-overview-grid">
+          <div className="litter-overview-copy">
+            <p className="eyebrow">County procurement</p>
+            <h2 id="purchasing-overview-title">Purchasing with accountability</h2>
+            <p>The Central Purchasing Department works within the Accounting Department. It processes supply requisitions and issues purchase orders for all county departments.</p>
+            <p>The department monitors purchasing against approved departmental budgets to maintain fiscal accountability throughout county government.</p>
+            <div className="litter-overview-callout"><span><Icon name="briefcase" size={25} /></span><p><strong>Interested in county purchasing opportunities?</strong><span>Complete the Bidder’s List Form and W-9 below, then return them to the Purchasing Department.</span></p></div>
+          </div>
+
+          <aside className="litter-contact-card" aria-label="Central Purchasing contact information">
+            <p className="eyebrow light">Visit or contact the office</p>
+            <h2>{purchasingClerk.person_name || 'Central Purchasing'}</h2>
+            <p className="litter-contact-role">{purchasingClerk.role_title}</p>
+            <p className="litter-contact-location">Lee County Courthouse · Room 111</p>
+            <div className="litter-contact-row"><span><Icon name="pin" size={20} /></span><address>Lee County Courthouse<br />Room 111<br />P.O. Box 367<br />Jonesville, VA 24263</address></div>
+            <div className="litter-contact-row"><span><Icon name="clock" size={20} /></span><p><strong>Office hours</strong><br />8:00 AM–4:30 PM<br />Monday–Friday</p></div>
+            {purchasingClerk.phone && <a className="litter-contact-action" href={phoneHref(purchasingClerk.phone)}><Icon name="phone" size={19} /><span>Call Central Purchasing<strong>{purchasingClerk.phone}</strong></span></a>}
+            <a className="litter-contact-action" href="tel:2763467712"><Icon name="form" size={19} /><span>Fax<strong>(276) 346-7712</strong></span></a>
+            {purchasingClerk.email && <a className="litter-contact-action" href={`mailto:${purchasingClerk.email}`}><Icon name="mail" size={19} /><span>Email the Purchasing Clerk<strong>{purchasingClerk.email}</strong></span></a>}
+          </aside>
+        </div>
+      </section>
+
+      <section className="section purchasing-vendors" id="purchasing-vendors" aria-labelledby="purchasing-vendors-title">
+        <div className="container">
+          <div className="employee-form-library-heading"><div><p className="eyebrow">Vendors</p><h2 id="purchasing-vendors-title">Join the county bidder list</h2></div><p>Download and complete both forms, then return them to the Purchasing Department.</p></div>
+          {downloadMessage && <p className="employee-form-download-status" role="status">{downloadMessage}</p>}
+          {purchasingDocuments.length > 0 ? <div className="purchasing-form-grid">{purchasingDocuments.map((document) => <article key={document.document_key}><span><Icon name="form" size={29} /></span><p className="eyebrow">Vendor form</p><h3>{document.title}</h3>{document.description && <p>{document.description}</p>}<button type="button" onClick={() => downloadPurchasingDocument(document)} disabled={Boolean(downloadingDocumentKey)}>{downloadingDocumentKey === document.document_key ? 'Downloading…' : `Download ${document.title}`}</button></article>)}</div> : <div className="county-document-empty"><Icon name="form" size={27} /><h3>No vendor forms are currently published</h3><p>Contact the Purchasing Department for assistance.</p></div>}
+        </div>
+      </section>
+    </main>
+  )
+}
+
+function EmployeeFormsPage({ page }) {
+  const [employeeFormDocuments, setEmployeeFormDocuments] = useState(fallbackEmployeeFormDocuments.map((document) => ({ ...document, downloadUrl: document.external_url })))
+  const [downloadingFormKey, setDownloadingFormKey] = useState('')
+  const [downloadMessage, setDownloadMessage] = useState('')
+
+  useEffect(() => {
+    let active = true
+    if (!supabase) return undefined
+
+    async function loadEmployeeFormDocuments() {
+      const { data, error } = await supabase
+        .from('employee_form_documents')
+        .select('document_key,group_key,title,description,external_url,storage_path,file_name,file_size,display_order,is_published')
+        .eq('is_published', true)
+        .order('display_order', { ascending: true })
+
+      if (!active || error) return
+      const withUrls = await Promise.all((data || []).map(async (document) => {
+        if (!document.storage_path) return { ...document, downloadUrl: document.external_url || '' }
+        const { data: signedData } = await supabase.storage.from(DOCUMENT_BUCKET).createSignedUrl(document.storage_path, 3600)
+        return { ...document, downloadUrl: signedData?.signedUrl || document.external_url || '' }
+      }))
+      if (active) setEmployeeFormDocuments(withUrls)
+    }
+
+    loadEmployeeFormDocuments()
+    return () => { active = false }
+  }, [])
+
+  const formGroups = employeeFormGroups.map((group) => ({
+    ...group,
+    forms: employeeFormDocuments.filter((document) => document.group_key === group.key),
+  })).filter((group) => group.forms.length > 0)
+  const employeeLinks = [
+    { title: 'Virginia Retirement', href: 'https://www.varetire.org/' },
+    { title: 'Minnesota Life', href: 'https://www.lifebenefits.com/' },
+    { title: 'Anthem Blue Cross Blue Shield', href: 'https://www.anthem.com/' },
+  ]
+  const beneficiaryForm = employeeFormDocuments.find((document) => document.group_key === 'vrs')
+  const vrsResources = [
+    ...(beneficiaryForm?.downloadUrl ? [{ title: beneficiaryForm.title, href: beneficiaryForm.downloadUrl, type: 'PDF form', description: beneficiaryForm.description || '', document: beneficiaryForm }] : []),
+    { title: 'VRS Member News Online', href: 'https://www.varetire.org/mnews', type: 'Website' },
+    { title: 'Subscribe to the VRS Member Newsletter', href: 'https://us2.list-manage.com/subscribe?u=e5d8fafed3b1583f6e92dfd80&id=6f9996e36f', type: 'Subscription' },
+  ]
+
+  async function downloadEmployeeForm(document) {
+    if (!document?.downloadUrl || downloadingFormKey) return
+    setDownloadingFormKey(document.document_key)
+    setDownloadMessage('')
+    try {
+      const response = await fetch(document.downloadUrl)
+      if (!response.ok) throw new Error(`Download returned ${response.status}`)
+      const blob = await response.blob()
+      const objectUrl = URL.createObjectURL(blob)
+      const downloadLink = window.document.createElement('a')
+      downloadLink.href = objectUrl
+      downloadLink.download = document.file_name?.toLowerCase().endsWith('.pdf') ? document.file_name : `${slugify(document.title)}.pdf`
+      window.document.body.appendChild(downloadLink)
+      downloadLink.click()
+      downloadLink.remove()
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000)
+      setDownloadMessage(`${document.title} downloaded.`)
+    } catch {
+      setDownloadMessage(`The ${document.title} PDF could not be downloaded. Please try again.`)
+    } finally {
+      setDownloadingFormKey('')
+    }
+  }
+
+  return (
+    <main id="main-content" className="interior-page employee-forms-page">
+      <PageHero page={page} />
+
+      <nav className="building-page-nav employee-forms-nav" aria-label="Employee Forms page sections">
+        <div className="container">
+          <a href="#enrollment-forms">Enrollment</a>
+          <a href="#tax-forms">Taxes</a>
+          <a href="#payroll-forms">Payroll</a>
+          <a href="#employee-links">Employee links</a>
+          <a href="#vrs-resources">VRS</a>
+        </div>
+      </nav>
+
+      <section className="employee-forms-instructions" aria-labelledby="employee-forms-instructions-title">
+        <div className="container"><span><Icon name="form" size={29} /></span><div><p className="eyebrow">Before submitting a form</p><h2 id="employee-forms-instructions-title">Complete online, then print and deliver</h2><p>PDF files can be filled out online; however, you will need to print the completed form and bring it to the Payroll Department.</p></div></div>
+      </section>
+
+      <section className="section employee-form-library" aria-labelledby="employee-form-library-title">
+        <div className="container">
+          <div className="employee-form-library-heading"><div><p className="eyebrow">Forms library</p><h2 id="employee-form-library-title">Employee and payroll documents</h2></div><p>Select a form to download the county’s current PDF directly to your device.</p></div>
+          {downloadMessage && <p className="employee-form-download-status" role="status">{downloadMessage}</p>}
+          <div className="employee-form-group-grid">{formGroups.map((group) => <article id={group.id} key={group.id}>
+            <p className="eyebrow">{group.eyebrow}</p><h3>{group.title}</h3><p className="employee-form-group-description">{group.description}</p>
+            <div>{group.forms.map((form) => <button type="button" onClick={() => downloadEmployeeForm(form)} disabled={Boolean(downloadingFormKey)} key={form.document_key}><span><small>{downloadingFormKey === form.document_key ? 'Downloading…' : 'Download PDF'}</small><strong>{form.title}</strong>{form.description && <em>{form.description}</em>}</span><Icon name="form" size={18} /></button>)}</div>
+          </article>)}</div>
+        </div>
+      </section>
+
+      <section className="section employee-benefit-resources" aria-labelledby="employee-benefit-resources-title">
+        <div className="container">
+          <div className="employee-form-library-heading"><div><p className="eyebrow">Benefits and retirement</p><h2 id="employee-benefit-resources-title">Employee links and VRS resources</h2></div><p>Connect with benefit providers, retirement information, and VRS forms.</p></div>
+          <div className="employee-resource-columns">
+            <article id="employee-links"><span className="employee-resource-icon"><Icon name="link" size={27} /></span><p className="eyebrow">Employee links</p><h3>Benefits and retirement providers</h3><div>{employeeLinks.map((item) => <a href={item.href} target="_blank" rel="noreferrer" key={item.title}><strong>{item.title}</strong><Icon name="external" size={17} /></a>)}</div></article>
+            <article id="vrs-resources"><span className="employee-resource-icon"><Icon name="employment" size={27} /></span><p className="eyebrow">VRS</p><h3>Virginia Retirement System</h3><div>{vrsResources.map((item) => item.document ? <button type="button" onClick={() => downloadEmployeeForm(item.document)} disabled={Boolean(downloadingFormKey)} key={item.title}><span><small>{downloadingFormKey === item.document.document_key ? 'Downloading…' : 'Download PDF'}</small><strong>{item.title}</strong>{item.description && <em>{item.description}</em>}</span><Icon name="form" size={17} /></button> : <a href={item.href} target="_blank" rel="noreferrer" key={item.title}><span><small>{item.type}</small><strong>{item.title}</strong></span><Icon name="external" size={17} /></a>)}</div></article>
+          </div>
+        </div>
+      </section>
+    </main>
+  )
+}
+
 function LitterControlRecyclingPage({ page, siteRoles }) {
   const residentActions = [
     { icon: 'recycle', title: 'Do not litter', text: 'Keep a litter bag in your vehicle. Free litter bags are available by contacting the Litter Control Office.' },
@@ -3910,6 +4433,10 @@ function BoardOfSupervisorsPage({ page, siteRoles }) {
 }
 
 function InteriorPage({ page, siteRoles }) {
+  if (page?.kind === 'animal-control') return <AnimalControlPage page={page} siteRoles={siteRoles} />
+  if (page?.kind === 'central-accounting') return <CentralAccountingPage page={page} siteRoles={siteRoles} />
+  if (page?.kind === 'central-purchasing') return <CentralPurchasingPage page={page} siteRoles={siteRoles} />
+  if (page?.kind === 'employee-forms') return <EmployeeFormsPage page={page} />
   if (page?.kind === 'county-administration') return <CountyAdministrationPage page={page} siteRoles={siteRoles} />
   if (page?.kind === 'building-inspections') return <BuildingInspectionsPage page={page} siteRoles={siteRoles} />
   if (page?.kind === 'zoning-department') return <ZoningDepartmentPage page={page} siteRoles={siteRoles} />
@@ -3985,6 +4512,9 @@ function CountyServicesDirectory({ siteRoles }) {
   const normalizedSearch = search.trim().toLowerCase()
   const compactSearch = normalizedSearch.replace(/[^a-z0-9]/g, '')
   const serviceRoleKeys = {
+    'Animal Control': 'animal_control_chief_deputy',
+    'Central Accounting': 'central_accounting_clerk',
+    'Central Purchasing': 'central_purchasing_clerk',
     'County Administration': 'county_administrator',
     'Building Safety / Inspection': 'building_code_official',
     'Zoning Department': 'planning_zoning_secretary',
@@ -4165,7 +4695,7 @@ function App() {
         <section className="section resources-section" id="resources" aria-labelledby="resources-heading">
           <div className="container">
             <div className="section-heading inline-heading"><div><p className="eyebrow">Community Resources</p><h2 id="resources-heading">Useful links for everyday life</h2></div><p>Important information and connections for residents, businesses, property owners, and visitors.</p></div>
-            <div className="resource-grid">{resourceLinks.map((item) => <a className="resource-card" href="#footer" key={item.title}><Icon name={item.icon} size={25} /><strong>{item.title}</strong><span>{item.text}</span><Icon name="arrow" size={18} /></a>)}</div>
+            <div className="resource-grid">{resourceLinks.map((item) => <a className="resource-card" href={sitePath(item.href || '#footer')} key={item.title}><Icon name={item.icon} size={25} /><strong>{item.title}</strong><span>{item.text}</span><Icon name="arrow" size={18} /></a>)}</div>
           </div>
         </section>
 
